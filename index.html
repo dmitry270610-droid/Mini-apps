@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Gift Cases Demo</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    :root {
+      --bg: var(--tg-theme-bg-color, #121214);
+      --sec-bg: var(--tg-theme-secondary-bg-color, #1e1e24);
+      --text: var(--tg-theme-text-color, #ffffff);
+      --hint: var(--tg-theme-hint-color, #8e8e93);
+      --btn: var(--tg-theme-button-color, #2ea6ff);
+      --btn-text: var(--tg-theme-button-text-color, #ffffff);
+      --gold: #ffb800;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      padding-bottom: 40px;
+      overflow-x: hidden;
+    }
+
+    /* Шапка с балансом */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--sec-bg);
+      padding: 12px 16px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+
+    .user-info {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .demo-badge {
+      font-size: 11px;
+      color: var(--hint);
+      display: block;
+      font-weight: 400;
+    }
+
+    .balance-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 184, 0, 0.15);
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 184, 0, 0.3);
+    }
+
+    .balance-val {
+      font-weight: 700;
+      color: var(--gold);
+      font-size: 16px;
+    }
+
+    .add-stars-btn {
+      background: var(--gold);
+      color: #000;
+      border: none;
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Рулетка */
+    .roulette-wrapper {
+      background: var(--sec-bg);
+      border-radius: 18px;
+      padding: 14px 0;
+      margin-bottom: 20px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .pointer {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: var(--gold);
+      transform: translateX(-50%);
+      z-index: 10;
+      box-shadow: 0 0 10px var(--gold);
+    }
+
+    .roulette-track {
+      display: flex;
+      gap: 10px;
+      padding-left: 50%;
+      will-change: transform;
+    }
+
+    .roulette-item {
+      min-width: 90px;
+      height: 96px;
+      background: var(--bg);
+      border-radius: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(255,255,255,0.08);
+      flex-shrink: 0;
+    }
+
+    .roulette-item .emoji { font-size: 32px; margin-bottom: 4px; }
+    .roulette-item .price { font-size: 12px; color: var(--gold); font-weight: 600; }
+
+    /* Заголовки секций */
+    h2 {
+      font-size: 17px;
+      margin-bottom: 12px;
+      font-weight: 700;
+    }
+
+    /* Кейсы */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .case-card {
+      background: var(--sec-bg);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .case-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .case-icon {
+      font-size: 36px;
+      background: var(--bg);
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 14px;
+    }
+
+    .case-title { font-weight: 700; font-size: 15px; }
+    .case-desc { font-size: 12px; color: var(--hint); margin-top: 2px; }
+
+    .open-btn {
+      background: var(--btn);
+      color: var(--btn-text);
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .open-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    /* Инвентарь */
+    .inv-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .inv-card {
+      background: var(--sec-bg);
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+      border: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .inv-emoji { font-size: 38px; margin-bottom: 6px; }
+    .inv-name { font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+
+    .sell-btn {
+      width: 100%;
+      background: rgba(255, 184, 0, 0.15);
+      color: var(--gold);
+      border: 1px solid rgba(255, 184, 0, 0.3);
+      border-radius: 8px;
+      padding: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .empty-inv {
+      grid-column: 1 / -1;
+      text-align: center;
+      color: var(--hint);
+      font-size: 13px;
+      padding: 20px;
+      background: var(--sec-bg);
+      border-radius: 14px;
+    }
+
+    /* Модальное окно выигрыша */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal.active { display: flex; }
+
+    .modal-box {
+      background: var(--sec-bg);
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      width: 100%;
+      max-width: 320px;
+      border: 1px solid rgba(255, 184, 0, 0.4);
+      animation: pop 0.25s ease-out;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .win-emoji { font-size: 64px; margin: 12px 0; }
+    .win-title { font-size: 18px; font-weight: 700; }
+    .win-price { color: var(--gold); font-weight: 700; margin: 6px 0 18px; font-size: 15px; }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-actions button {
+      flex: 1;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-keep { background: var(--btn); color: var(--btn-text); }
+    .btn-sell-now { background: rgba(255, 184, 0, 0.2); color: var(--gold); }
+  </style>
+</head>
+<body>
+
+  <div class="header">
+    <div class="user-info">
+      <span id="userName">Игрок</span>
+      <span class="demo-badge">Демо-режим (без вывода)</span>
+    </div>
+    <div class="balance-box">
+      <span class="balance-val"><span id="balance">15</span> ⭐</span>
+      <button class="add-stars-btn" onclick="addFreeStars()">+15 ⭐</button>
+    </div>
+  </div>
+
+  <div class="roulette-wrapper">
+    <div class="pointer"></div>
+    <div class="roulette-track" id="track"></div>
+  </div>
+
+  <h2>🎁 Выберите кейс</h2>
+  <div class="cases-grid" id="casesList"></div>
+
+  <h2>🎒 Ваши подарки</h2>
+  <div class="inv-grid" id="inventory"></div>
+
+  <!-- Окно выигрыша -->
+  <div class="modal" id="winModal">
+    <div class="modal-box">
+      <div class="win-title">Вам выпал подарок!</div>
+      <div class="win-emoji" id="winEmoji">🧸</div>
+      <div id="winName" style="font-weight:600;">Плюшевый мишка</div>
+      <div class="win-price">Ценность: <span id="winVal">40</span> ⭐</div>
+      <div class="modal-actions">
+        <button class="btn-keep" onclick="closeModal()">В инвентарь</button>
+        <button class="btn-sell-now" id="sellNowBtn">Обменять</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    if (tg) {
+      tg.ready();
+      tg.expand();
+      const user = tg.initDataUnsafe?.user;
+      if (user?.first_name) {
+        document.getElementById('userName').textContent = user.first_name;
+      }
+    }
+
+    // База подарков
+    const GIFTS = [
+      { id: 'heart', name: 'Сердечко', emoji: '💝', value: 10 },
+      { id: 'bear', name: 'Плюшевый мишка', emoji: '🧸', value: 15 },
+      { id: 'rose', name: 'Красная роза', emoji: '🌹', value: 25 },
+      { id: 'cake', name: 'Праздничный торт', emoji: '🎂', value: 40 },
+      { id: 'bouquet', name: 'Букет цветов', emoji: '💐', value: 50 },
+      { id: 'rocket', name: 'Ракета', emoji: '🚀', value: 75 },
+      { id: 'ring', name: 'Кольцо с бриллиантом', emoji: '💍', value: 100 },
+      { id: 'trophy', name: 'Золотой кубок', emoji: '🏆', value: 150 }
+    ];
+
+    // Настройка кейсов
+    const CASES = [
+      {
+        id: 'starter',
+        name: 'Стартовый кейс',
+        icon: '📦',
+        price: 15,
+        desc: 'Шанс выбить торт за 40 ⭐',
+        pool: [
+          { gift: GIFTS[0], weight: 40 },
+          { gift: GIFTS[1], weight: 30 },
+          { gift: GIFTS[2], weight: 18 },
+          { gift: GIFTS[3], weight: 10 },
+          { gift: GIFTS[4], weight: 2 }
+        ]
+      },
+      {
+        id: 'lucky',
+        name: 'Удачный кейс',
+        icon: '🎁',
+        price: 30,
+        desc: 'Подарки от 25 до 100 ⭐',
+        pool: [
+          { gift: GIFTS[2], weight: 45 },
+          { gift: GIFTS[3], weight: 30 },
+          { gift: GIFTS[4], weight: 15 },
+          { gift: GIFTS[5], weight: 7 },
+          { gift: GIFTS[6], weight: 3 }
+        ]
+      },
+      {
+        id: 'vip',
+        name: 'VIP-кейс',
+        icon: '💎',
+        price: 50,
+        desc: 'Высокий шанс на кубок 150 ⭐',
+        pool: [
+          { gift: GIFTS[3], weight: 35 },
+          { gift: GIFTS[4], weight: 30 },
+          { gift: GIFTS[5], weight: 20 },
+          { gift: GIFTS[6], weight: 10 },
+          { gift: GIFTS[7], weight: 5 }
+        ]
+      }
+    ];
+
+    let stars = Number(localStorage.getItem('demo_stars') ?? 15);
+    let inventory = JSON.parse(localStorage.getItem('demo_inv') || '[]');
+    let stars = Number(localStorage.getItem('demo_stars') ?? 15);
+    let inventory = JSON.parse(localStorage.getItem('demo_inv') || '[]');
+    let isSpinning = false;
+
+    function saveState() {
+      localStorage.setItem('demo_stars', stars);
+      localStorage.setItem('demo_inv', JSON.stringify(inventory));
+      document.getElementById('balance').textContent = stars;
+      renderCases();
+      renderInventory();
+    }
+
+    function addFreeStars() {
+      stars += 15;
+      haptic('light');
+      saveState();
+    }
+
+    function haptic(type) {
+      try { tg?.HapticFeedback?.impactOccurred(type); } catch (e) {}
+    }
+
+    function pickWeighted(pool) {
+      const total = pool.reduce((s, item) => s + item.weight, 0);
+      let r = Math.random() * total;
+      for (const item of pool) {
+        if (r < item.weight) return item.gift;
+        r -= item.weight;
+      }
+      return pool[0].gift;
+    }
+
+    function renderIdleTrack() {
+      const track = document.getElementById('track');
+      track.style.transition = 'none';
+      track.style.transform = 'translateX(-140px)';
+      track.innerHTML = GIFTS.map(g =>
+        '<div class="roulette-item">' +
+          '<div class="emoji">' + g.emoji + '</div>' +
+          '<div class="price">' + g.value + ' ⭐</div>' +
+        '</div>'
+      ).join('');
+    }
+
+    function renderCases() {
+      const container = document.getElementById('casesList');
+      container.innerHTML = CASES.map(c =>
+        '<div class="case-card">' +
+          '<div class="case-left">' +
+            '<div class="case-icon">' + c.icon + '</div>' +
+            '<div>' +
+              '<div class="case-title">' + c.name + '</div>' +
+              '<div class="case-desc">' + c.desc + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<button class="open-btn" onclick="openCase(\'' + c.id + '\')" ' + (isSpinning || stars < c.price ? 'disabled' : '') + '>' +
+            c.price + ' ⭐' +
+          '</button>' +
+        '</div>'
+      ).join('');
+    }
+
+    function openCase(caseId) {
+      if (isSpinning) return;
+      const box = CASES.find(c => c.id === caseId);
+      if (!box || stars < box.price) return;
+
+      stars -= box.price;
+      isSpinning = true;
+      haptic('medium');
+      saveState();
+
+      const winGift = pickWeighted(box.pool);
+      const winIndex = 32;
+      const totalItems = 40;
+      const items = [];
+
+      for (let i = 0; i < totalItems; i++) {
+        if (i === winIndex) {
+          items.push(winGift);
+        } else {
+          items.push(pickWeighted(box.pool));
+        }
+      }
+
+      const track = document.getElementById('track');
+      track.style.transition = 'none';
+      track.style.transform = 'translateX(0px)';
+      track.innerHTML = items.map(g =>
+        '<div class="roulette-item">' +
+          '<div class="emoji">' + g.emoji + '</div>' +
+          '<div class="price">' + g.value + ' ⭐</div>' +
+        '</div>'
+      ).join('');
+
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          const itemWidth = 100;
+          const randomOffset = Math.floor(Math.random() * 40) - 20;
+          const targetX = -(winIndex * itemWidth + 45 + randomOffset);
+          track.style.transition = 'transform 3.6s cubic-bezier(0.12, 0.85, 0.22, 1)';
+          track.style.transform = 'translateX(' + targetX + 'px)';
+        });
+      });
+
+      setTimeout(() => {
+        isSpinning = false;
+        const uid = Date.now() + Math.random();
+        inventory.unshift({ ...winGift, uid });
+        saveState();
+        showWinModal(winGift, uid);
+        try { tg?.HapticFeedback?.notificationOccurred('success'); } catch (e) {}
+      }, 3750);
+    }
+
+    function showWinModal(gift, uid) {
+      document.getElementById('winEmoji').textContent = gift.emoji;
+      document.getElementById('winName').textContent = gift.name;
+      document.getElementById('winVal').textContent = gift.value;
+      const sellBtn = document.getElementById('sellNowBtn');
+      sellBtn.textContent = 'Обменять (+' + gift.value + ' ⭐)';
+      sellBtn.onclick = () => {
+        sellGift(uid);
+        closeModal();
+      };
+      document.getElementById('winModal').classList.add('active');
+    }
+
+    function closeModal() {
+      document.getElementById('winModal').classList.remove('active');
+    }
+
+    function sellGift(uid) {
+      const idx = inventory.findIndex(item => item.uid === uid);
+      if (idx === -1) return;
+      stars += inventory[idx].value;
+      inventory.splice(idx, 1);
+      haptic('light');
+      saveState();
+    }
+
+    function renderInventory() {
+      const invEl = document.getElementById('inventory');
+      if (inventory.length === 0) {
+        invEl.innerHTML = '<div class="empty-inv">Пока пусто. Откройте первый кейс за 15 ⭐!</div>';
+        return;
+      }
+      invEl.innerHTML = inventory.map(item =>
+        '<div class="inv-card">' +
+          '<div class="inv-emoji">' + item.emoji + '</div>' +
+          '<div class="inv-name">' + item.name + '</div>' +
+          '<button class="sell-btn" onclick="sellGift(' + item.uid + ')">Обменять на ' + item.value + ' ⭐</button>' +
+        '</div>'
+      ).join('');
+    }
+
+    renderIdleTrack();
+    saveState();
+  </script>
+</body>
+</html>
