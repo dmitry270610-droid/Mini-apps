@@ -3,9 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<script>document.write('<scr'+'ipt src="https:/'+'/telegram'+'.org/js/telegram-web-app.js"></scr'+'ipt>');</script>
-
-  <script src="https://telegram.org"></script>
+  <title>Star Empire Clans & Games</title>
+  <script>document.write('<scr'+'ipt src="https:/'+'/telegram'+'.org/js/telegram-web-app.js"></scr'+'ipt>');</script>
   <style>
     :root {
       --bg-grad: linear-gradient(160deg, #0b1120 0%, #17153b 50%, #1e1b4b 100%);
@@ -26,6 +25,7 @@
     .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
     .user-info { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .rank-badge { font-size: 10px; background: rgba(192, 132, 252, 0.18); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.4); padding: 2px 6px; border-radius: 6px; font-weight: 700; }
+    .clan-tag-pill { font-size: 10px; background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); padding: 2px 6px; border-radius: 6px; font-weight: 800; }
     .admin-tag { font-size: 10px; background: rgba(244, 63, 94, 0.22); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.5); padding: 2px 6px; border-radius: 6px; font-weight: 800; }
     .balance-box { display: flex; align-items: center; gap: 6px; background: rgba(251, 191, 36, 0.14); padding: 4px 8px; border-radius: 10px; border: 1px solid rgba(251, 191, 36, 0.35); }
     .balance-val { font-weight: 800; color: var(--gold); font-size: 14px; }
@@ -74,27 +74,27 @@
     .craft-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .craft-slot { background: rgba(15, 23, 42, 0.85); border: 1px dashed rgba(148, 163, 184, 0.35); border-radius: 12px; height: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
     .craft-slot.filled { border-style: solid; border-color: var(--purple); background: rgba(192, 132, 252, 0.12); }
-
-    .sub-nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; margin-bottom: 10px; }
-    .sub-btn { background: var(--card); color: var(--hint); border: 1px solid var(--border); border-radius: 9px; padding: 7px 3px; font-size: 11px; font-weight: 700; cursor: pointer; text-align: center; }
+    .games-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
+    .games-scroll::-webkit-scrollbar { display: none; }
+    .sub-btn { background: var(--card); color: var(--hint); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .sub-btn.active { background: rgba(56, 189, 248, 0.18); color: var(--accent); border-color: var(--accent); }
     .game-pane { display: none; }
     .game-pane.active { display: block; }
-    .crash-screen { background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); border-radius: 15px; height: 140px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--border); margin-bottom: 10px; }
+    .crash-screen { background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); border-radius: 15px; height: 135px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--border); margin-bottom: 10px; }
     .crash-mult { font-size: 34px; font-weight: 900; color: var(--text); }
     .crash-mult.win { color: var(--green); }
     .crash-mult.boom { color: var(--red); }
-    .upg-pair { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
-    .upg-slot { flex: 1; background: rgba(15, 23, 42, 0.85); border-radius: 12px; padding: 9px 6px; border: 1px solid var(--border); min-height: 82px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
-    .upg-wheel-wrap { position: relative; width: 164px; height: 164px; margin: 6px auto 14px; }
-    .upg-wheel { width: 100%; height: 100%; border-radius: 50%; background: conic-gradient(from 0deg, var(--green) 0deg, var(--red) 0deg); border: 4px solid rgba(255,255,255,0.14); }
-    .upg-wheel-center { position: absolute; inset: 26px; border-radius: 50%; background: var(--card-solid); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: var(--gold); z-index: 2; }
+    .upg-pair { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .upg-slot { flex: 1; background: rgba(15, 23, 42, 0.85); border-radius: 12px; padding: 9px 6px; border: 1px solid var(--border); min-height: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+    .upg-svg-wrap { position: relative; width: 168px; height: 168px; margin: 4px auto 12px; }
+    .upg-svg-wrap svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+    .upg-wheel-center { position: absolute; inset: 28px; border-radius: 50%; background: var(--card-solid); display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: var(--gold); z-index: 2; border: 1px solid var(--border); }
     .upg-spinner { position: absolute; inset: 0; z-index: 4; pointer-events: none; transform-origin: 50% 50%; }
-    .upg-pointer-top { position: absolute; top: -8px; left: 50%; width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 15px solid #ffffff; transform: translateX(-50%); filter: drop-shadow(0 0 6px #fff); }
+    .upg-pointer-top { position: absolute; top: -6px; left: 50%; width: 0; height: 0; border-left: 8px solid transparent; border-right: 8px solid transparent; border-top: 15px solid #ffffff; transform: translateX(-50%); filter: drop-shadow(0 0 6px #fff); }
     .select-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 12px; }
     .sel-item { background: var(--card); border: 1px solid var(--border); border-radius: 11px; padding: 7px 4px; text-align: center; cursor: pointer; }
     .sel-item.selected { border-color: var(--gold); background: rgba(251, 191, 36, 0.16); }
-    .coin-visual { font-size: 52px; margin: 8px 0; display: inline-block; transition: transform 1.2s ease-out; }
+    .coin-visual { font-size: 50px; margin: 6px 0; display: inline-block; transition: transform 1.2s ease-out; }
     .coin-sides { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
     .side-btn { background: rgba(15, 23, 42, 0.85); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px; font-weight: 700; font-size: 13px; cursor: pointer; }
     .side-btn.active { border-color: var(--gold); color: var(--gold); background: rgba(251, 191, 36, 0.14); }
@@ -107,22 +107,45 @@
     .cell { aspect-ratio: 1; background: var(--card); border-radius: 10px; border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 20px; cursor: pointer; }
     .cell.safe { background: rgba(16, 185, 129, 0.22); border-color: var(--green); }
     .cell.boom { background: rgba(244, 63, 94, 0.25); border-color: var(--red); }
+    .tower-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 6px; }
+    .tower-tile { height: 42px; background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border); border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 18px; cursor: pointer; }
+    .tower-tile.active-lvl { border-color: var(--accent); background: rgba(56, 189, 248, 0.12); }
+    .tower-tile.safe { border-color: var(--green); background: rgba(16, 185, 129, 0.22); }
+    .tower-tile.boom { border-color: var(--red); background: rgba(244, 63, 94, 0.25); }
+    .blur-silhouettes { display: flex; justify-content: center; gap: 14px; margin: 12px 0; font-size: 36px; }
+    .blur-item { filter: blur(5px); opacity: 0.85; transition: filter 0.5s, opacity 0.5s; }
+    .blur-item.revealed { filter: none; opacity: 1; }
+    .bh-arena { position: relative; width: 170px; height: 170px; margin: 4px auto 10px; border-radius: 50%; background: radial-gradient(circle, #000 18%, #311042 45%, #0f172a 75%); border: 1px solid rgba(192,132,252,0.3); display: flex; align-items: center; justify-content: center; }
+    .bh-core { width: 42px; height: 42px; border-radius: 50%; background: #000; box-shadow: 0 0 18px #a855f7; z-index: 2; }
+    .bh-ship { position: absolute; font-size: 20px; transition: transform 0.1s linear; }
+    .radar-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-bottom: 10px; }
+    .radar-cell { aspect-ratio: 1; background: rgba(15, 23, 42, 0.9); border: 1px solid var(--border); border-radius: 11px; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 800; cursor: pointer; }
+    .radar-cell.open-hint { background: rgba(56, 189, 248, 0.15); border-color: var(--accent); color: var(--accent); }
+    .radar-cell.open-prize { background: rgba(16, 185, 129, 0.25); border-color: var(--green); }
+    .radar-cell.open-trap { background: rgba(244, 63, 94, 0.25); border-color: var(--red); }
     .action-btn { width: 100%; background: linear-gradient(135deg, #38bdf8, #0284c7); color: #fff; border: none; border-radius: 12px; padding: 11px; font-size: 13px; font-weight: 800; cursor: pointer; }
     .action-btn.cashout { background: linear-gradient(135deg, #10b981, #059669); }
     .action-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-    .advent-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-    .adv-day { background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border); border-radius: 10px; padding: 7px 3px; text-align: center; cursor: pointer; }
-    .adv-day.today { border-color: var(--gold); background: rgba(251, 191, 36, 0.16); box-shadow: 0 0 10px rgba(251, 191, 36, 0.25); }
+    .advent-modal { position: fixed; inset: 0; background: radial-gradient(circle at top, #143628 0%, #09151e 65%, #060b14 100%); z-index: 90; display: none; flex-direction: column; padding: 14px; overflow-y: auto; }
+    .advent-modal.active { display: flex; }
+    .advent-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 16px; margin-bottom: 12px; }
+    .garland-strip { text-align: center; font-size: 16px; letter-spacing: 6px; margin-bottom: 10px; animation: garlandBlink 1.8s infinite alternate; }
+    @keyframes garlandBlink { 0% { opacity: 0.65; } 100% { opacity: 1; } }
+    .advent-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; padding-bottom: 20px; }
+    .adv-day { background: rgba(15, 35, 30, 0.85); border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 12px; padding: 8px 3px; text-align: center; cursor: pointer; }
+    .adv-day.super { border-color: rgba(244, 63, 94, 0.55); background: linear-gradient(160deg, rgba(159, 18, 57, 0.35), rgba(15, 23, 42, 0.9)); }
+    .adv-day.today { border: 2px solid var(--gold); background: rgba(251, 191, 36, 0.2); box-shadow: 0 0 14px rgba(251, 191, 36, 0.4); }
     .adv-day.opened { opacity: 0.45; border-color: var(--green); }
-    .adv-day.locked { opacity: 0.55; }
+    .adv-day.locked { opacity: 0.6; }
+    .advent-open-btn { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: 1px solid rgba(251, 191, 36, 0.5); border-radius: 11px; padding: 6px 9px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
     .chat-box { height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; padding-right: 4px; }
     .chat-msg { background: rgba(15, 23, 42, 0.75); border-radius: 9px; padding: 6px 9px; font-size: 12px; }
     .chat-msg b { color: var(--accent); font-size: 11px; }
     .chat-msg.adm b { color: var(--gold); }
-    .row-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px; }
+    .row-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px; gap: 6px; }
     .row-item:last-child { border-bottom: none; }
-    .nav-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border); display: flex; padding: 6px 4px; z-index: 50; }
-    .nav-btn { flex: 1; background: none; border: none; color: var(--hint); font-size: 10px; font-weight: 700; padding: 4px 2px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .nav-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border); display: flex; padding: 6px 2px; z-index: 50; }
+    .nav-btn { flex: 1; background: none; border: none; color: var(--hint); font-size: 9px; font-weight: 700; padding: 4px 1px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .nav-btn.active { color: var(--gold); }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
     .modal.active { display: flex; }
@@ -140,6 +163,7 @@
       <div class="user-info">
         <span id="userName">Игрок</span>
         <span class="rank-badge" id="rankBadge">Новичок</span>
+        <span class="clan-tag-pill" id="myClanTag" style="display:none;"></span>
         <span class="admin-tag" id="adminTag" style="display:none;">👑 ADMIN</span>
       </div>
       <div class="balance-box">
@@ -157,8 +181,9 @@
   <div class="top-strip">
     <div class="live-bar">
       <div class="live-dot"></div>
-      <div class="live-text" id="liveText">Подключение к Live-ленте...</div>
+      <div class="live-text" id="liveText">Загрузка Live-ленты...</div>
     </div>
+    <button class="advent-open-btn" onclick="openAdventModal()">🎄 Адвент</button>
     <div class="jackpot-pill" title="Общий банк джекпота">🏆 <span id="jackpotVal">50</span> ⭐</div>
   </div>
 
@@ -167,14 +192,24 @@
     <button class="airdrop-claim" onclick="claimAirdrop()">Забрать!</button>
   </div>
 
-  <!-- Вкладка 1: Кейсы, Адвент и Инвентарь -->
-  <div class="tab-section active" id="tab-cases">
-    <h2>🎄 Новогодний Адвент (13 дек — 3 янв) <button class="small-btn gold" onclick="toggleAdvent()">Открыть</button></h2>
-    <div class="card-box" id="adventBox" style="display:none;">
-      <div style="font-size:11px; color:var(--hint); margin-bottom:8px;">Открывайте окошко каждый день! 30 дек — 50 ⭐, 31 дек — 150 ⭐, 1 янв — 200 ⭐</div>
-      <div class="advent-grid" id="adventGrid"></div>
+  <!-- Отдельное новогоднее окно Адвент-календаря -->
+  <div class="advent-modal" id="adventModal">
+    <div class="advent-header">
+      <div>
+        <div style="font-size:16px; font-weight:800; color:#fbbf24;">🎄 Новогодний Адвент</div>
+        <div style="font-size:11px; color:#a7f3d0;">Открывайте подарки с 13 декабря по 3 января</div>
+      </div>
+      <button class="small-btn red" onclick="closeAdventModal()">✕ Закрыть</button>
     </div>
+    <div class="garland-strip">❄️✨🎄🎁🔔⭐❄️✨🎄</div>
+    <div style="font-size:11px; color:#cbd5e1; text-align:center; margin-bottom:10px;">
+      30 дек — <b>50 ⭐</b> • 31 дек — <b>150 ⭐</b> • 1 янв — <b>200 ⭐</b> • 2–3 янв — <b>40 ⭐</b>
+    </div>
+    <div class="advent-grid" id="adventGrid"></div>
+  </div>
 
+  <!-- Вкладка 1: Кейсы и Инвентарь -->
+  <div class="tab-section active" id="tab-cases">
     <div class="roulette-wrapper">
       <div class="pointer"></div>
       <div class="roulette-track" id="track"></div>
@@ -203,20 +238,26 @@
     <div class="select-grid" id="craftMyGrid"></div>
   </div>
 
-  <!-- Вкладка 3: Все 4 игры -->
+  <!-- Вкладка 3: Все 9 мини-игр -->
   <div class="tab-section" id="tab-games">
-    <div class="sub-nav">
+    <div class="games-scroll">
       <button class="sub-btn active" onclick="switchGame('crash', this)">🚀 Краш</button>
       <button class="sub-btn" onclick="switchGame('upgrade', this)">⚡ Апгрейд</button>
       <button class="sub-btn" onclick="switchGame('coin', this)">🪙 Монетка</button>
       <button class="sub-btn" onclick="switchGame('mines', this)">💣 Мины</button>
+      <button class="sub-btn" onclick="switchGame('dice', this)">🎲 Кости</button>
+      <button class="sub-btn" onclick="switchGame('tower', this)">🪜 Башня</button>
+      <button class="sub-btn" onclick="switchGame('container', this)">📦 Контейнер</button>
+      <button class="sub-btn" onclick="switchGame('blackhole', this)">🕳️ Дыра</button>
+      <button class="sub-btn" onclick="switchGame('radar', this)">🔦 Склад</button>
     </div>
 
+    <!-- 1. Краш -->
     <div class="game-pane active" id="game-crash">
       <div class="crash-screen">
         <div style="font-size:30px; margin-bottom:4px;" id="crashRocket">🚀</div>
         <div class="crash-mult" id="crashMult">x1.00</div>
-        <div id="crashSub" style="font-size:11px; color:var(--hint); margin-top:4px;">Ставка от 1 ⭐ (+2% в Джекпот)</div>
+        <div id="crashSub" style="font-size:11px; color:var(--hint); margin-top:4px;">Ставка от 1 ⭐</div>
       </div>
       <div class="card-box">
         <div class="mines-row">
@@ -227,6 +268,7 @@
       </div>
     </div>
 
+    <!-- 2. Апгрейд (векторный SVG-круг) -->
     <div class="game-pane" id="game-upgrade">
       <div class="card-box" style="text-align:center;">
         <div class="upg-pair">
@@ -234,8 +276,11 @@
           <div style="font-size:18px;">➔</div>
           <div class="upg-slot" id="upgToSlot"><div style="font-size:11px; color:var(--hint);">Цель</div></div>
         </div>
-        <div class="upg-wheel-wrap">
-          <div class="upg-wheel" id="upgWheel"></div>
+        <div class="upg-svg-wrap">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" fill="none" stroke="#f43f5e" stroke-width="14"></circle>
+            <circle id="upgGreenArc" cx="50" cy="50" r="42" fill="none" stroke="#10b981" stroke-width="14" stroke-dasharray="0 264" stroke-linecap="butt"></circle>
+          </svg>
           <div class="upg-wheel-center" id="upgChanceText">0%</div>
           <div class="upg-spinner" id="upgSpinner"><div class="upg-pointer-top"></div></div>
         </div>
@@ -247,6 +292,7 @@
       <div class="select-grid" id="upgTargetGrid"></div>
     </div>
 
+    <!-- 3. Монетка -->
     <div class="game-pane" id="game-coin">
       <div class="card-box" style="text-align:center;">
         <div class="coin-visual" id="coinVisual">🪙</div>
@@ -259,10 +305,11 @@
           <span style="font-size:13px;">Ставка (⭐):</span>
           <input type="number" class="bet-input" id="coinBet" value="5" min="1">
         </div>
-        <button class="action-btn" id="coinBtn" onclick="playCoinFlip()">Найти соперника</button>
+        <button class="action-btn" id="coinBtn" onclick="playCoinFlip()">Бросить монетку</button>
       </div>
     </div>
 
+    <!-- 4. Мины -->
     <div class="game-pane" id="game-mines">
       <div class="card-box">
         <div class="mines-row">
@@ -282,11 +329,106 @@
       </div>
       <div class="mines-grid" id="minesGrid"></div>
     </div>
+
+    <!-- 5. Кости (Dice) -->
+    <div class="game-pane" id="game-dice">
+      <div class="card-box" style="text-align:center;">
+        <div id="diceResult" style="font-size:28px; font-weight:900; margin:6px 0; color:var(--accent);">50.00</div>
+        <div style="font-size:12px; color:var(--hint); margin-bottom:8px;">Шанс победы: <b id="diceChanceVal" style="color:var(--gold);">50%</b> • Множитель: <b id="diceMultVal" style="color:var(--green);">x1.92</b></div>
+        <input type="range" id="diceSlider" min="5" max="90" value="50" style="width:100%; margin-bottom:12px;" oninput="updateDiceUI()">
+        <div class="mines-row">
+          <span style="font-size:13px;">Ставка (⭐):</span>
+          <input type="number" class="bet-input" id="diceBet" value="2" min="1">
+        </div>
+        <div class="coin-sides">
+          <button class="action-btn" onclick="playDice('under')">Меньше <span id="diceUnderNum">50</span></button>
+          <button class="action-btn cashout" onclick="playDice('over')">Больше <span id="diceOverNum">50</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Башня (Tower) -->
+    <div class="game-pane" id="game-tower">
+      <div class="card-box">
+        <div class="mines-row">
+          <span style="font-size:13px;">Ставка (⭐):</span>
+          <input type="number" class="bet-input" id="towerBet" value="2" min="1">
+        </div>
+        <div id="towerStatus" style="font-size:12px; color:var(--gold); font-weight:700; text-align:center; margin-bottom:8px;">5 этажей • До x6.80</div>
+        <div id="towerBoard" style="margin-bottom:10px;"></div>
+        <button class="action-btn" id="towerBtn" onclick="handleTowerAction()">Начать восхождение</button>
+      </div>
+    </div>
+
+    <!-- 7. Слепой Контейнер -->
+    <div class="game-pane" id="game-container">
+      <div class="card-box" style="text-align:center;">
+        <div style="font-size:13px; font-weight:800; color:var(--gold);">📦 Аукцион склада</div>
+        <div id="contSub" style="font-size:11px; color:var(--hint); margin-top:3px;">Перебейте ставку соперников за 8 сек и заберите всё внутри!</div>
+        <div class="blur-silhouettes" id="contSilhouettes">
+          <span class="blur-item">❓</span><span class="blur-item">❓</span><span class="blur-item">❓</span>
+        </div>
+        <div id="contBidInfo" style="font-size:14px; font-weight:800; margin-bottom:10px;">Текущая ставка: 15 ⭐</div>
+        <button class="action-btn" id="contBtn" onclick="handleContainerAction()">Начать аукцион (15 ⭐)</button>
+      </div>
+    </div>
+
+    <!-- 8. Орбита Чёрной Дыры -->
+    <div class="game-pane" id="game-blackhole">
+      <div class="card-box" style="text-align:center;">
+        <div class="bh-arena">
+          <div class="bh-core"></div>
+          <div class="bh-ship" id="bhShip">🛸</div>
+        </div>
+        <div id="bhMult" style="font-size:26px; font-weight:900; color:var(--purple);">x1.00</div>
+        <div id="bhSub" style="font-size:11px; color:var(--hint); margin-bottom:10px;">Удержитесь на орбите! Импульс откидывает от центра</div>
+        <div class="mines-row">
+          <span style="font-size:13px;">Ставка (⭐):</span>
+          <input type="number" class="bet-input" id="bhBet" value="3" min="1">
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="action-btn" id="bhMainBtn" onclick="handleBhAction()">Запуск</button>
+          <button class="small-btn gold" id="bhPulseBtn" onclick="useBhImpulse()" style="display:none; padding:0 14px;">⚡ Импульс</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. Ночной Склад (Радар) -->
+    <div class="game-pane" id="game-radar">
+      <div class="card-box">
+        <div class="mines-row">
+          <span style="font-size:13px;">Ставка (⭐):</span>
+          <input type="number" class="bet-input" id="radarBet" value="5" min="1">
+        </div>
+        <div id="radarStatus" style="font-size:12px; color:var(--accent); font-weight:700; text-align:center; margin-bottom:8px;">4 заряда фонарика • Цифра = призов рядом</div>
+        <div class="radar-grid" id="radarGrid"></div>
+        <button class="action-btn" id="radarBtn" onclick="startRadarGame()">Войти на склад</button>
+      </div>
+    </div>
+  </div>
+  <!-- Вкладка 4: Кланы и Батлы -->
+  <div class="tab-section" id="tab-clans">
+    <div id="myClanBox"></div>
+    <div id="createClanBox" class="card-box">
+      <div style="font-size:13px; font-weight:800; color:var(--gold); margin-bottom:6px;">🛡️ Создать свой клан (1 000 ⭐)</div>
+      <div style="font-size:11px; color:var(--hint); margin-bottom:8px;">Закрытый вход: вы сами принимаете заявки игроков и запускаете Батлы кланов!</div>
+      <div style="display:flex; gap:6px; margin-bottom:8px;">
+        <input type="text" class="txt-input" id="clanTagInput" style="width:74px; text-transform:uppercase;" maxlength="4" placeholder="ТЕГ">
+        <input type="text" class="txt-input" id="clanNameInput" style="flex:1;" maxlength="18" placeholder="Название клана">
+      </div>
+      <button class="action-btn" onclick="createClan()">Основать клан за 1 000 ⭐</button>
+    </div>
+
+    <h2>⚔️ Активные Батлы кланов</h2>
+    <div class="card-box" id="clanBattlesList"></div>
+
+    <h2>🏆 Топ Кланов</h2>
+    <div class="card-box" id="clansList"></div>
   </div>
 
-  <!-- Вкладка 4: Сообщество, Чат и Топ -->
+  <!-- Вкладка 5: Чат, Топ игроков и Переводы -->
   <div class="tab-section" id="tab-social">
-    <h2>💬 Общий чат игроков</h2>
+    <h2>💬 Общий чат игроков <button class="small-btn" onclick="loadChat()">🔄</button></h2>
     <div class="card-box">
       <div class="chat-box" id="chatBox"></div>
       <div style="display:flex; gap:6px;">
@@ -295,7 +437,7 @@
       </div>
     </div>
 
-    <h2>🏆 Топ-15 игроков</h2>
+    <h2>🏆 Топ-15 игроков <button class="small-btn" onclick="loadLeaderboard()">🔄</button></h2>
     <div class="card-box" id="leaderboardList"></div>
 
     <h2>🎁 Перевод звёзд другу</h2>
@@ -308,24 +450,29 @@
     </div>
   </div>
 
-  <!-- Вкладка 5: Профиль, Биржа и Админка -->
+  <!-- Вкладка 6: Профиль, Биржа и Админка -->
   <div class="tab-section" id="tab-profile">
-    <!-- Скрытая Админ-панель (видна ТОЛЬКО по твоему ID 1883448951) -->
     <div id="adminSection" style="display:none;">
-      <h2 style="color:#fda4af;">👑 Панель Администратора</h2>
+      <h2 style="color:#fda4af;">👑 Панель Администратора <button class="small-btn" onclick="loadAdminUsers()">🔄 Игроки</button></h2>
       <div class="card-box" style="border-color:rgba(244,63,94,0.45);">
-        <div style="font-size:11px; color:var(--hint); margin-bottom:6px;">Объявление в Live-ленту:</div>
-        <div style="display:flex; gap:6px; margin-bottom:10px;">
+        <div style="font-size:11px; color:var(--hint); margin-bottom:5px;">Объявление в Live-ленту и чат:</div>
+        <div style="display:flex; gap:6px; margin-bottom:9px;">
           <input type="text" class="txt-input" id="admAnnounce" style="flex:1;" placeholder="Текст для всех...">
           <button class="small-btn red" onclick="adminBroadcast()">В эфир</button>
         </div>
-        <div style="font-size:11px; color:var(--hint); margin-bottom:6px;">Запустить раздачу (Аирдроп):</div>
-        <div style="display:flex; gap:6px; margin-bottom:10px;">
+        <div style="font-size:11px; color:var(--hint); margin-bottom:5px;">Запустить раздачу (Аирдроп):</div>
+        <div style="display:flex; gap:6px; margin-bottom:9px;">
           <input type="number" class="bet-input" id="admDropVal" value="25" min="1">
           <button class="small-btn gold" style="flex:1;" onclick="adminStartAirdrop()">Раздать всем ⭐</button>
         </div>
-        <div style="font-size:11px; color:var(--hint); margin-bottom:6px;">Игроки в базе (нажмите чтобы выдать ⭐ или подарок):</div>
-        <div id="adminUsersList" style="max-height:200px; overflow-y:auto;"></div>
+        <div style="font-size:11px; color:var(--hint); margin-bottom:5px;">Выдать звёзды по ID вручную:</div>
+        <div style="display:flex; gap:6px; margin-bottom:9px;">
+          <input type="text" class="txt-input" id="admCustomId" style="flex:1;" placeholder="ID игрока">
+          <input type="number" class="bet-input" id="admCustomAmt" value="100" min="1">
+          <button class="small-btn gold" onclick="adminGiveCustom()">Выдать</button>
+        </div>
+        <div style="font-size:11px; color:var(--hint); margin-bottom:5px;">Все игроки в базе:</div>
+        <div id="adminUsersList" style="max-height:220px; overflow-y:auto;"></div>
       </div>
     </div>
 
@@ -352,7 +499,8 @@
     <button class="nav-btn active" onclick="switchTab('cases', this)">🎁<span>Кейсы</span></button>
     <button class="nav-btn" onclick="switchTab('craft', this)">⚒️<span>Крафт</span></button>
     <button class="nav-btn" onclick="switchTab('games', this)">🎮<span>Игры</span></button>
-    <button class="nav-btn" onclick="switchTab('social', this)">💬<span>Чат/Топ</span></button>
+    <button class="nav-btn" onclick="switchTab('clans', this)">🛡️<span>Кланы</span></button>
+    <button class="nav-btn" onclick="switchTab('social', this)">💬<span>Чат</span></button>
     <button class="nav-btn" onclick="switchTab('profile', this)">👤<span>Профиль</span></button>
   </div>
 
@@ -365,10 +513,8 @@
       <div class="modal-actions" id="modalActions"></div>
     </div>
   </div>
-
   <script>
     var DB_URL = 'https:/' + '/miniapps-4de4f-default-rtdb' + '.firebaseio' + '.com';
-
     var ADMIN_ID = '1883448951';
 
     var tg = window.Telegram && window.Telegram.WebApp;
@@ -404,24 +550,35 @@
       { id: 's3', name: '3 Звезды', emoji: '✨', value: 3, type: 'stars' },
       { id: 's5', name: '5 Звёзд', emoji: '🌟', value: 5, type: 'stars' },
       { id: 'heart', name: 'Сердечко', emoji: '💝', value: 10, type: 'gift' },
+      { id: 'candy', name: 'Леденец', emoji: '🍭', value: 12, type: 'gift' },
       { id: 'bear', name: 'Мишка', emoji: '🧸', value: 15, type: 'gift' },
+      { id: 'ginger', name: 'Пряник', emoji: '🍪', value: 20, type: 'gift' },
       { id: 'rose', name: 'Роза', emoji: '🌹', value: 25, type: 'gift' },
+      { id: 'tree', name: 'Ёлочка', emoji: '🎄', value: 32, type: 'gift' },
       { id: 'cake', name: 'Торт', emoji: '🎂', value: 40, type: 'gift' },
+      { id: 'hat', name: 'Шляпа', emoji: '🎩', value: 50, type: 'gift' },
       { id: 'bouquet', name: 'Букет', emoji: '💐', value: 60, type: 'gift' },
       { id: 'champagne', name: 'Шампанское', emoji: '🍾', value: 75, type: 'gift' },
+      { id: 'orb', name: 'Шар магии', emoji: '🔮', value: 85, type: 'gift' },
       { id: 'rocket', name: 'Ракета', emoji: '🚀', value: 95, type: 'gift' },
+      { id: 'frog', name: 'Лягушка', emoji: '🐸', value: 115, type: 'gift' },
       { id: 'ring', name: 'Кольцо', emoji: '💍', value: 140, type: 'gift' },
-      { id: 'trophy', name: 'Кубок', emoji: '🏆', value: 185, type: 'gift' },
-      { id: 'cap', name: 'Кепка Durov', emoji: '🧢', value: 250, type: 'gift' },
-      { id: 'bag', name: 'Рюкзак', emoji: '🎒', value: 320, type: 'gift' },
+      { id: 'skull', name: 'Череп', emoji: '💀', value: 165, type: 'gift' },
+      { id: 'trophy', name: 'Кубок', emoji: '🏆', value: 190, type: 'gift' },
+      { id: 'lovebox', name: 'Сердце-бокс', emoji: '💌', value: 220, type: 'gift' },
+      { id: 'cap', name: 'Кепка Durov', emoji: '🧢', value: 260, type: 'gift' },
+      { id: 'potion', name: 'Эликсир', emoji: '🧪', value: 300, type: 'gift' },
+      { id: 'bag', name: 'Рюкзак', emoji: '🎒', value: 350, type: 'gift' },
       { id: 'watch', name: 'Часы Rolex', emoji: '⌚', value: 450, type: 'gift' },
       { id: 'glasses', name: 'Очки Паши', emoji: '🕶️', value: 600, type: 'gift' },
-      { id: 'pepe', name: 'Золотой Пепе', emoji: '🐸', value: 800, type: 'gift' },
-      { id: 'sphinx', name: 'Сфинкс', emoji: '🐈‍⬛', value: 1050, type: 'gift' },
-      { id: 'car', name: 'Спорткар', emoji: '🏎️', value: 1350, type: 'gift' },
-      { id: 'diamond', name: 'Бриллиант', emoji: '💎', value: 1700, type: 'gift' },
-      { id: 'crown', name: 'Корона', emoji: '👑', value: 2300, type: 'gift' },
-      { id: 'ufo', name: 'НЛО', emoji: '🛸', value: 3000, type: 'gift' }
+      { id: 'pepe', name: 'Золотой Пепе', emoji: '👑🐸', value: 850, type: 'gift' },
+      { id: 'sphinx', name: 'Сфинкс', emoji: '🐈‍⬛', value: 1150, type: 'gift' },
+      { id: 'car', name: 'Спорткар', emoji: '🏎️', value: 1500, type: 'gift' },
+      { id: 'yacht', name: 'Яхта', emoji: '🛥️', value: 2000, type: 'gift' },
+      { id: 'diamond', name: 'Бриллиант', emoji: '💎', value: 2800, type: 'gift' },
+      { id: 'crown', name: 'Корона', emoji: '👑', value: 4500, type: 'gift' },
+      { id: 'ufo', name: 'НЛО', emoji: '🛸', value: 7000, type: 'gift' },
+      { id: 'plushpepe', name: 'Plush Pepe', emoji: '💎🐸', value: 10000, type: 'gift' }
     ];
 
     var CASES = [
@@ -429,40 +586,40 @@
         id: 'starter', name: 'Стартовый', icon: '📦', price: 15, desc: 'Пусто, 1–5 ⭐ или подарки до 40 ⭐',
         pool: [
           { item: ITEMS[0], weight: 32 }, { item: ITEMS[1], weight: 25 }, { item: ITEMS[2], weight: 17 },
-          { item: ITEMS[3], weight: 12 }, { item: ITEMS[5], weight: 8 }, { item: ITEMS[6], weight: 4 },
-          { item: ITEMS[8], weight: 2 }
+          { item: ITEMS[3], weight: 12 }, { item: ITEMS[5], weight: 7 }, { item: ITEMS[7], weight: 5 },
+          { item: ITEMS[11], weight: 2 }
         ]
       },
       {
         id: 'lucky', name: 'Удачный', icon: '🎁', price: 30, desc: 'Подарки до 95 ⭐ (Ракета)',
         pool: [
           { item: ITEMS[0], weight: 22 }, { item: ITEMS[3], weight: 24 }, { item: ITEMS[4], weight: 22 },
-          { item: ITEMS[5], weight: 15 }, { item: ITEMS[7], weight: 10 }, { item: ITEMS[9], weight: 5 },
-          { item: ITEMS[11], weight: 2 }
+          { item: ITEMS[6], weight: 14 }, { item: ITEMS[9], weight: 10 }, { item: ITEMS[13], weight: 6 },
+          { item: ITEMS[16], weight: 2 }
         ]
       },
       {
-        id: 'vip', name: 'VIP-кейс', icon: '💠', price: 50, desc: 'Шанс на Кепку Durov (250 ⭐)',
+        id: 'vip', name: 'VIP-кейс', icon: '💠', price: 50, desc: 'Шанс на Кепку Durov (260 ⭐)',
         pool: [
-          { item: ITEMS[4], weight: 28 }, { item: ITEMS[5], weight: 26 }, { item: ITEMS[7], weight: 22 },
-          { item: ITEMS[8], weight: 12 }, { item: ITEMS[10], weight: 7 }, { item: ITEMS[12], weight: 4 },
-          { item: ITEMS[14], weight: 1 }
+          { item: ITEMS[4], weight: 28 }, { item: ITEMS[7], weight: 25 }, { item: ITEMS[10], weight: 21 },
+          { item: ITEMS[12], weight: 13 }, { item: ITEMS[15], weight: 8 }, { item: ITEMS[19], weight: 4 },
+          { item: ITEMS[22], weight: 1 }
         ]
       },
       {
-        id: 'legend', name: 'Легендарный', icon: '👑', price: 150, desc: 'Шанс выбить Золотого Пепе (800 ⭐)',
+        id: 'legend', name: 'Легендарный', icon: '👑', price: 150, desc: 'Шанс выбить Золотого Пепе (850 ⭐)',
         pool: [
-          { item: ITEMS[8], weight: 32 }, { item: ITEMS[10], weight: 28 }, { item: ITEMS[12], weight: 18 },
-          { item: ITEMS[14], weight: 11 }, { item: ITEMS[16], weight: 6 }, { item: ITEMS[17], weight: 4 },
-          { item: ITEMS[18], weight: 1 }
+          { item: ITEMS[11], weight: 32 }, { item: ITEMS[14], weight: 26 }, { item: ITEMS[18], weight: 19 },
+          { item: ITEMS[21], weight: 12 }, { item: ITEMS[25], weight: 6 }, { item: ITEMS[26], weight: 4 },
+          { item: ITEMS[27], weight: 1 }
         ]
       },
       {
-        id: 'mythic', name: 'Мифический', icon: '🔥', price: 400, desc: 'Супер-дроп: НЛО за 3 000 ⭐',
+        id: 'mythic', name: 'Мифический', icon: '🔥', price: 400, desc: 'Супер-дроп: Plush Pepe за 10 000 ⭐',
         pool: [
-          { item: ITEMS[13], weight: 35 }, { item: ITEMS[15], weight: 28 }, { item: ITEMS[17], weight: 18 },
-          { item: ITEMS[19], weight: 11 }, { item: ITEMS[21], weight: 5 }, { item: ITEMS[22], weight: 2 },
-          { item: ITEMS[23], weight: 1 }
+          { item: ITEMS[20], weight: 35 }, { item: ITEMS[24], weight: 27 }, { item: ITEMS[28], weight: 18 },
+          { item: ITEMS[30], weight: 11 }, { item: ITEMS[32], weight: 6 }, { item: ITEMS[33], weight: 2 },
+          { item: ITEMS[34], weight: 1 }
         ]
       }
     ];
@@ -480,12 +637,11 @@
 
     var refCount = Number(localStorage.getItem('se_refs') || 0);
     var refClaimed = localStorage.getItem('se_ref_done') === '1';
+    var myClanId = localStorage.getItem('se_clan_id') || '';
 
     var marketMods = {};
     var isBusy = false;
-    var allUsersCache = {};
     var currentAirdrop = null;
-    var jackpotPool = 50;
 
     function fbReq(path, method, body) {
       var opts = { method: method || 'GET', headers: { 'Content-Type': 'application/json' } };
@@ -494,14 +650,15 @@
     }
 
     function syncUserToCloud() {
+      var lvl = Math.floor(xp / 100) + 1;
       var payload = {
         id: userId,
         name: userName,
         stars: stars,
         xp: xp,
-        level: Math.floor(xp / 100) + 1,
-        rank: getRankName(Math.floor(xp / 100) + 1),
-        invCount: inventory.length,
+        level: lvl,
+        rank: getRankName(lvl),
+        clanId: myClanId,
         refs: refCount,
         updatedAt: Date.now()
       };
@@ -513,7 +670,7 @@
         if (data && typeof data.stars === 'number') {
           if (data.adminGiftStars && data.adminGiftStars > 0) {
             stars += Number(data.adminGiftStars);
-            showInfoModal('🎁 Подарок от Админа!', '👑', '+' + data.adminGiftStars + ' ⭐', 'Администратор пополнил ваш баланс');
+            showInfoModal('🎁 Подарок!', '👑', '+' + data.adminGiftStars + ' ⭐', 'Вам поступили звёзды на баланс');
             fbReq('/users/' + userId + '/adminGiftStars', 'PUT', 0);
           }
           if (data.adminGiftItem) {
@@ -522,19 +679,19 @@
               var uid = Date.now() + Math.random();
               inventory.unshift({ id: it.id, name: it.name, emoji: it.emoji, value: it.value, uid: uid });
               if (unlocked.indexOf(it.id) === -1) unlocked.push(it.id);
-              showInfoModal('🎁 Подарок от Админа!', it.emoji, it.name, 'Подарок добавлен в ваш инвентарь');
+              showInfoModal('🎁 Подарок!', it.emoji, it.name, 'Подарок добавлен в инвентарь');
             }
             fbReq('/users/' + userId + '/adminGiftItem', 'PUT', null);
-          }
-          if (data.forceSyncStars !== undefined && data.forceSyncStars !== null) {
-            stars = Number(data.forceSyncStars);
-            fbReq('/users/' + userId + '/forceSyncStars', 'PUT', null);
           }
           if (typeof data.refs === 'number' && data.refs > refCount) {
             var diffRefs = data.refs - refCount;
             refCount = data.refs;
             stars += diffRefs * 25;
             addXp(diffRefs * 50);
+          }
+          if (data.clanId !== undefined) {
+            myClanId = data.clanId || '';
+            localStorage.setItem('se_clan_id', myClanId);
           }
         }
         checkReferral();
@@ -599,6 +756,7 @@
       localStorage.setItem('se_promos', JSON.stringify(usedPromos));
       localStorage.setItem('se_advent', JSON.stringify(adventOpened));
       localStorage.setItem('se_refs', refCount);
+      localStorage.setItem('se_clan_id', myClanId);
 
       document.getElementById('balance').textContent = stars;
       document.getElementById('refCount').textContent = refCount;
@@ -646,13 +804,14 @@
 
     function pushCloudLive(text) {
       fbReq('/live', 'POST', { text: text, ts: Date.now() });
+      document.getElementById('liveText').textContent = text;
     }
 
     function addToJackpot(betAmount) {
       var add = Math.max(1, Math.floor(betAmount * 0.05));
       fbReq('/jackpot', 'GET').then(function(cur) {
         var next = (typeof cur === 'number' ? cur : 50) + add;
-        if (Math.random() < 0.015 && next >= 80) {
+        if (Math.random() < 0.012 && next >= 100) {
           stars += next;
           pushCloudLive('🔥 ' + userName + ' СОРВАЛ ДЖЕКПОТ +' + next + ' ⭐!');
           showInfoModal('🏆 ДЖЕКПОТ ВАШ!', '🔥', '+' + next + ' ⭐', 'Вы сорвали общий накопительный банк!');
@@ -678,17 +837,21 @@
     }
 
     function pollCloudState() {
-      fbReq('/live?orderBy="$key"&limitToLast=1', 'GET').then(function(data) {
-        if (data) {
+      fbReq('/live', 'GET').then(function(data) {
+        if (data && typeof data === 'object') {
           var keys = Object.keys(data);
-          if (keys.length > 0 && data[keys[0]].text) {
-            document.getElementById('liveText').textContent = data[keys[0]].text;
+          if (keys.length > 0) {
+            var lastItem = data[keys[keys.length - 1]];
+            if (lastItem && lastItem.text) {
+              document.getElementById('liveText').textContent = lastItem.text;
+            }
           }
+        } else {
+          document.getElementById('liveText').textContent = 'Добро пожаловать в Star Empire!';
         }
       });
       fbReq('/jackpot', 'GET').then(function(val) {
         if (typeof val === 'number') {
-          jackpotPool = val;
           document.getElementById('jackpotVal').textContent = val;
         }
       });
@@ -722,16 +885,20 @@
       { key: '12-27', label: '27 дек', stars: 12 },
       { key: '12-28', label: '28 дек', stars: 12 },
       { key: '12-29', label: '29 дек', stars: 15 },
-      { key: '12-30', label: '30 дек', stars: 50 },
-      { key: '12-31', label: '31 дек', stars: 150 },
-      { key: '01-01', label: '1 янв', stars: 200 },
-      { key: '01-02', label: '2 янв', stars: 40 },
-      { key: '01-03', label: '3 янв', stars: 40 }
+      { key: '12-30', label: '30 дек', stars: 50, superDay: true },
+      { key: '12-31', label: '31 дек', stars: 150, superDay: true },
+      { key: '01-01', label: '1 янв', stars: 200, superDay: true },
+      { key: '01-02', label: '2 янв', stars: 40, superDay: true },
+      { key: '01-03', label: '3 янв', stars: 40, superDay: true }
     ];
 
-    function toggleAdvent() {
-      var box = document.getElementById('adventBox');
-      box.style.display = box.style.display === 'none' ? 'block' : 'none';
+    function openAdventModal() {
+      renderAdvent();
+      document.getElementById('adventModal').classList.add('active');
+    }
+
+    function closeAdventModal() {
+      document.getElementById('adventModal').classList.remove('active');
     }
 
     function getTodayKey() {
@@ -750,10 +917,10 @@
         var item = ADVENT_DAYS[i];
         var isOpened = adventOpened.indexOf(item.key) !== -1;
         var isToday = (item.key === today);
-        var cls = 'adv-day' + (isOpened ? ' opened' : (isToday ? ' today' : ' locked'));
+        var cls = 'adv-day' + (item.superDay ? ' super' : '') + (isOpened ? ' opened' : (isToday ? ' today' : ' locked'));
         html += '<div class="' + cls + '" onclick="openAdventDay(\'' + item.key + '\')">';
         html += '<div style="font-size:10px; font-weight:700;">' + item.label + '</div>';
-        html += '<div style="font-size:16px; margin:2px 0;">' + (isOpened ? '✅' : (isToday ? '🎁' : '🔒')) + '</div>';
+        html += '<div style="font-size:17px; margin:2px 0;">' + (isOpened ? '✅' : (isToday ? '🎁' : '🔒')) + '</div>';
         html += '<div style="font-size:10px; color:var(--gold); font-weight:800;">' + item.stars + ' ⭐</div>';
         html += '</div>';
       }
@@ -764,7 +931,7 @@
       var today = getTodayKey();
       if (adventOpened.indexOf(key) !== -1) return;
       if (key !== today && !isAdmin) {
-        showInfoModal('Рано или поздно', '⏳', 'Окошко закрыто', 'Каждое окошко открывается строго в свой день!');
+        showInfoModal('Закрыто', '⏳', 'Ещё не наступил этот день', 'Окошко откроется строго ' + key);
         return;
       }
       var item = ADVENT_DAYS.find(function(x) { return x.key === key; });
@@ -773,7 +940,7 @@
       stars += item.stars;
       addXp(25);
       haptic('medium');
-      pushCloudLive('🎄 ' + userName + ' открыл Адвент (' + item.label + ') и получил +' + item.stars + ' ⭐!');
+      pushCloudLive('🎄 ' + userName + ' открыл Адвент (' + item.label + ') и забрал +' + item.stars + ' ⭐!');
       saveAll();
       showInfoModal('🎄 С Наступающим!', '🎁', item.label, 'Вы получили +' + item.stars + ' ⭐');
     }
@@ -786,8 +953,9 @@
       var btns = document.querySelectorAll('.nav-btn');
       for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
       el.classList.add('active');
+      if (tab === 'clans') loadClans();
       if (tab === 'social') { loadChat(); loadLeaderboard(); }
-      if (tab === 'profile' && isAdmin) { loadAdminUsers(); }
+      if (tab === 'profile' && isAdmin) loadAdminUsers();
     }
 
     function switchGame(game, el) {
@@ -873,6 +1041,7 @@
       stars -= box.price;
       isBusy = true;
       addXp(Math.max(10, Math.floor(box.price / 2)));
+      addClanPoints(Math.max(5, Math.floor(box.price / 2)));
       haptic('medium');
       saveAll();
 
@@ -1022,7 +1191,7 @@
         }
       }
       slotsEl.innerHTML = sHtml;
-      document.getElementById('craftInfo').textContent = 'Сумма: ' + sum + ' ⭐ (награда до ' + Math.round(sum * 2.2) + ' ⭐)';
+      document.getElementById('craftInfo').textContent = 'Сумма: ' + sum + ' ⭐ (награда до ' + Math.round(sum * 2.1) + ' ⭐)';
       document.getElementById('craftBtn').disabled = (craftUids.length < 3 || isBusy);
 
       var gridEl = document.getElementById('craftMyGrid');
@@ -1055,9 +1224,10 @@
       craftUids = [];
       upgFromUid = null;
       addXp(25);
+      addClanPoints(15);
       haptic('medium');
 
-      var mult = 0.8 + Math.random() * 1.4;
+      var mult = 0.72 + Math.random() * 1.35;
       var targetVal = sum * mult;
       var gifts = ITEMS.filter(function(x) { return x.type === 'gift'; });
       var best = gifts[0];
@@ -1096,12 +1266,13 @@
         isBusy = true;
         crashMultVal = 1.0;
         addXp(10);
+        addClanPoints(bet);
         addToJackpot(bet);
 
         var r = Math.random();
-        if (r < 0.36) crashTarget = 1.05 + Math.random() * 0.45;
-        else if (r < 0.8) crashTarget = 1.5 + Math.random() * 2.0;
-        else crashTarget = 3.5 + Math.random() * 8.0;
+        if (r < 0.42) crashTarget = 1.02 + Math.random() * 0.35;
+        else if (r < 0.82) crashTarget = 1.38 + Math.random() * 1.85;
+        else crashTarget = 3.25 + Math.random() * 7.5;
 
         multEl.className = 'crash-mult';
         multEl.textContent = 'x1.00';
@@ -1198,21 +1369,21 @@
 
       var btn = document.getElementById('upgBtn');
       var chanceText = document.getElementById('upgChanceText');
-      var wheel = document.getElementById('upgWheel');
+      var greenArc = document.getElementById('upgGreenArc');
 
       if (!fromItem || !toItem || getItemPrice(toItem) <= getItemPrice(fromItem)) {
         chanceText.style.fontSize = (fromItem && toItem) ? '11px' : '19px';
         chanceText.textContent = (fromItem && toItem) ? 'Нужно дороже!' : '0%';
-        wheel.style.background = 'conic-gradient(from 0deg, var(--green) 0deg, var(--red) 0deg)';
+        greenArc.setAttribute('stroke-dasharray', '0 264');
         btn.disabled = true;
         return;
       }
 
       chanceText.style.fontSize = '20px';
-      var chance = Math.min(78, Math.max(3, Math.floor((getItemPrice(fromItem) / getItemPrice(toItem)) * 88)));
-      var deg = (chance / 100) * 360;
+      var chance = Math.min(75, Math.max(3, Math.floor((getItemPrice(fromItem) / getItemPrice(toItem)) * 84)));
+      var arcLen = Number(((chance / 100) * 263.89).toFixed(2));
       chanceText.textContent = chance + '%';
-      wheel.style.background = 'conic-gradient(from 0deg, var(--green) 0deg ' + deg + 'deg, var(--red) ' + deg + 'deg 360deg)';
+      greenArc.setAttribute('stroke-dasharray', arcLen + ' 264');
       btn.disabled = false;
       btn.dataset.chance = chance;
     }
@@ -1228,6 +1399,7 @@
       isBusy = true;
       btn.disabled = true;
       addXp(15);
+      addClanPoints(10);
       haptic('medium');
 
       var roll = Math.random() * 100;
@@ -1278,6 +1450,7 @@
       stars -= bet;
       isBusy = true;
       addXp(10);
+      addClanPoints(bet);
       addToJackpot(bet);
       saveAll();
 
@@ -1288,7 +1461,7 @@
       statusEl.textContent = 'Подбрасываем монетку...';
       haptic('medium');
 
-      var isWin = Math.random() < 0.48;
+      var isWin = Math.random() < 0.46;
       var resultSide = isWin ? coinChoice : (coinChoice === 'heads' ? 'tails' : 'heads');
       coinDeg += 1800;
       coinEl.style.transform = 'rotateY(' + coinDeg + 'deg)';
@@ -1310,6 +1483,7 @@
         saveAll();
       }, 1300);
     }
+
     var minesCount = 3;
     var mineActive = false;
     var mineBetVal = 1;
@@ -1328,7 +1502,7 @@
       if (opened === 0) return 1.0;
       var mult = 1.0;
       for (var i = 0; i < opened; i++) {
-        mult *= (25 - i) / (25 - minesCount - i) * 0.96;
+        mult *= (25 - i) / (25 - minesCount - i) * 0.95;
       }
       return Math.max(1.05, Number(mult.toFixed(2)));
     }
@@ -1360,6 +1534,7 @@
         isBusy = true;
         mineRevealed = 0;
         addXp(10);
+        addClanPoints(bet);
         addToJackpot(bet);
         mineBoard = [];
         for (var i = 0; i < 25; i++) mineBoard.push({ isMine: false, open: false });
@@ -1419,19 +1594,656 @@
       }
     }
 
-    function loadChat() {
-      fbReq('/chat?orderBy="$key"&limitToLast=20', 'GET').then(function(data) {
-        var box = document.getElementById('chatBox');
-        if (!data) { box.innerHTML = '<div style="font-size:11px; color:var(--hint);">Сообщений пока нет</div>'; return; }
-        var keys = Object.keys(data);
+    function updateDiceUI() {
+      var ch = Number(document.getElementById('diceSlider').value);
+      var mult = Number((94 / ch).toFixed(2));
+      document.getElementById('diceChanceVal').textContent = ch + '%';
+      document.getElementById('diceMultVal').textContent = 'x' + mult;
+      document.getElementById('diceUnderNum').textContent = ch;
+      document.getElementById('diceOverNum').textContent = (100 - ch);
+    }
+
+    function playDice(dir) {
+      if (isBusy) return;
+      var bet = Math.floor(Number(document.getElementById('diceBet').value));
+      if (!bet || bet < 1 || bet > stars) return;
+      var ch = Number(document.getElementById('diceSlider').value);
+      var mult = Number((94 / ch).toFixed(2));
+
+      stars -= bet;
+      addXp(8);
+      addClanPoints(bet);
+      addToJackpot(bet);
+
+      var roll = Number((Math.random() * 100).toFixed(2));
+      var win = (dir === 'under') ? (roll < ch) : (roll > (100 - ch));
+      var resEl = document.getElementById('diceResult');
+      resEl.textContent = roll.toFixed(2);
+
+      if (win) {
+        var winStars = Math.max(1, Math.floor(bet * mult));
+        stars += winStars;
+        resEl.style.color = 'var(--green)';
+        if (mult >= 2.5) pushCloudLive(userName + ' выбил x' + mult + ' в Костях (+' + winStars + ' ⭐)!');
+        haptic('medium');
+      } else {
+        resEl.style.color = 'var(--red)';
+        haptic('heavy');
+      }
+      saveAll();
+    }
+
+    var towerActive = false;
+    var towerBetVal = 2;
+    var towerLevel = 0;
+    var towerBombs = [];
+    var TOWER_MULTS = [1.42, 2.05, 3.00, 4.45, 6.80];
+
+    function renderTowerBoard(revealAll) {
+      var board = document.getElementById('towerBoard');
+      var html = '';
+      for (var lvl = 4; lvl >= 0; lvl--) {
+        html += '<div class="tower-row">';
+        for (var col = 0; col < 3; col++) {
+          var cls = 'tower-tile';
+          var txt = 'x' + TOWER_MULTS[lvl];
+          if (towerActive && lvl === towerLevel) cls += ' active-lvl';
+          if (lvl < towerLevel) {
+            if (towerBombs[lvl] === col) { cls += ' boom'; txt = '💣'; }
+            else { cls += ' safe'; txt = '⭐'; }
+          } else if (revealAll && towerBombs[lvl] === col) {
+            cls += ' boom'; txt = '💣';
+          }
+          html += '<div class="' + cls + '" onclick="clickTowerTile(' + lvl + ',' + col + ')">' + txt + '</div>';
+        }
+        html += '</div>';
+      }
+      board.innerHTML = html;
+    }
+
+    function handleTowerAction() {
+      var btn = document.getElementById('towerBtn');
+      if (!towerActive) {
+        var bet = Math.floor(Number(document.getElementById('towerBet').value));
+        if (!bet || bet < 1 || bet > stars || isBusy) return;
+        stars -= bet;
+        towerBetVal = bet;
+        towerActive = true;
+        isBusy = true;
+        towerLevel = 0;
+        towerBombs = [];
+        for (var i = 0; i < 5; i++) towerBombs.push(Math.floor(Math.random() * 3));
+        addXp(10);
+        addClanPoints(bet);
+        addToJackpot(bet);
+        btn.className = 'action-btn cashout';
+        btn.disabled = true;
+        btn.textContent = 'Выберите плитку 1 этажа';
+        document.getElementById('towerStatus').textContent = 'Этаж 1 из 5';
+        haptic('medium');
+        saveAll();
+        renderTowerBoard(false);
+      } else {
+        var mult = TOWER_MULTS[towerLevel - 1];
+        var winStars = Math.max(1, Math.floor(towerBetVal * mult));
+        stars += winStars;
+        towerActive = false;
+        isBusy = false;
+        btn.className = 'action-btn';
+        btn.disabled = false;
+        btn.textContent = 'Начать восхождение';
+        document.getElementById('towerStatus').textContent = 'Вы забрали +' + winStars + ' ⭐ (x' + mult + ')!';
+        pushCloudLive(userName + ' покорил Башню и забрал +' + winStars + ' ⭐!');
+        haptic('medium');
+        saveAll();
+        renderTowerBoard(true);
+      }
+    }
+
+    function clickTowerTile(lvl, col) {
+      if (!towerActive || lvl !== towerLevel) return;
+      var btn = document.getElementById('towerBtn');
+      if (towerBombs[lvl] === col) {
+        towerActive = false;
+        isBusy = false;
+        btn.className = 'action-btn';
+        btn.disabled = false;
+        btn.textContent = 'Начать восхождение';
+        document.getElementById('towerStatus').textContent = 'Ловушка! Вы сорвались 💥';
+        haptic('heavy');
+        renderTowerBoard(true);
+      } else {
+        towerLevel++;
+        haptic('light');
+        if (towerLevel >= 5) {
+          handleTowerAction();
+        } else {
+          var mult = TOWER_MULTS[towerLevel - 1];
+          var winNow = Math.max(1, Math.floor(towerBetVal * mult));
+          btn.disabled = false;
+          btn.textContent = 'Забрать ' + winNow + ' ⭐ (x' + mult + ')';
+          document.getElementById('towerStatus').textContent = 'Этаж ' + (towerLevel + 1) + ' из 5';
+          renderTowerBoard(false);
+        }
+      }
+    }
+    var contActive = false;
+    var contBid = 15;
+    var contLoot = [];
+    var contTimer = null;
+
+    function handleContainerAction() {
+      var btn = document.getElementById('contBtn');
+      var sub = document.getElementById('contSub');
+      var info = document.getElementById('contBidInfo');
+      var sil = document.getElementById('contSilhouettes');
+
+      if (!contActive) {
+        if (stars < 15 || isBusy) return;
+        stars -= 15;
+        contBid = 15;
+        contActive = true;
+        isBusy = true;
+        addXp(15);
+        addClanPoints(15);
+        addToJackpot(15);
+        saveAll();
+
+        var gifts = ITEMS.filter(function(x) { return x.type === 'gift'; });
+        contLoot = [];
+        var sHtml = '';
+        for (var i = 0; i < 3; i++) {
+          var isEmpty = Math.random() < 0.45;
+          var pick = isEmpty ? ITEMS[0] : gifts[Math.floor(Math.random() * 14)];
+          contLoot.push(pick);
+          sHtml += '<span class="blur-item">' + (isEmpty ? '📦' : pick.emoji) + '</span>';
+        }
+        sil.innerHTML = sHtml;
+        sub.textContent = 'Аукцион идёт! Соперники могут перебить ставку!';
+        info.textContent = 'Ваша ставка: 15 ⭐ (лидируете)';
+        btn.className = 'action-btn cashout';
+        btn.textContent = 'Перебить (+5 ⭐)';
+        haptic('medium');
+
+        var sec = 6;
+        contTimer = setInterval(function() {
+          sec--;
+          if (sec > 0 && Math.random() < 0.45) {
+            contBid += 5;
+            info.textContent = 'Соперник поднял ставку до ' + contBid + ' ⭐!';
+          }
+          if (sec <= 0) {
+            clearInterval(contTimer);
+            contActive = false;
+            isBusy = false;
+            var nodes = sil.querySelectorAll('.blur-item');
+            for (var k = 0; k < nodes.length; k++) nodes[k].classList.add('revealed');
+
+            var wonItems = contLoot.filter(function(x) { return x.type === 'gift'; });
+            if (wonItems.length > 0) {
+              for (var m = 0; m < wonItems.length; m++) {
+                var w = wonItems[m];
+                inventory.unshift({ id: w.id, name: w.name, emoji: w.emoji, value: w.value, uid: Date.now() + Math.random() });
+                if (unlocked.indexOf(w.id) === -1) unlocked.push(w.id);
+              }
+              sub.textContent = 'Контейнер ваш! Найдено подарков: ' + wonItems.length;
+              pushCloudLive(userName + ' выкупил Слепой Контейнер с ' + wonItems.length + ' подарками 📦!');
+            } else {
+              sub.textContent = 'Внутри оказалось пусто 💨';
+            }
+            btn.className = 'action-btn';
+            btn.textContent = 'Начать аукцион (15 ⭐)';
+            saveAll();
+          }
+        }, 1000);
+      } else {
+        if (stars < 5) return;
+        stars -= 5;
+        contBid += 5;
+        info.textContent = 'Вы перебили ставку: ' + contBid + ' ⭐!';
+        haptic('light');
+        saveAll();
+      }
+    }
+
+    var bhActive = false;
+    var bhBetVal = 3;
+    var bhMultVal = 1.0;
+    var bhRadius = 64;
+    var bhAngle = 0;
+    var bhTimer = null;
+
+    function handleBhAction() {
+      var btn = document.getElementById('bhMainBtn');
+      var pulseBtn = document.getElementById('bhPulseBtn');
+      var multEl = document.getElementById('bhMult');
+      var subEl = document.getElementById('bhSub');
+      var ship = document.getElementById('bhShip');
+
+      if (!bhActive) {
+        var bet = Math.floor(Number(document.getElementById('bhBet').value));
+        if (!bet || bet < 1 || bet > stars || isBusy) return;
+        stars -= bet;
+        bhBetVal = bet;
+        bhActive = true;
+        isBusy = true;
+        bhMultVal = 1.0;
+        bhRadius = 64;
+        addXp(10);
+        addClanPoints(bet);
+        addToJackpot(bet);
+        saveAll();
+
+        btn.className = 'action-btn cashout';
+        btn.textContent = 'Забрать ' + bet + ' ⭐';
+        pulseBtn.style.display = 'inline-block';
+        subEl.textContent = 'Гравитация затягивает! Жмите Импульс или забирайте';
+        haptic('medium');
+
+        bhTimer = setInterval(function() {
+          bhAngle += 18;
+          bhRadius -= (0.8 + Math.random() * 1.4);
+          bhMultVal = Number((bhMultVal + 0.04).toFixed(2));
+          var rad = (bhAngle * Math.PI) / 180;
+          ship.style.transform = 'translate(' + Math.cos(rad) * bhRadius + 'px,' + Math.sin(rad) * bhRadius + 'px)';
+
+          if (bhRadius <= 16 || Math.random() < 0.045) {
+            clearInterval(bhTimer);
+            bhActive = false;
+            isBusy = false;
+            pulseBtn.style.display = 'none';
+            ship.style.transform = 'translate(0px,0px)';
+            multEl.textContent = 'x0.00';
+            subEl.textContent = 'Корабль засосало в Чёрную Дыру 💥';
+            btn.className = 'action-btn';
+            btn.textContent = 'Запуск';
+            haptic('heavy');
+            saveAll();
+          } else {
+            multEl.textContent = 'x' + bhMultVal.toFixed(2);
+            var winNow = Math.max(1, Math.floor(bhBetVal * bhMultVal));
+            btn.textContent = 'Забрать ' + winNow + ' ⭐';
+          }
+        }, 130);
+      } else {
+        clearInterval(bhTimer);
+        bhActive = false;
+        isBusy = false;
+        pulseBtn.style.display = 'none';
+        var winStars = Math.max(1, Math.floor(bhBetVal * bhMultVal));
+        stars += winStars;
+        ship.style.transform = 'translate(0px,0px)';
+        subEl.textContent = 'Успешный выход с орбиты: +' + winStars + ' ⭐!';
+        btn.className = 'action-btn';
+        btn.textContent = 'Запуск';
+        pushCloudLive(userName + ' вырвался из Чёрной Дыры на x' + bhMultVal.toFixed(2) + ' (+' + winStars + ' ⭐)!');
+        haptic('medium');
+        saveAll();
+      }
+    }
+
+    function useBhImpulse() {
+      if (!bhActive) return;
+      if (Math.random() < 0.25) {
+        bhRadius = 10;
+      } else {
+        bhRadius = Math.min(68, bhRadius + 18);
+        haptic('light');
+      }
+    }
+
+    var radarActive = false;
+    var radarBetVal = 5;
+    var radarCharges = 4;
+    var radarCells = [];
+    var radarFound = 0;
+
+    function renderRadarGrid(revealAll) {
+      var grid = document.getElementById('radarGrid');
+      var html = '';
+      for (var i = 0; i < 16; i++) {
+        var c = radarCells[i] || { type: 'empty', open: false, hint: 0 };
+        var cls = 'radar-cell';
+        var txt = '⬛';
+        if (c.open || revealAll) {
+          if (c.type === 'prize') { cls += ' open-prize'; txt = '🎁'; }
+          else if (c.type === 'trap') { cls += ' open-trap'; txt = '☠️'; }
+          else { cls += ' open-hint'; txt = c.hint; }
+        }
+        html += '<div class="' + cls + '" onclick="clickRadarCell(' + i + ')">' + txt + '</div>';
+      }
+      grid.innerHTML = html;
+    }
+
+    function startRadarGame() {
+      if (radarActive || isBusy) return;
+      var bet = Math.floor(Number(document.getElementById('radarBet').value));
+      if (!bet || bet < 1 || bet > stars) return;
+
+      stars -= bet;
+      radarBetVal = bet;
+      radarActive = true;
+      isBusy = true;
+      radarCharges = 4;
+      radarFound = 0;
+      addXp(12);
+      addClanPoints(bet);
+      addToJackpot(bet);
+      saveAll();
+
+      radarCells = [];
+      for (var i = 0; i < 16; i++) radarCells.push({ type: 'empty', open: false, hint: 0 });
+      var placedP = 0;
+      while (placedP < 3) {
+        var idx = Math.floor(Math.random() * 16);
+        if (radarCells[idx].type === 'empty') { radarCells[idx].type = 'prize'; placedP++; }
+      }
+      var placedT = 0;
+      while (placedT < 4) {
+        var idx2 = Math.floor(Math.random() * 16);
+        if (radarCells[idx2].type === 'empty') { radarCells[idx2].type = 'trap'; placedT++; }
+      }
+      for (var k = 0; k < 16; k++) {
+        var r = Math.floor(k / 4);
+        var col = k % 4;
+        var cnt = 0;
+        for (var dr = -1; dr <= 1; dr++) {
+          for (var dc = -1; dc <= 1; dc++) {
+            var nr = r + dr;
+            var nc = col + dc;
+            if (nr >= 0 && nr < 4 && nc >= 0 && nc < 4) {
+              if (radarCells[nr * 4 + nc].type === 'prize') cnt++;
+            }
+          }
+        }
+        radarCells[k].hint = cnt;
+      }
+
+      document.getElementById('radarBtn').disabled = true;
+      document.getElementById('radarStatus').textContent = 'Осталось зарядов: 4 • Найдено: 0/3';
+      renderRadarGrid(false);
+    }
+
+    function clickRadarCell(idx) {
+      if (!radarActive || radarCells[idx].open) return;
+      radarCells[idx].open = true;
+      radarCharges--;
+      var cell = radarCells[idx];
+
+      if (cell.type === 'trap') {
+        radarActive = false;
+        isBusy = false;
+        document.getElementById('radarBtn').disabled = false;
+        document.getElementById('radarStatus').textContent = 'Ловушка! Вылазка провалена ☠️';
+        haptic('heavy');
+        renderRadarGrid(true);
+        return;
+      }
+      if (cell.type === 'prize') {
+        radarFound++;
+        haptic('medium');
+      } else {
+        haptic('light');
+      }
+
+      if (radarCharges <= 0 || radarFound >= 3) {
+        radarActive = false;
+        isBusy = false;
+        document.getElementById('radarBtn').disabled = false;
+        if (radarFound > 0) {
+          var winStars = Math.floor(radarBetVal * (radarFound * 1.15));
+          stars += winStars;
+          document.getElementById('radarStatus').textContent = 'Найдено ' + radarFound + ' приза! Выигрыш +' + winStars + ' ⭐';
+          pushCloudLive(userName + ' нашёл ' + radarFound + ' подарка на Ночном Складе (+' + winStars + ' ⭐)!');
+        } else {
+          document.getElementById('radarStatus').textContent = 'Заряды кончились, призы не найдены';
+        }
+        saveAll();
+        renderRadarGrid(true);
+      } else {
+        document.getElementById('radarStatus').textContent = 'Осталось зарядов: ' + radarCharges + ' • Найдено: ' + radarFound + '/3';
+        renderRadarGrid(false);
+      }
+    }
+
+    function addClanPoints(pts) {
+      if (!myClanId || !pts) return;
+      fbReq('/clans/' + myClanId, 'GET').then(function(clan) {
+        if (!clan) return;
+        var nextScore = (Number(clan.score) || 0) + pts;
+        fbReq('/clans/' + myClanId + '/score', 'PUT', nextScore);
+      });
+      fbReq('/battles', 'GET').then(function(battles) {
+        if (!battles) return;
+        var keys = Object.keys(battles);
+        for (var i = 0; i < keys.length; i++) {
+          var b = battles[keys[i]];
+          if (!b || b.status !== 'active') continue;
+          if (Date.now() >= b.endsAt) {
+            finishBattle(keys[i], b);
+            continue;
+          }
+          if (b.clanA === myClanId) {
+            fbReq('/battles/' + keys[i] + '/scoreA', 'PUT', (Number(b.scoreA) || 0) + pts);
+          } else if (b.clanB === myClanId) {
+            fbReq('/battles/' + keys[i] + '/scoreB', 'PUT', (Number(b.scoreB) || 0) + pts);
+          }
+        }
+      });
+    }
+
+    function createClan() {
+      if (myClanId) return;
+      if (stars < 1000) {
+        showInfoModal('Мало звёзд', '🛡️', 'Нужно 1 000 ⭐', 'Накопите 1 000 ⭐, чтобы основать свой клан');
+        return;
+      }
+      var tag = document.getElementById('clanTagInput').value.trim().toUpperCase();
+      var name = document.getElementById('clanNameInput').value.trim();
+      if (!tag || !name) return;
+
+      stars -= 1000;
+      var cId = 'clan_' + Date.now();
+      myClanId = cId;
+      var clanObj = {
+        id: cId,
+        tag: tag,
+        name: name,
+        ownerId: userId,
+        ownerName: userName,
+        treasury: 200,
+        score: 0,
+        members: {},
+        requests: {}
+      };
+      clanObj.members[userId] = { name: userName, role: 'Глава' };
+      fbReq('/clans/' + cId, 'PUT', clanObj).then(function() {
+        pushCloudLive('🛡️ ' + userName + ' основал новый клан [' + tag + '] ' + name + '!');
+        saveAll();
+        loadClans();
+      });
+    }
+
+    function applyToClan(cId) {
+      if (myClanId) return;
+      fbReq('/clans/' + cId + '/requests/' + userId, 'PUT', { id: userId, name: userName, level: Math.floor(xp / 100) + 1, stars: stars }).then(function() {
+        showInfoModal('Заявка отправлена', '📩', 'Ожидайте решения', 'Глава клана рассмотрит вашу заявку');
+      });
+    }
+
+    function acceptClanReq(cId, reqUid, reqName) {
+      fbReq('/clans/' + cId + '/members/' + reqUid, 'PUT', { name: reqName, role: 'Боец' });
+      fbReq('/clans/' + cId + '/requests/' + reqUid, 'DELETE');
+      fbReq('/users/' + reqUid + '/clanId', 'PUT', cId).then(loadClans);
+    }
+
+    function rejectClanReq(cId, reqUid) {
+      fbReq('/clans/' + cId + '/requests/' + reqUid, 'DELETE').then(loadClans);
+    }
+
+    function depositToClan(cId) {
+      if (stars < 50) return;
+      stars -= 50;
+      fbReq('/clans/' + cId + '/treasury', 'GET').then(function(cur) {
+        fbReq('/clans/' + cId + '/treasury', 'PUT', (Number(cur) || 0) + 50).then(loadClans);
+      });
+      addClanPoints(25);
+      saveAll();
+    }
+
+    function startClanBattle(myCId, enemyCId, myTag, enemyTag) {
+      fbReq('/clans/' + myCId + '/treasury', 'GET').then(function(tr) {
+        if ((Number(tr) || 0) < 200) {
+          showInfoModal('Мало в казне', '⚔️', 'Нужно 200 ⭐ в казне', 'Пополните казну клана для старта Батла');
+          return;
+        }
+        fbReq('/clans/' + myCId + '/treasury', 'PUT', Number(tr) - 200);
+        var bId = 'bat_' + Date.now();
+        var batObj = {
+          id: bId, status: 'active', clanA: myCId, clanB: enemyCId,
+          tagA: myTag, tagB: enemyTag, scoreA: 0, scoreB: 0,
+          bank: 400, endsAt: Date.now() + (6 * 60 * 60 * 1000)
+        };
+        fbReq('/battles/' + bId, 'PUT', batObj).then(function() {
+          pushCloudLive('⚔️ БАТЛ КЛАНОВ: [' + myTag + '] против [' + enemyTag + '] за 400 ⭐!');
+          loadClans();
+        });
+      });
+    }
+
+    function finishBattle(bId, b) {
+      fbReq('/battles/' + bId + '/status', 'PUT', 'done');
+      var winClan = (Number(b.scoreA) >= Number(b.scoreB)) ? b.clanA : b.clanB;
+      var winTag = (Number(b.scoreA) >= Number(b.scoreB)) ? b.tagA : b.tagB;
+      fbReq('/clans/' + winClan + '/treasury', 'GET').then(function(cur) {
+        fbReq('/clans/' + winClan + '/treasury', 'PUT', (Number(cur) || 0) + Number(b.bank || 400));
+      });
+      pushCloudLive('🏆 Клан [' + winTag + '] победил в Батле и забрал ' + b.bank + ' ⭐!');
+    }
+
+    function leaveClan() {
+      if (!myClanId) return;
+      var oldId = myClanId;
+      myClanId = '';
+      fbReq('/clans/' + oldId + '/members/' + userId, 'DELETE');
+      saveAll();
+      loadClans();
+    }
+
+    function loadClans() {
+      fbReq('/clans', 'GET').then(function(data) {
+        var myBox = document.getElementById('myClanBox');
+        var createBox = document.getElementById('createClanBox');
+        var listEl = document.getElementById('clansList');
+        var tagPill = document.getElementById('myClanTag');
+
+        if (!data) {
+          myBox.innerHTML = '';
+          createBox.style.display = 'block';
+          tagPill.style.display = 'none';
+          listEl.innerHTML = '<div style="font-size:12px; color:var(--hint);">Пока нет кланов. Станьте первым!</div>';
+          return;
+        }
+
+        var clansArr = Object.keys(data).map(function(k) { return data[k]; }).filter(function(c) { return c && c.id; });
+        clansArr.sort(function(a, b) { return (b.score || 0) - (a.score || 0); });
+
+        var myClan = myClanId ? data[myClanId] : null;
+        if (!myClan) {
+          for (var i = 0; i < clansArr.length; i++) {
+            if (clansArr[i].members && clansArr[i].members[userId]) {
+              myClan = clansArr[i];
+              myClanId = myClan.id;
+              localStorage.setItem('se_clan_id', myClanId);
+              break;
+            }
+          }
+        }
+
+        if (myClan) {
+          createBox.style.display = 'none';
+          tagPill.style.display = 'inline-block';
+          tagPill.textContent = '[' + myClan.tag + ']';
+
+          var mKeys = myClan.members ? Object.keys(myClan.members) : [];
+          var isOwner = (myClan.ownerId === userId);
+          var html = '<div class="card-box" style="border-color:rgba(56,189,248,0.45);">';
+          html += '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">';
+          html += '<b>🛡️ [' + myClan.tag + '] ' + myClan.name + '</b>';
+          html += '<span style="color:var(--gold); font-weight:800;">Казна: ' + (myClan.treasury || 0) + ' ⭐</span></div>';
+          html += '<div style="font-size:11px; color:var(--hint); margin-bottom:8px;">Очки силы: ' + (myClan.score || 0) + ' • Участников: ' + mKeys.length + '</div>';
+          html += '<div style="display:flex; gap:6px; margin-bottom:8px;">';
+          html += '<button class="small-btn gold" onclick="depositToClan(\'' + myClan.id + '\')">Внести 50 ⭐ в казну</button>';
+          if (!isOwner) html += '<button class="small-btn red" onclick="leaveClan()">Покинуть клан</button>';
+          html += '</div>';
+
+          if (isOwner && myClan.requests) {
+            var rKeys = Object.keys(myClan.requests);
+            if (rKeys.length > 0) {
+              html += '<div style="font-size:11px; font-weight:700; color:var(--gold); margin:6px 0;">Заявки на вступление (' + rKeys.length + '):</div>';
+              for (var r = 0; r < rKeys.length; r++) {
+                var rq = myClan.requests[rKeys[r]];
+                html += '<div class="row-item"><span>' + rq.name + ' (Ур.' + rq.level + ')</span><div style="display:flex; gap:4px;">';
+                html += '<button class="small-btn" onclick="acceptClanReq(\'' + myClan.id + '\',\'' + rq.id + '\',\'' + rq.name + '\')">✅</button>';
+                html += '<button class="small-btn red" onclick="rejectClanReq(\'' + myClan.id + '\',\'' + rq.id + '\')">❌</button>';
+                html += '</div></div>';
+              }
+            }
+          }
+          html += '</div>';
+          myBox.innerHTML = html;
+        } else {
+          createBox.style.display = 'block';
+          tagPill.style.display = 'none';
+          myBox.innerHTML = '';
+        }
+
+        var lHtml = '';
+        for (var j = 0; j < clansArr.length; j++) {
+          var c = clansArr[j];
+          var cnt = c.members ? Object.keys(c.members).length : 1;
+          var actBtn = '';
+          if (!myClan) {
+            actBtn = '<button class="small-btn" onclick="applyToClan(\'' + c.id + '\')">Подать заявку</button>';
+          } else if (myClan.ownerId === userId && c.id !== myClan.id) {
+            actBtn = '<button class="small-btn red" onclick="startClanBattle(\'' + myClan.id + '\',\'' + c.id + '\',\'' + myClan.tag + '\',\'' + c.tag + '\')">⚔️ Батл</button>';
+          }
+          lHtml += '<div class="row-item"><div><b>' + (j + 1) + '. [' + c.tag + '] ' + c.name + '</b><br><span style="font-size:10px; color:var(--hint);">Очки: ' + (c.score || 0) + ' • Бойцов: ' + cnt + '</span></div>' + actBtn + '</div>';
+        }
+        listEl.innerHTML = lHtml;
+      });
+
+      fbReq('/battles', 'GET').then(function(bData) {
+        var bEl = document.getElementById('clanBattlesList');
+        if (!bData) { bEl.innerHTML = '<div style="font-size:11px; color:var(--hint);">Активных батлов сейчас нет</div>'; return; }
+        var keys = Object.keys(bData);
         var html = '';
         for (var i = 0; i < keys.length; i++) {
-          var m = data[keys[i]];
+          var b = bData[keys[i]];
+          if (!b || b.status !== 'active') continue;
+          html += '<div class="row-item"><span>⚔️ <b>[' + b.tagA + ']</b> ' + b.scoreA + ' : ' + b.scoreB + ' <b>[' + b.tagB + ']</b></span><span style="color:var(--gold);">Банк: ' + b.bank + ' ⭐</span></div>';
+        }
+        bEl.innerHTML = html || '<div style="font-size:11px; color:var(--hint);">Активных батлов сейчас нет</div>';
+      });
+    }
+    function loadChat() {
+      fbReq('/chat', 'GET').then(function(data) {
+        var box = document.getElementById('chatBox');
+        if (!data || typeof data !== 'object') {
+          box.innerHTML = '<div style="font-size:11px; color:var(--hint);">Сообщений пока нет. Напишите первым!</div>';
+          return;
+        }
+        var keys = Object.keys(data);
+        var lastKeys = keys.slice(-25);
+        var html = '';
+        for (var i = 0; i < lastKeys.length; i++) {
+          var m = data[lastKeys[i]];
+          if (!m || !m.text) continue;
           var cls = m.isAdmin ? 'chat-msg adm' : 'chat-msg';
           var prefix = m.isAdmin ? '👑 ' : '';
-          html += '<div class="' + cls + '"><b>' + prefix + m.name + ':</b> ' + m.text + '</div>';
+          html += '<div class="' + cls + '"><b>' + prefix + (m.name || 'Игрок') + ':</b> ' + m.text + '</div>';
         }
-        box.innerHTML = html;
+        box.innerHTML = html || '<div style="font-size:11px; color:var(--hint);">Сообщений пока нет</div>';
         box.scrollTop = box.scrollHeight;
       });
     }
@@ -1441,14 +2253,19 @@
       var txt = inp.value.trim();
       if (!txt) return;
       inp.value = '';
-      fbReq('/chat', 'POST', { name: userName, text: txt.slice(0, 120), isAdmin: isAdmin, ts: Date.now() }).then(loadChat);
+      var msgObj = { name: userName, text: txt.slice(0, 120), isAdmin: isAdmin, ts: Date.now() };
+      var box = document.getElementById('chatBox');
+      var cls = isAdmin ? 'chat-msg adm' : 'chat-msg';
+      var prefix = isAdmin ? '👑 ' : '';
+      box.innerHTML += '<div class="' + cls + '"><b>' + prefix + userName + ':</b> ' + msgObj.text + '</div>';
+      box.scrollTop = box.scrollHeight;
+      fbReq('/chat', 'POST', msgObj).then(loadChat);
     }
 
     function loadLeaderboard() {
       fbReq('/users', 'GET').then(function(data) {
         var el = document.getElementById('leaderboardList');
-        if (!data) return;
-        allUsersCache = data;
+        if (!data || typeof data !== 'object') { el.innerHTML = 'Пока пусто'; return; }
         var arr = Object.keys(data).map(function(k) { return data[k]; }).filter(function(u) { return u && typeof u.stars === 'number'; });
         arr.sort(function(a, b) { return b.stars - a.stars; });
         var top = arr.slice(0, 15);
@@ -1456,9 +2273,9 @@
         for (var i = 0; i < top.length; i++) {
           var u = top[i];
           var medal = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : (i + 1) + '.'));
-          html += '<div class="row-item"><span>' + medal + ' <b>' + u.name + '</b> (Ур.' + (u.level || 1) + ')</span><span style="color:var(--gold); font-weight:800;">' + u.stars + ' ⭐</span></div>';
+          html += '<div class="row-item"><span>' + medal + ' <b>' + (u.name || 'Игрок') + '</b> (Ур.' + (u.level || 1) + ')</span><span style="color:var(--gold); font-weight:800;">' + u.stars + ' ⭐</span></div>';
         }
-        el.innerHTML = html || 'Пусто';
+        el.innerHTML = html || 'Пока пусто';
       });
     }
 
@@ -1512,16 +2329,16 @@
     }
 
     function shareRefLink() {
-      var link = 'https://t.me' + userId;
-      var text = 'Заходи в Star Empire! Открывай кейсы, крути рулетку и забирай новогодние подарки 🎁';
+      var link = 'https:/' + '/t.me/Gameeedemo_bot/Cases?startapp=' + userId;
+      var text = 'Заходи в Star Empire! Открывай кейсы, создавай кланы и забирай новогодние подарки 🎁';
       if (tg && tg.openTelegramLink) {
-        tg.openTelegramLink('https://t.me' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text));
+        tg.openTelegramLink('https:/' + '/t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text));
       } else {
         showInfoModal('Ваша ссылка', '🤝', link, 'Отправьте эту ссылку другу и получите +25 ⭐');
       }
     }
 
-    var PROMOS = { 'START': 20, 'BONUS': 35, 'NEW2026': 50, 'ADMIN': 100 };
+    var PROMOS = { 'START': 20, 'BONUS': 35, 'NEW2026': 50, 'CLAN2026': 75 };
     function applyPromo() {
       var inp = document.getElementById('promoInput');
       var code = inp.value.trim().toUpperCase();
@@ -1541,7 +2358,6 @@
       saveAll();
       showInfoModal('Промокод принят!', '🎟️', code, 'Начислено +' + PROMOS[code] + ' ⭐');
     }
-
     function renderCollection() {
       var gifts = ITEMS.filter(function(x) { return x.type === 'gift'; });
       document.getElementById('colCount').textContent = unlocked.length + ' / ' + gifts.length;
@@ -1579,30 +2395,40 @@
       showInfoModal('Раздача запущена!', '⚡', '+' + amt + ' ⭐', 'Золотой баннер появился у всех игроков');
     }
 
+    function adminGiveCustom() {
+      if (!isAdmin) return;
+      var tId = document.getElementById('admCustomId').value.trim();
+      var amt = Math.floor(Number(document.getElementById('admCustomAmt').value));
+      if (!tId || !amt || amt < 1) return;
+      adminGiveStars(tId, amt);
+    }
+
     function loadAdminUsers() {
       if (!isAdmin) return;
+      var el = document.getElementById('adminUsersList');
+      el.innerHTML = '<div style="font-size:11px; color:var(--hint);">Загрузка списка игроков...</div>';
       fbReq('/users', 'GET').then(function(data) {
-        var el = document.getElementById('adminUsersList');
-        if (!data) { el.innerHTML = 'Пока нет игроков'; return; }
+        if (!data || typeof data !== 'object') { el.innerHTML = 'Пока нет игроков'; return; }
         var keys = Object.keys(data);
         var html = '';
         for (var i = 0; i < keys.length; i++) {
           var u = data[keys[i]];
-          if (!u || !u.id) continue;
+          if (!u) continue;
+          var uid = u.id || keys[i];
           html += '<div class="row-item">';
-          html += '<div><b>' + (u.name || 'Без имени') + '</b> <span style="color:var(--hint); font-size:10px;">(' + u.id + ')</span><br><span style="color:var(--gold);">' + (u.stars || 0) + ' ⭐ | Ур.' + (u.level || 1) + '</span></div>';
+          html += '<div><b>' + (u.name || 'Без имени') + '</b> <span style="color:var(--hint); font-size:10px;">(' + uid + ')</span><br><span style="color:var(--gold);">' + (u.stars || 0) + ' ⭐ | Ур.' + (u.level || 1) + '</span></div>';
           html += '<div style="display:flex; gap:4px;">';
-          html += '<button class="small-btn gold" onclick="adminGiveStars(\'' + u.id + '\', 50)">+50⭐</button>';
-          html += '<button class="small-btn" onclick="adminGiveGift(\'' + u.id + '\', \'pepe\')">🐸</button>';
+          html += '<button class="small-btn gold" onclick="adminGiveStars(\'' + uid + '\', 100)">+100⭐</button>';
+          html += '<button class="small-btn" onclick="adminGiveGift(\'' + uid + '\', \'plushpepe\')">💎🐸</button>';
           html += '</div></div>';
         }
-        el.innerHTML = html;
+        el.innerHTML = html || 'Пока нет игроков';
       });
     }
 
     function adminGiveStars(targetId, amount) {
       if (!isAdmin) return;
-      if (targetId === userId) {
+      if (String(targetId) === userId) {
         stars += amount;
         saveAll();
         loadAdminUsers();
@@ -1617,7 +2443,7 @@
 
     function adminGiveGift(targetId, itemId) {
       if (!isAdmin) return;
-      if (targetId === userId) {
+      if (String(targetId) === userId) {
         var it = ITEMS.find(function(x) { return x.id === itemId; });
         if (it) {
           inventory.unshift({ id: it.id, name: it.name, emoji: it.emoji, value: it.value, uid: Date.now() + Math.random() });
@@ -1627,16 +2453,21 @@
         return;
       }
       fbReq('/users/' + targetId + '/adminGiftItem', 'PUT', itemId);
-      showInfoModal('Подарок отправлен!', '🎁', 'Золотой Пепе', 'Подарок зачислен игроку');
+      showInfoModal('Подарок отправлен!', '🎁', 'Plush Pepe (10 000 ⭐)', 'Подарок отправлен игроку');
     }
 
     updateMarket();
     updateBonusTimer();
+    updateDiceUI();
     renderIdleTrack();
     renderMinesBoard(false);
+    renderTowerBoard(false);
+    renderRadarGrid(false);
     saveAll();
     loadUserFromCloud();
     pollCloudState();
+    loadClans();
+    if (isAdmin) loadAdminUsers();
   </script>
 </body>
 </html>
