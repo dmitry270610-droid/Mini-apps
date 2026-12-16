@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Star Empire Clans & Games</title>
+  <title>Star Empire v4</title>
   <script>document.write('<scr'+'ipt src="https:/'+'/telegram'+'.org/js/telegram-web-app.js"></scr'+'ipt>');</script>
   <style>
     :root {
-      --bg-grad: linear-gradient(160deg, #0b1120 0%, #17153b 50%, #1e1b4b 100%);
-      --card: rgba(30, 41, 59, 0.78);
-      --card-solid: #192236;
+      --bg-grad: linear-gradient(160deg, #090d16 0%, #13112b 50%, #1b163d 100%);
+      --card: rgba(26, 34, 52, 0.84);
+      --card-solid: #151d2e;
       --border: rgba(148, 163, 184, 0.16);
       --text: #f8fafc;
       --hint: #94a3b8;
@@ -20,18 +20,17 @@
       --purple: #c084fc;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; -webkit-tap-highlight-color: transparent; }
-    body { background: var(--bg-grad); background-attachment: fixed; color: var(--text); padding: 11px; padding-bottom: 84px; min-height: 100vh; overflow-x: hidden; }
+    body { background: var(--bg-grad); background-attachment: fixed; color: var(--text); padding: 10px; padding-bottom: 92px; min-height: 100vh; overflow-x: hidden; }
     .header { background: var(--card); backdrop-filter: blur(12px); padding: 10px 12px; border-radius: 16px; margin-bottom: 8px; border: 1px solid var(--border); }
-    .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .header-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; gap: 6px; }
     .user-info { font-size: 13px; font-weight: 700; display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
     .rank-badge { font-size: 10px; background: rgba(192, 132, 252, 0.18); color: #e9d5ff; border: 1px solid rgba(192, 132, 252, 0.4); padding: 2px 6px; border-radius: 6px; font-weight: 700; }
+    .vip-badge { font-size: 10px; background: linear-gradient(135deg, #f59e0b, #d97706); color: #0f172a; padding: 2px 6px; border-radius: 6px; font-weight: 900; }
     .clan-tag-pill { font-size: 10px; background: rgba(56, 189, 248, 0.2); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.45); padding: 2px 6px; border-radius: 6px; font-weight: 800; }
     .admin-tag { font-size: 10px; background: rgba(244, 63, 94, 0.22); color: #fda4af; border: 1px solid rgba(244, 63, 94, 0.5); padding: 2px 6px; border-radius: 6px; font-weight: 800; }
-    .balance-box { display: flex; align-items: center; gap: 6px; background: rgba(251, 191, 36, 0.14); padding: 4px 8px; border-radius: 10px; border: 1px solid rgba(251, 191, 36, 0.35); }
+    .balance-box { display: flex; align-items: center; gap: 6px; background: rgba(251, 191, 36, 0.14); padding: 5px 9px; border-radius: 11px; border: 1px solid rgba(251, 191, 36, 0.35); flex-shrink: 0; }
     .balance-val { font-weight: 800; color: var(--gold); font-size: 14px; }
-    .bonus-btn { background: linear-gradient(135deg, #fbbf24, #f59e0b); color: #0f172a; border: none; border-radius: 7px; padding: 4px 7px; font-size: 10px; font-weight: 800; cursor: pointer; min-width: 56px; }
-    .bonus-btn:disabled { background: rgba(255,255,255,0.08); color: var(--hint); cursor: not-allowed; }
-    .xp-wrap { width: 100%; height: 5px; background: rgba(15, 23, 42, 0.8); border-radius: 4px; overflow: hidden; }
+    .xp-wrap { width: 100%; height: 5px; background: rgba(15, 23, 42, 0.85); border-radius: 4px; overflow: hidden; }
     .xp-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--purple), var(--gold)); width: 0%; transition: width 0.3s; }
     .xp-label { display: flex; justify-content: space-between; font-size: 10px; color: var(--hint); margin-top: 3px; }
     .top-strip { display: flex; gap: 6px; margin-bottom: 8px; }
@@ -45,17 +44,32 @@
     .tab-section { display: none; }
     .tab-section.active { display: block; }
     h2 { font-size: 14px; margin: 12px 0 8px; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
-    .small-btn { background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .small-btn { background: rgba(56, 189, 248, 0.14); color: var(--accent); border: 1px solid rgba(56, 189, 248, 0.28); border-radius: 8px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
     .small-btn.gold { background: rgba(251, 191, 36, 0.16); color: var(--gold); border-color: rgba(251, 191, 36, 0.35); }
     .small-btn.red { background: rgba(244, 63, 94, 0.16); color: #fda4af; border-color: rgba(244, 63, 94, 0.35); }
+    .small-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .card-box { background: var(--card); backdrop-filter: blur(10px); border-radius: 15px; padding: 11px; margin-bottom: 10px; border: 1px solid var(--border); }
+    .sub-tabs { display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; scrollbar-width: none; }
+    .sub-tabs::-webkit-scrollbar { display: none; }
+    .sub-pill { background: var(--card); color: var(--hint); border: 1px solid var(--border); border-radius: 10px; padding: 7px 11px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
+    .sub-pill.active { background: rgba(56, 189, 248, 0.18); color: var(--accent); border-color: var(--accent); }
+    .home-pane, .social-pane, .clan-pane, .bonus-pane { display: none; }
+    .home-pane.active, .social-pane.active, .clan-pane.active, .bonus-pane.active { display: block; }
+    .games-hub-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .game-tile { background: linear-gradient(155deg, rgba(30, 41, 59, 0.9), rgba(15, 23, 42, 0.95)); border: 1px solid var(--border); border-radius: 16px; padding: 14px 10px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; box-shadow: 0 6px 16px rgba(0,0,0,0.22); }
+    .game-tile:active { transform: scale(0.97); }
+    .game-tile-art { font-size: 40px; width: 64px; height: 64px; border-radius: 16px; background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25); display: flex; align-items: center; justify-content: center; }
+    .game-tile-name { font-size: 13px; font-weight: 800; color: var(--text); }
+    .game-tile-sub { font-size: 10px; color: var(--hint); }
+    .game-pane { display: none; }
+    .game-pane.active { display: block; }
     .roulette-wrapper { background: var(--card); border-radius: 15px; padding: 10px 0; margin-bottom: 10px; position: relative; overflow: hidden; border: 1px solid var(--border); }
     .pointer { position: absolute; top: 0; bottom: 0; left: 50%; width: 3px; background: var(--gold); transform: translateX(-50%); z-index: 10; box-shadow: 0 0 12px var(--gold); }
     .roulette-track { display: flex; gap: 8px; padding-left: 50%; will-change: transform; }
     .roulette-item { min-width: 82px; height: 84px; background: rgba(15, 23, 42, 0.85); border-radius: 11px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--border); flex-shrink: 0; }
     .roulette-item .emoji { font-size: 26px; margin-bottom: 3px; }
     .roulette-item .price { font-size: 10px; color: var(--gold); font-weight: 700; }
-    .cases-grid { display: grid; gap: 8px; margin-bottom: 16px; }
+    .cases-grid { display: grid; gap: 8px; margin-bottom: 14px; }
     .case-card { background: var(--card); border-radius: 14px; padding: 10px; display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--border); }
     .case-left { display: flex; align-items: center; gap: 10px; cursor: pointer; flex: 1; }
     .case-icon { font-size: 28px; background: rgba(15, 23, 42, 0.85); width: 46px; height: 46px; display: flex; align-items: center; justify-content: center; border-radius: 11px; border: 1px solid var(--border); flex-shrink: 0; }
@@ -66,20 +80,17 @@
     .fast-btn { background: rgba(255,255,255,0.08); color: var(--hint); border: 1px solid var(--border); border-radius: 6px; padding: 3px 7px; font-size: 9px; font-weight: 700; cursor: pointer; }
     .open-btn:disabled, .fast-btn:disabled { opacity: 0.4; cursor: not-allowed; }
     .inv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
-    .inv-card { background: var(--card); border-radius: 13px; padding: 10px; text-align: center; border: 1px solid var(--border); }
-    .inv-emoji { font-size: 30px; margin-bottom: 2px; }
-    .inv-name { font-size: 11px; font-weight: 700; margin-bottom: 6px; }
-    .sell-btn { width: 100%; background: rgba(251, 191, 36, 0.15); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 8px; padding: 5px; font-size: 11px; font-weight: 700; cursor: pointer; }
+    .inv-card { background: var(--card); border-radius: 13px; padding: 10px; text-align: center; border: 1px solid var(--border); position: relative; overflow: hidden; }
+    .inv-card.crafted { border-width: 1.5px; }
+    .craft-serial { position: absolute; top: 5px; right: 7px; font-size: 9px; font-weight: 900; opacity: 0.85; }
+    .craft-pattern-bg { position: absolute; inset: 0; opacity: 0.14; font-size: 22px; pointer-events: none; display: flex; align-items: center; justify-content: center; letter-spacing: 6px; }
+    .inv-emoji { font-size: 30px; margin-bottom: 2px; position: relative; z-index: 2; }
+    .inv-name { font-size: 11px; font-weight: 700; margin-bottom: 4px; position: relative; z-index: 2; }
+    .sell-btn { width: 100%; background: rgba(251, 191, 36, 0.16); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 8px; padding: 5px; font-size: 10px; font-weight: 700; cursor: pointer; position: relative; z-index: 2; }
     .empty-inv { grid-column: 1 / -1; text-align: center; color: var(--hint); font-size: 12px; padding: 14px; background: var(--card); border-radius: 13px; border: 1px solid var(--border); }
     .craft-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
     .craft-slot { background: rgba(15, 23, 42, 0.85); border: 1px dashed rgba(148, 163, 184, 0.35); border-radius: 12px; height: 80px; display: flex; flex-direction: column; align-items: center; justify-content: center; cursor: pointer; }
     .craft-slot.filled { border-style: solid; border-color: var(--purple); background: rgba(192, 132, 252, 0.12); }
-    .games-scroll { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 10px; scrollbar-width: none; }
-    .games-scroll::-webkit-scrollbar { display: none; }
-    .sub-btn { background: var(--card); color: var(--hint); border: 1px solid var(--border); border-radius: 10px; padding: 8px 11px; font-size: 11px; font-weight: 700; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-    .sub-btn.active { background: rgba(56, 189, 248, 0.18); color: var(--accent); border-color: var(--accent); }
-    .game-pane { display: none; }
-    .game-pane.active { display: block; }
     .crash-screen { background: radial-gradient(circle at center, #1e293b 0%, #0f172a 100%); border-radius: 15px; height: 135px; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid var(--border); margin-bottom: 10px; }
     .crash-mult { font-size: 34px; font-weight: 900; color: var(--text); }
     .crash-mult.win { color: var(--green); }
@@ -129,24 +140,25 @@
     .advent-modal { position: fixed; inset: 0; background: radial-gradient(circle at top, #143628 0%, #09151e 65%, #060b14 100%); z-index: 90; display: none; flex-direction: column; padding: 14px; overflow-y: auto; }
     .advent-modal.active { display: flex; }
     .advent-header { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: rgba(255,255,255,0.06); border: 1px solid rgba(251, 191, 36, 0.35); border-radius: 16px; margin-bottom: 12px; }
-    .garland-strip { text-align: center; font-size: 16px; letter-spacing: 6px; margin-bottom: 10px; animation: garlandBlink 1.8s infinite alternate; }
-    @keyframes garlandBlink { 0% { opacity: 0.65; } 100% { opacity: 1; } }
     .advent-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; padding-bottom: 20px; }
     .adv-day { background: rgba(15, 35, 30, 0.85); border: 1px solid rgba(52, 211, 153, 0.25); border-radius: 12px; padding: 8px 3px; text-align: center; cursor: pointer; }
     .adv-day.super { border-color: rgba(244, 63, 94, 0.55); background: linear-gradient(160deg, rgba(159, 18, 57, 0.35), rgba(15, 23, 42, 0.9)); }
     .adv-day.today { border: 2px solid var(--gold); background: rgba(251, 191, 36, 0.2); box-shadow: 0 0 14px rgba(251, 191, 36, 0.4); }
     .adv-day.opened { opacity: 0.45; border-color: var(--green); }
     .adv-day.locked { opacity: 0.6; }
-    .advent-open-btn { background: linear-gradient(135deg, #10b981, #059669); color: #fff; border: 1px solid rgba(251, 191, 36, 0.5); border-radius: 11px; padding: 6px 9px; font-size: 11px; font-weight: 800; cursor: pointer; white-space: nowrap; flex-shrink: 0; }
-    .chat-box { height: 150px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; padding-right: 4px; }
-    .chat-msg { background: rgba(15, 23, 42, 0.75); border-radius: 9px; padding: 6px 9px; font-size: 12px; }
+    .chat-box { height: 175px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; margin-bottom: 8px; padding-right: 4px; }
+    .chat-msg { background: rgba(15, 23, 42, 0.78); border-radius: 10px; padding: 6px 9px; font-size: 12px; }
     .chat-msg b { color: var(--accent); font-size: 11px; }
     .chat-msg.adm b { color: var(--gold); }
     .row-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 12px; gap: 6px; }
     .row-item:last-child { border-bottom: none; }
-    .nav-bar { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(15, 23, 42, 0.96); backdrop-filter: blur(12px); border-top: 1px solid var(--border); display: flex; padding: 6px 2px; z-index: 50; }
-    .nav-btn { flex: 1; background: none; border: none; color: var(--hint); font-size: 9px; font-weight: 700; padding: 4px 1px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+    .nav-bar { position: fixed; bottom: 0; left: 0; right: 0; height: 68px; background: rgba(13, 19, 33, 0.97); backdrop-filter: blur(14px); border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-around; padding: 0 6px; z-index: 50; }
+    .nav-btn { flex: 1; background: none; border: none; color: var(--hint); font-size: 10px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; height: 100%; }
+    .nav-btn .ico { font-size: 20px; line-height: 1; }
     .nav-btn.active { color: var(--gold); }
+    .nav-btn.center-home { position: relative; top: -12px; flex: 0 0 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #38bdf8, #2563eb); color: #fff; box-shadow: 0 6px 20px rgba(56, 189, 248, 0.45); border: 3px solid #0b1120; }
+    .nav-btn.center-home.active { background: linear-gradient(135deg, #fbbf24, #d97706); color: #0f172a; box-shadow: 0 6px 22px rgba(251, 191, 36, 0.5); }
+    .nav-btn.center-home .ico { font-size: 24px; }
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.82); display: none; align-items: center; justify-content: center; z-index: 100; padding: 16px; }
     .modal.active { display: flex; }
     .modal-box { background: var(--card-solid); border-radius: 20px; padding: 18px; text-align: center; width: 100%; max-width: 325px; border: 1px solid rgba(251, 191, 36, 0.4); }
@@ -163,18 +175,18 @@
       <div class="user-info">
         <span id="userName">Игрок</span>
         <span class="rank-badge" id="rankBadge">Новичок</span>
+        <span class="vip-badge" id="vipBadge" style="display:none;">VIP</span>
         <span class="clan-tag-pill" id="myClanTag" style="display:none;"></span>
         <span class="admin-tag" id="adminTag" style="display:none;">👑 ADMIN</span>
       </div>
       <div class="balance-box">
         <span class="balance-val"><span id="balance">15</span> ⭐</span>
-        <button class="bonus-btn" id="bonusBtn" onclick="claimBonus()">+15 ⭐</button>
       </div>
     </div>
     <div class="xp-wrap"><div class="xp-fill" id="xpFill"></div></div>
     <div class="xp-label">
-      <span id="levelLabel">Уровень 1</span>
-      <span id="xpText">0 / 100 XP</span>
+      <span id="levelLabel">Уровень 1 • Кэшбэк 0%</span>
+      <span id="xpText">0 / 150 XP</span>
     </div>
   </div>
 
@@ -183,7 +195,6 @@
       <div class="live-dot"></div>
       <div class="live-text" id="liveText">Загрузка Live-ленты...</div>
     </div>
-    <button class="advent-open-btn" onclick="openAdventModal()">🎄 Адвент</button>
     <div class="jackpot-pill" title="Общий банк джекпота">🏆 <span id="jackpotVal">50</span> ⭐</div>
   </div>
 
@@ -192,226 +203,224 @@
     <button class="airdrop-claim" onclick="claimAirdrop()">Забрать!</button>
   </div>
 
-  <!-- Отдельное новогоднее окно Адвент-календаря -->
+  <!-- Новогоднее окно Адвента -->
   <div class="advent-modal" id="adventModal">
     <div class="advent-header">
       <div>
         <div style="font-size:16px; font-weight:800; color:#fbbf24;">🎄 Новогодний Адвент</div>
-        <div style="font-size:11px; color:#a7f3d0;">Открывайте подарки с 13 декабря по 3 января</div>
+        <div style="font-size:11px; color:#a7f3d0;">С 13 декабря по 3 января</div>
       </div>
       <button class="small-btn red" onclick="closeAdventModal()">✕ Закрыть</button>
     </div>
-    <div class="garland-strip">❄️✨🎄🎁🔔⭐❄️✨🎄</div>
-    <div style="font-size:11px; color:#cbd5e1; text-align:center; margin-bottom:10px;">
-      30 дек — <b>50 ⭐</b> • 31 дек — <b>150 ⭐</b> • 1 янв — <b>200 ⭐</b> • 2–3 янв — <b>40 ⭐</b>
-    </div>
+    <div style="text-align:center; font-size:15px; letter-spacing:5px; margin-bottom:10px;">❄️✨🎄🎁🔔⭐❄️✨🎄</div>
     <div class="advent-grid" id="adventGrid"></div>
   </div>
 
-  <!-- Вкладка 1: Кейсы и Инвентарь -->
-  <div class="tab-section active" id="tab-cases">
-    <div class="roulette-wrapper">
-      <div class="pointer"></div>
-      <div class="roulette-track" id="track"></div>
+  <!-- ЦЕНТРАЛЬНАЯ ВКЛАДКА: ГЛАВНАЯ (Профиль, Инвентарь, Крафт, Биржа, Админка) -->
+  <div class="tab-section active" id="tab-home">
+    <div class="sub-tabs">
+      <button class="sub-pill active" onclick="switchHomePane('profile', this)">👤 Профиль</button>
+      <button class="sub-pill" onclick="switchHomePane('inv', this)">🎒 Инвентарь (<span id="invCount">0</span>)</button>
+      <button class="sub-pill" onclick="switchHomePane('craft', this)">⚒️ Уник. Крафт</button>
+      <button class="sub-pill" onclick="switchHomePane('market', this)">📈 Биржа / P2P</button>
     </div>
 
-    <h2>🎁 Кейсы <span style="font-size:10px; color:var(--hint); font-weight:400;">Тап по кейсу = шансы</span></h2>
-    <div class="cases-grid" id="casesList"></div>
-
-    <h2>
-      <span>🎒 Инвентарь (<span id="invCount">0</span>)</span>
-      <button class="small-btn gold" onclick="sellAllGifts()">Продать всё</button>
-    </h2>
-    <div class="inv-grid" id="inventory"></div>
-  </div>
-
-  <!-- Вкладка 2: Контракты (Крафт) -->
-  <div class="tab-section" id="tab-craft">
-    <h2>⚒️ Контракты (3 в 1)</h2>
-    <div class="card-box" style="text-align:center;">
-      <div style="font-size:11px; color:var(--hint); margin-bottom:8px;">Выберите 3 подарка из инвентаря для переплавки в 1 более редкий</div>
-      <div class="craft-slots" id="craftSlots"></div>
-      <div id="craftInfo" style="font-size:12px; font-weight:700; color:var(--gold); margin-bottom:9px;">Сумма: 0 ⭐</div>
-      <button class="action-btn" id="craftBtn" onclick="executeCraft()" disabled>Скрафтить подарок</button>
-    </div>
-    <h2>Выберите 3 подарка снизу</h2>
-    <div class="select-grid" id="craftMyGrid"></div>
-  </div>
-
-  <!-- Вкладка 3: Все 9 мини-игр -->
-  <div class="tab-section" id="tab-games">
-    <div class="games-scroll">
-      <button class="sub-btn active" onclick="switchGame('crash', this)">🚀 Краш</button>
-      <button class="sub-btn" onclick="switchGame('upgrade', this)">⚡ Апгрейд</button>
-      <button class="sub-btn" onclick="switchGame('coin', this)">🪙 Монетка</button>
-      <button class="sub-btn" onclick="switchGame('mines', this)">💣 Мины</button>
-      <button class="sub-btn" onclick="switchGame('dice', this)">🎲 Кости</button>
-      <button class="sub-btn" onclick="switchGame('tower', this)">🪜 Башня</button>
-      <button class="sub-btn" onclick="switchGame('container', this)">📦 Контейнер</button>
-      <button class="sub-btn" onclick="switchGame('blackhole', this)">🕳️ Дыра</button>
-      <button class="sub-btn" onclick="switchGame('radar', this)">🔦 Склад</button>
-    </div>
-
-    <!-- 1. Краш -->
-    <div class="game-pane active" id="game-crash">
-      <div class="crash-screen">
-        <div style="font-size:30px; margin-bottom:4px;" id="crashRocket">🚀</div>
-        <div class="crash-mult" id="crashMult">x1.00</div>
-        <div id="crashSub" style="font-size:11px; color:var(--hint); margin-top:4px;">Ставка от 1 ⭐</div>
-      </div>
-      <div class="card-box">
-        <div class="mines-row">
-          <span style="font-size:13px;">Ставка (⭐):</span>
-          <input type="number" class="bet-input" id="crashBet" value="2" min="1">
-        </div>
-        <button class="action-btn" id="crashBtn" onclick="handleCrashAction()">Запустить ракету</button>
-      </div>
-    </div>
-
-    <!-- 2. Апгрейд (векторный SVG-круг) -->
-    <div class="game-pane" id="game-upgrade">
-      <div class="card-box" style="text-align:center;">
-        <div class="upg-pair">
-          <div class="upg-slot" id="upgFromSlot"><div style="font-size:11px; color:var(--hint);">Ваш подарок</div></div>
-          <div style="font-size:18px;">➔</div>
-          <div class="upg-slot" id="upgToSlot"><div style="font-size:11px; color:var(--hint);">Цель</div></div>
-        </div>
-        <div class="upg-svg-wrap">
-          <svg viewBox="0 0 100 100">
-            <circle cx="50" cy="50" r="42" fill="none" stroke="#f43f5e" stroke-width="14"></circle>
-            <circle id="upgGreenArc" cx="50" cy="50" r="42" fill="none" stroke="#10b981" stroke-width="14" stroke-dasharray="0 264" stroke-linecap="butt"></circle>
-          </svg>
-          <div class="upg-wheel-center" id="upgChanceText">0%</div>
-          <div class="upg-spinner" id="upgSpinner"><div class="upg-pointer-top"></div></div>
-        </div>
-        <button class="action-btn" id="upgBtn" onclick="startUpgrade()" disabled>Крутить апгрейд</button>
-      </div>
-      <h2>1. Ваш инвентарь</h2>
-      <div class="select-grid" id="upgMyGrid"></div>
-      <h2>2. Желаемый подарок</h2>
-      <div class="select-grid" id="upgTargetGrid"></div>
-    </div>
-
-    <!-- 3. Монетка -->
-    <div class="game-pane" id="game-coin">
-      <div class="card-box" style="text-align:center;">
-        <div class="coin-visual" id="coinVisual">🪙</div>
-        <div id="coinStatus" style="font-size:12px; color:var(--hint); margin-bottom:10px;">Выберите сторону и ставку (x1.95)</div>
-        <div class="coin-sides">
-          <button class="side-btn active" id="sideHeads" onclick="setCoinSide('heads')">🦅 Орёл</button>
-          <button class="side-btn" id="sideTails" onclick="setCoinSide('tails')">👑 Решка</button>
-        </div>
-        <div class="mines-row">
-          <span style="font-size:13px;">Ставка (⭐):</span>
-          <input type="number" class="bet-input" id="coinBet" value="5" min="1">
-        </div>
-        <button class="action-btn" id="coinBtn" onclick="playCoinFlip()">Бросить монетку</button>
-      </div>
-    </div>
-
-    <!-- 4. Мины -->
-    <div class="game-pane" id="game-mines">
-      <div class="card-box">
-        <div class="mines-row">
-          <span style="font-size:13px;">Ставка (⭐):</span>
-          <input type="number" class="bet-input" id="mineBet" value="1" min="1">
-        </div>
-        <div class="mines-row">
-          <span style="font-size:13px;">Кол-во мин:</span>
-          <div style="display:flex; gap:6px;">
-            <button class="mine-opt active" onclick="setMinesCount(3, this)">3 💣</button>
-            <button class="mine-opt" onclick="setMinesCount(5, this)">5 💣</button>
-            <button class="mine-opt" onclick="setMinesCount(10, this)">10 💣</button>
+    <div class="home-pane active" id="home-profile">
+      <!-- Скрытая Админ-панель (видна ТОЛЬКО по ID 1883448951) -->
+      <div id="adminSection" style="display:none;">
+        <h2 style="color:#fda4af;">👑 Панель Администратора <button class="small-btn" onclick="loadAdminUsers()">🔄 Обновить</button></h2>
+        <div class="card-box" style="border-color:rgba(244,63,94,0.45);">
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <input type="text" class="txt-input" id="admAnnounce" style="flex:1;" placeholder="Объявление в эфир...">
+            <button class="small-btn red" onclick="adminBroadcast()">В эфир</button>
           </div>
-        </div>
-        <div id="minesStatus" style="font-size:12px; color:var(--gold); font-weight:700; text-align:center; margin-bottom:8px;">Множитель: x1.00</div>
-        <button class="action-btn" id="minesMainBtn" onclick="handleMinesAction()">Начать игру</button>
-      </div>
-      <div class="mines-grid" id="minesGrid"></div>
-    </div>
-
-    <!-- 5. Кости (Dice) -->
-    <div class="game-pane" id="game-dice">
-      <div class="card-box" style="text-align:center;">
-        <div id="diceResult" style="font-size:28px; font-weight:900; margin:6px 0; color:var(--accent);">50.00</div>
-        <div style="font-size:12px; color:var(--hint); margin-bottom:8px;">Шанс победы: <b id="diceChanceVal" style="color:var(--gold);">50%</b> • Множитель: <b id="diceMultVal" style="color:var(--green);">x1.92</b></div>
-        <input type="range" id="diceSlider" min="5" max="90" value="50" style="width:100%; margin-bottom:12px;" oninput="updateDiceUI()">
-        <div class="mines-row">
-          <span style="font-size:13px;">Ставка (⭐):</span>
-          <input type="number" class="bet-input" id="diceBet" value="2" min="1">
-        </div>
-        <div class="coin-sides">
-          <button class="action-btn" onclick="playDice('under')">Меньше <span id="diceUnderNum">50</span></button>
-          <button class="action-btn cashout" onclick="playDice('over')">Больше <span id="diceOverNum">50</span></button>
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <input type="number" class="bet-input" id="admDropVal" value="25" min="1">
+            <button class="small-btn gold" style="flex:1;" onclick="adminStartAirdrop()">⚡ Аирдроп всем</button>
+          </div>
+          <div style="display:flex; gap:6px; margin-bottom:8px;">
+            <input type="text" class="txt-input" id="admCustomId" style="flex:1;" placeholder="ID игрока">
+            <input type="number" class="bet-input" id="admCustomAmt" value="100" min="1">
+            <button class="small-btn gold" onclick="adminGiveCustom()">Выдать</button>
+          </div>
+          <div id="adminUsersList" style="max-height:200px; overflow-y:auto;"></div>
         </div>
       </div>
-    </div>
 
-    <!-- 6. Башня (Tower) -->
-    <div class="game-pane" id="game-tower">
       <div class="card-box">
-        <div class="mines-row">
-          <span style="font-size:13px;">Ставка (⭐):</span>
-          <input type="number" class="bet-input" id="towerBet" value="2" min="1">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+          <div>
+            <div style="font-size:13px; font-weight:800;">Ваш ID: <span id="myIdText" style="color:var(--accent);">0</span></div>
+            <div style="font-size:11px; color:var(--hint);">Бонусы ранга: <b id="rankPerksText" style="color:var(--gold);">+0 ⭐ к бонусу • 0% кэшбэк</b></div>
+          </div>
+          <button class="small-btn" onclick="copyMyId()">Копировать ID</button>
         </div>
-        <div id="towerStatus" style="font-size:12px; color:var(--gold); font-weight:700; text-align:center; margin-bottom:8px;">5 этажей • До x6.80</div>
-        <div id="towerBoard" style="margin-bottom:10px;"></div>
-        <button class="action-btn" id="towerBtn" onclick="handleTowerAction()">Начать восхождение</button>
+        <div style="font-size:11px; color:var(--hint); margin-bottom:8px;">Приглашено друзей: <b id="refCount" style="color:var(--gold);">0</b> (+25 ⭐ за каждого)</div>
+        <button class="action-btn" onclick="shareRefLink()">🤝 Пригласить друга</button>
       </div>
+
+      <h2>🏆 Коллекция подарков (<span id="colCount">0</span>)</h2>
+      <div class="select-grid" id="collectionGrid" style="max-height:240px; overflow-y:auto;"></div>
     </div>
 
-    <!-- 7. Слепой Контейнер -->
-    <div class="game-pane" id="game-container">
+    <div class="home-pane" id="home-inv">
+      <h2>
+        <span>🎒 Ваши подарки</span>
+        <button class="small-btn gold" onclick="sellAllGifts()">Продать обычные</button>
+      </h2>
+      <div class="inv-grid" id="inventory"></div>
+    </div>
+
+    <div class="home-pane" id="home-craft">
+      <h2>⚒️ Крафт Уникальных Подарков</h2>
       <div class="card-box" style="text-align:center;">
-        <div style="font-size:13px; font-weight:800; color:var(--gold);">📦 Аукцион склада</div>
-        <div id="contSub" style="font-size:11px; color:var(--hint); margin-top:3px;">Перебейте ставку соперников за 8 сек и заберите всё внутри!</div>
-        <div class="blur-silhouettes" id="contSilhouettes">
-          <span class="blur-item">❓</span><span class="blur-item">❓</span><span class="blur-item">❓</span>
-        </div>
-        <div id="contBidInfo" style="font-size:14px; font-weight:800; margin-bottom:10px;">Текущая ставка: 15 ⭐</div>
-        <button class="action-btn" id="contBtn" onclick="handleContainerAction()">Начать аукцион (15 ⭐)</button>
+        <div style="font-size:11px; color:var(--hint); margin-bottom:8px;">Скрафтите 3 подарка и получите эксклюзив с уникальным фоном, узором и номером!</div>
+        <div class="craft-slots" id="craftSlots"></div>
+        <div id="craftInfo" style="font-size:12px; font-weight:700; color:var(--gold); margin-bottom:8px;">Сумма: 0 ⭐</div>
+        <button class="action-btn" id="craftBtn" onclick="executeCraft()" disabled>Скрафтить уникальный подарок</button>
       </div>
+      <h2>Эксклюзивные рецепты по уровням</h2>
+      <div class="card-box" id="craftRecipesInfo" style="font-size:11px; color:var(--hint);"></div>
+      <h2>Выберите 3 подарка из инвентаря</h2>
+      <div class="select-grid" id="craftMyGrid"></div>
     </div>
 
-    <!-- 8. Орбита Чёрной Дыры -->
-    <div class="game-pane" id="game-blackhole">
-      <div class="card-box" style="text-align:center;">
-        <div class="bh-arena">
-          <div class="bh-core"></div>
-          <div class="bh-ship" id="bhShip">🛸</div>
-        </div>
-        <div id="bhMult" style="font-size:26px; font-weight:900; color:var(--purple);">x1.00</div>
-        <div id="bhSub" style="font-size:11px; color:var(--hint); margin-bottom:10px;">Удержитесь на орбите! Импульс откидывает от центра</div>
-        <div class="mines-row">
-          <span style="font-size:13px;">Ставка (⭐):</span>
-          <input type="number" class="bet-input" id="bhBet" value="3" min="1">
-        </div>
-        <div style="display:flex; gap:8px;">
-          <button class="action-btn" id="bhMainBtn" onclick="handleBhAction()">Запуск</button>
-          <button class="small-btn gold" id="bhPulseBtn" onclick="useBhImpulse()" style="display:none; padding:0 14px;">⚡ Импульс</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 9. Ночной Склад (Радар) -->
-    <div class="game-pane" id="game-radar">
-      <div class="card-box">
-        <div class="mines-row">
-          <span style="font-size:13px;">Ставка (⭐):</span>
-          <input type="number" class="bet-input" id="radarBet" value="5" min="1">
-        </div>
-        <div id="radarStatus" style="font-size:12px; color:var(--accent); font-weight:700; text-align:center; margin-bottom:8px;">4 заряда фонарика • Цифра = призов рядом</div>
-        <div class="radar-grid" id="radarGrid"></div>
-        <button class="action-btn" id="radarBtn" onclick="startRadarGame()">Войти на склад</button>
-      </div>
+    <div class="home-pane" id="home-market">
+      <h2>🏪 P2P-Рынок игроков <button class="small-btn" onclick="loadP2PMarket()">🔄</button></h2>
+      <div class="card-box" id="p2pMarketList"></div>
+      <h2>📈 Системная биржа (100 подарков)</h2>
+      <div class="card-box" id="marketList" style="max-height:260px; overflow-y:auto;"></div>
     </div>
   </div>
-  <!-- Вкладка 4: Кланы и Батлы -->
-  <div class="tab-section" id="tab-clans">
-    <div id="myClanBox"></div>
+  <!-- ЛЕВАЯ ВКЛАДКА 1: БОНУСЫ И VIP -->
+  <div class="tab-section" id="tab-bonuses">
+    <h2>🎁 Бесплатные бонусы</h2>
+    <div class="card-box" style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div style="font-size:13px; font-weight:800;">Бонус каждые 6 часов</div>
+        <div style="font-size:11px; color:var(--hint);">VIP сокращает время до 3 часов!</div>
+      </div>
+      <button class="small-btn gold" id="bonusBtn" onclick="claimBonus()">+15 ⭐</button>
+    </div>
+
+    <div class="card-box" style="display:flex; justify-content:space-between; align-items:center;">
+      <div>
+        <div style="font-size:13px; font-weight:800; color:#34d399;">🎄 Новогодний Адвент</div>
+        <div style="font-size:11px; color:var(--hint);">Подарки каждый день до 3 января!</div>
+      </div>
+      <button class="small-btn gold" onclick="openAdventModal()">Открыть</button>
+    </div>
+
+    <h2>👑 VIP-статусы (за игровые звёзды)</h2>
+    <div class="card-box">
+      <div class="row-item">
+        <div><b>🥉 VIP Bronze</b><br><span style="font-size:10px; color:var(--hint);">Бонус раз в 4 ч • +5% XP • Золотой ник</span></div>
+        <button class="small-btn gold" id="vipBtn1" onclick="buyVip(1, 500)">500 ⭐</button>
+      </div>
+      <div class="row-item">
+        <div><b>🥇 VIP Gold</b><br><span style="font-size:10px; color:var(--hint);">Бонус раз в 3 ч • +15% XP • +3% кэшбэк</span></div>
+        <button class="small-btn gold" id="vipBtn2" onclick="buyVip(2, 1500)">1 500 ⭐</button>
+      </div>
+      <div class="row-item">
+        <div><b>💎 VIP Diamond</b><br><span style="font-size:10px; color:var(--hint);">Бонус раз в 2 ч • +30% XP • +7% кэшбэк</span></div>
+        <button class="small-btn gold" id="vipBtn3" onclick="buyVip(3, 4000)">4 000 ⭐</button>
+      </div>
+    </div>
+
+    <h2>🎟️ Промокод</h2>
+    <div class="card-box" style="display:flex; gap:6px;">
+      <input type="text" class="txt-input" id="promoInput" style="flex:1; text-transform:uppercase;" placeholder="START / BONUS / NEW2026">
+      <button class="small-btn gold" onclick="applyPromo()">Ввести</button>
+    </div>
+  </div>
+
+  <!-- ЛЕВАЯ ВКЛАДКА 2: ЧАТ, ДРУЗЬЯ, ЛС И ТОП -->
+  <div class="tab-section" id="tab-chat">
+    <div class="sub-tabs">
+      <button class="sub-pill active" onclick="switchSocialPane('global', this)">💬 Общий чат</button>
+      <button class="sub-pill" onclick="switchSocialPane('friends', this)">👥 Друзья и ЛС</button>
+      <button class="sub-pill" onclick="switchSocialPane('top', this)">🏆 Топ игроков</button>
+    </div>
+
+    <div class="social-pane active" id="social-global">
+      <div class="card-box">
+        <div class="chat-box" id="chatBox"></div>
+        <div style="display:flex; gap:6px;">
+          <input type="text" class="txt-input" id="chatInput" style="flex:1;" placeholder="Сообщение в общий чат...">
+          <button class="small-btn gold" onclick="sendChat()">Отправить</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="social-pane" id="social-friends">
+      <div class="card-box">
+        <div style="font-size:12px; font-weight:700; margin-bottom:6px;">Добавить друга по ID (чтобы открыть ЛС и Трейды)</div>
+        <div style="display:flex; gap:6px;">
+          <input type="text" class="txt-input" id="addFriendId" style="flex:1;" placeholder="Введите ID игрока">
+          <button class="small-btn" onclick="sendFriendRequest()">+ В друзья</button>
+        </div>
+      </div>
+
+      <div id="friendRequestsBox"></div>
+
+      <h2>👥 Ваши друзья</h2>
+      <div class="card-box" id="friendsList"></div>
+
+      <div id="dmBox" class="card-box" style="display:none; border-color:var(--accent);">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+          <b id="dmPartnerName" style="color:var(--accent);">Чат с другом</b>
+          <button class="small-btn gold" onclick="openTradeWithFriend()">🤝 Трейд подарком</button>
+        </div>
+        <div class="chat-box" id="dmMessages" style="height:130px;"></div>
+        <div style="display:flex; gap:6px;">
+          <input type="text" class="txt-input" id="dmInput" style="flex:1;" placeholder="Личное сообщение...">
+          <button class="small-btn" onclick="sendDm()">Отправить</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="social-pane" id="social-top">
+      <h2>🏆 Топ-20 игроков <button class="small-btn" onclick="loadLeaderboard()">🔄</button></h2>
+      <div class="card-box" id="leaderboardList"></div>
+    </div>
+  </div>
+  <!-- ПРАВАЯ ВКЛАДКА 1: КЛАНЫ (Чат клана, Прокачка, Заявки, Батлы) -->
+  <div class="tab-section" id="tab-clan">
+    <div id="myClanHeader"></div>
+
+    <div id="myClanTabs" class="sub-tabs" style="display:none;">
+      <button class="sub-pill active" onclick="switchClanPane('chat', this)">💬 Чат клана</button>
+      <button class="sub-pill" onclick="switchClanPane('upgs', this)">⚡ Прокачка</button>
+      <button class="sub-pill" onclick="switchClanPane('reqs', this)">📩 Заявки / Состав</button>
+      <button class="sub-pill" onclick="switchClanPane('wars', this)">⚔️ Батлы</button>
+    </div>
+
+    <div class="clan-pane active" id="clan-chat" style="display:none;">
+      <div class="card-box">
+        <div class="chat-box" id="clanChatBox" style="height:150px;"></div>
+        <div style="display:flex; gap:6px;">
+          <input type="text" class="txt-input" id="clanChatInput" style="flex:1;" placeholder="Сообщение в чат клана...">
+          <button class="small-btn gold" onclick="sendClanChat()">Отправить</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="clan-pane" id="clan-upgs" style="display:none;">
+      <div class="card-box" id="clanUpgradesList"></div>
+    </div>
+
+    <div class="clan-pane" id="clan-reqs" style="display:none;">
+      <div class="card-box" id="clanMembersAndReqs"></div>
+    </div>
+
+    <div class="clan-pane" id="clan-wars" style="display:none;">
+      <h2>⚔️ Активные Батлы кланов</h2>
+      <div class="card-box" id="clanBattlesList"></div>
+    </div>
+
     <div id="createClanBox" class="card-box">
       <div style="font-size:13px; font-weight:800; color:var(--gold); margin-bottom:6px;">🛡️ Создать свой клан (1 000 ⭐)</div>
-      <div style="font-size:11px; color:var(--hint); margin-bottom:8px;">Закрытый вход: вы сами принимаете заявки игроков и запускаете Батлы кланов!</div>
+      <div style="font-size:11px; color:var(--hint); margin-bottom:8px;">Закрытый вход по заявкам, свой чат клана, прокачка бонусов для всех участников и Батлы!</div>
       <div style="display:flex; gap:6px; margin-bottom:8px;">
         <input type="text" class="txt-input" id="clanTagInput" style="width:74px; text-transform:uppercase;" maxlength="4" placeholder="ТЕГ">
         <input type="text" class="txt-input" id="clanNameInput" style="flex:1;" maxlength="18" placeholder="Название клана">
@@ -419,89 +428,245 @@
       <button class="action-btn" onclick="createClan()">Основать клан за 1 000 ⭐</button>
     </div>
 
-    <h2>⚔️ Активные Батлы кланов</h2>
-    <div class="card-box" id="clanBattlesList"></div>
-
     <h2>🏆 Топ Кланов</h2>
     <div class="card-box" id="clansList"></div>
   </div>
 
-  <!-- Вкладка 5: Чат, Топ игроков и Переводы -->
-  <div class="tab-section" id="tab-social">
-    <h2>💬 Общий чат игроков <button class="small-btn" onclick="loadChat()">🔄</button></h2>
-    <div class="card-box">
-      <div class="chat-box" id="chatBox"></div>
-      <div style="display:flex; gap:6px;">
-        <input type="text" class="txt-input" id="chatInput" style="flex:1;" placeholder="Написать в чат...">
-        <button class="small-btn gold" onclick="sendChat()">Отправить</button>
+  <!-- ПРАВАЯ ВКЛАДКА 2: ИГРЫ (Плитки с картинками и названиями) -->
+  <div class="tab-section" id="tab-games">
+    <div id="gamesHub">
+      <h2>🎮 Выберите игру</h2>
+      <div class="games-hub-grid">
+        <div class="game-tile" onclick="openGameScreen('cases')">
+          <div class="game-tile-art">🎁</div>
+          <div class="game-tile-name">Кейсы</div>
+          <div class="game-tile-sub">100 подарков • 5 кейсов</div>
+        </div>
+        <div class="game-tile" onclick="openGameScreen('crash')">
+          <div class="game-tile-art">🚀</div>
+          <div class="game-tile-name">Краш</div>
+          <div class="game-tile-sub">Успей забрать до взрыва</div>
+        </div>
+        <div class="game-tile" onclick="openGameScreen('upgrade')">
+          <div class="game-tile-art">⚡</div>
+          <div class="game-tile-name">Апгрейд</div>
+          <div class="game-tile-sub">Улучши свой подарок</div>
+        </div>
+        <div class="game-tile" onclick="openGameScreen('mines')">
+          <div class="game-tile-art">💣</div>
+          <div class="game-tile-name">Мины</div>
+          <div class="game-tile-sub">Поле 5×5 • До x25</div>
+        </div>
+        <div class="game-tile" onclick="openGameScreen('container')">
+          <div class="game-tile-art">📦</div>
+          <div class="game-tile-name">Аукцион</div>
+          <div class="game-tile-sub">Живые ставки игроков</div>
+        </div>
+        <div class="game-tile" onclick="openGameScreen('tower')">
+          <div class="game-tile-art">🪜</div>
+          <div class="game-tile-name">Башня</div>
+          <div class="game-tile-sub">5 этажей • До x6.80</div>
+        </div>
+        <div class="game-tile" onclick="openGameScreen('coin')">
+          <div class="game-tile-art">🪙</div>
+          <div class="game-tile-name">Монетка</div>
+          <div class="game-tile-sub">Орёл или Решка • x1.95</div>
+        </div>
+        <div class="game-tile" onclick="openGameScreen('dice')">
+          <div class="game-tile-art">🎲</div>
+          <div class="game-tile-name">Кости</div>
+          <div class="game-tile-sub">Выбери свой шанс</div>
+        </div>
+        <div class="game-tile" onclick="openGameScreen('blackhole')">
+          <div class="game-tile-art">🕳️</div>
+          <div class="game-tile-name">Чёрная дыра</div>
+          <div class="game-tile-sub">Орбита и импульс</div>
+        </div>
+        <div class="game-tile" onclick="openGameScreen('radar')">
+          <div class="game-tile-art">🔦</div>
+          <div class="game-tile-name">Ночной склад</div>
+          <div class="game-tile-sub">Поиск с радаром</div>
+        </div>
       </div>
     </div>
 
-    <h2>🏆 Топ-15 игроков <button class="small-btn" onclick="loadLeaderboard()">🔄</button></h2>
-    <div class="card-box" id="leaderboardList"></div>
+    <div id="activeGameWrapper" style="display:none;">
+      <button class="small-btn" onclick="backToGamesHub()" style="margin-bottom:10px;">← Назад ко всем играм</button>
 
-    <h2>🎁 Перевод звёзд другу</h2>
-    <div class="card-box">
-      <div style="display:flex; gap:6px; margin-bottom:6px;">
-        <input type="number" class="txt-input" id="sendToId" style="flex:1;" placeholder="ID игрока">
-        <input type="number" class="bet-input" id="sendAmount" placeholder="⭐" min="1">
+      <!-- Игра 1: Кейсы -->
+      <div class="game-pane" id="game-cases">
+        <div class="roulette-wrapper">
+          <div class="pointer"></div>
+          <div class="roulette-track" id="track"></div>
+        </div>
+        <h2>🎁 Кейсы <span style="font-size:10px; color:var(--hint); font-weight:400;">Тап по кейсу = шансы</span></h2>
+        <div class="cases-grid" id="casesList"></div>
       </div>
-      <button class="action-btn" onclick="transferStars()">Отправить звёзды</button>
+
+      <!-- Игра 2: Краш -->
+      <div class="game-pane" id="game-crash">
+        <div class="crash-screen">
+          <div style="font-size:30px; margin-bottom:4px;" id="crashRocket">🚀</div>
+          <div class="crash-mult" id="crashMult">x1.00</div>
+          <div id="crashSub" style="font-size:11px; color:var(--hint); margin-top:4px;">Ставка от 1 ⭐</div>
+        </div>
+        <div class="card-box">
+          <div class="mines-row">
+            <span style="font-size:13px;">Ставка (⭐):</span>
+            <input type="number" class="bet-input" id="crashBet" value="2" min="1">
+          </div>
+          <button class="action-btn" id="crashBtn" onclick="handleCrashAction()">Запустить ракету</button>
+        </div>
+      </div>
+
+      <!-- Игра 3: Апгрейд (векторный SVG-круг) -->
+      <div class="game-pane" id="game-upgrade">
+        <div class="card-box" style="text-align:center;">
+          <div class="upg-pair">
+            <div class="upg-slot" id="upgFromSlot"><div style="font-size:11px; color:var(--hint);">Ваш подарок</div></div>
+            <div style="font-size:18px;">➔</div>
+            <div class="upg-slot" id="upgToSlot"><div style="font-size:11px; color:var(--hint);">Цель</div></div>
+          </div>
+          <div class="upg-svg-wrap">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#f43f5e" stroke-width="14"></circle>
+              <circle id="upgGreenArc" cx="50" cy="50" r="42" fill="none" stroke="#10b981" stroke-width="14" stroke-dasharray="0 264" stroke-linecap="butt"></circle>
+            </svg>
+            <div class="upg-wheel-center" id="upgChanceText">0%</div>
+            <div class="upg-spinner" id="upgSpinner"><div class="upg-pointer-top"></div></div>
+          </div>
+          <button class="action-btn" id="upgBtn" onclick="startUpgrade()" disabled>Крутить апгрейд</button>
+        </div>
+        <h2>1. Ваш инвентарь</h2>
+        <div class="select-grid" id="upgMyGrid"></div>
+        <h2>2. Желаемый подарок</h2>
+        <div class="select-grid" id="upgTargetGrid" style="max-height:220px; overflow-y:auto;"></div>
+      </div>
+
+      <!-- Игра 4: Монетка -->
+      <div class="game-pane" id="game-coin">
+        <div class="card-box" style="text-align:center;">
+          <div class="coin-visual" id="coinVisual">🪙</div>
+          <div id="coinStatus" style="font-size:12px; color:var(--hint); margin-bottom:10px;">Выберите сторону и ставку (x1.95)</div>
+          <div class="coin-sides">
+            <button class="side-btn active" id="sideHeads" onclick="setCoinSide('heads')">🦅 Орёл</button>
+            <button class="side-btn" id="sideTails" onclick="setCoinSide('tails')">👑 Решка</button>
+          </div>
+          <div class="mines-row">
+            <span style="font-size:13px;">Ставка (⭐):</span>
+            <input type="number" class="bet-input" id="coinBet" value="5" min="1">
+          </div>
+          <button class="action-btn" id="coinBtn" onclick="playCoinFlip()">Бросить монетку</button>
+        </div>
+      </div>
+
+      <!-- Игра 5: Мины -->
+      <div class="game-pane" id="game-mines">
+        <div class="card-box">
+          <div class="mines-row">
+            <span style="font-size:13px;">Ставка (⭐):</span>
+            <input type="number" class="bet-input" id="mineBet" value="1" min="1">
+          </div>
+          <div class="mines-row">
+            <span style="font-size:13px;">Кол-во мин:</span>
+            <div style="display:flex; gap:6px;">
+              <button class="mine-opt active" onclick="setMinesCount(3, this)">3 💣</button>
+              <button class="mine-opt" onclick="setMinesCount(5, this)">5 💣</button>
+              <button class="mine-opt" onclick="setMinesCount(10, this)">10 💣</button>
+            </div>
+          </div>
+          <div id="minesStatus" style="font-size:12px; color:var(--gold); font-weight:700; text-align:center; margin-bottom:8px;">Множитель: x1.00</div>
+          <button class="action-btn" id="minesMainBtn" onclick="handleMinesAction()">Начать игру</button>
+        </div>
+        <div class="mines-grid" id="minesGrid"></div>
+      </div>
+
+      <!-- Игра 6: Кости -->
+      <div class="game-pane" id="game-dice">
+        <div class="card-box" style="text-align:center;">
+          <div id="diceResult" style="font-size:28px; font-weight:900; margin:6px 0; color:var(--accent);">50.00</div>
+          <div style="font-size:12px; color:var(--hint); margin-bottom:8px;">Шанс победы: <b id="diceChanceVal" style="color:var(--gold);">50%</b> • Множитель: <b id="diceMultVal" style="color:var(--green);">x1.92</b></div>
+          <input type="range" id="diceSlider" min="5" max="90" value="50" style="width:100%; margin-bottom:12px;" oninput="updateDiceUI()">
+          <div class="mines-row">
+            <span style="font-size:13px;">Ставка (⭐):</span>
+            <input type="number" class="bet-input" id="diceBet" value="2" min="1">
+          </div>
+          <div class="coin-sides">
+            <button class="action-btn" onclick="playDice('under')">Меньше <span id="diceUnderNum">50</span></button>
+            <button class="action-btn cashout" onclick="playDice('over')">Больше <span id="diceOverNum">50</span></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Игра 7: Башня -->
+      <div class="game-pane" id="game-tower">
+        <div class="card-box">
+          <div class="mines-row">
+            <span style="font-size:13px;">Ставка (⭐):</span>
+            <input type="number" class="bet-input" id="towerBet" value="2" min="1">
+          </div>
+          <div id="towerStatus" style="font-size:12px; color:var(--gold); font-weight:700; text-align:center; margin-bottom:8px;">5 этажей • До x6.80</div>
+          <div id="towerBoard" style="margin-bottom:10px;"></div>
+          <button class="action-btn" id="towerBtn" onclick="handleTowerAction()">Начать восхождение</button>
+        </div>
+      </div>
+
+      <!-- Игра 8: Живой Аукцион Контейнеров -->
+      <div class="game-pane" id="game-container">
+        <div class="card-box" style="text-align:center;">
+          <div style="font-size:14px; font-weight:800; color:var(--gold);">📦 Общий Аукцион Склада</div>
+          <div id="aucTimerText" style="font-size:12px; color:var(--accent); font-weight:700; margin-top:3px;">Загрузка лота...</div>
+          <div class="blur-silhouettes" id="contSilhouettes">
+            <span class="blur-item">❓</span><span class="blur-item">❓</span><span class="blur-item">❓</span>
+          </div>
+          <div id="aucLeaderText" style="font-size:12px; color:var(--hint); margin-bottom:4px;">Лидер: нет ставок</div>
+          <div id="contBidInfo" style="font-size:15px; font-weight:800; color:var(--gold); margin-bottom:10px;">Текущая ставка: 15 ⭐</div>
+          <button class="action-btn" id="contBtn" onclick="placeAuctionBid()">Перебить (+5 ⭐)</button>
+        </div>
+      </div>
+
+      <!-- Игра 9: Орбита Чёрной Дыры -->
+      <div class="game-pane" id="game-blackhole">
+        <div class="card-box" style="text-align:center;">
+          <div class="bh-arena">
+            <div class="bh-core"></div>
+            <div class="bh-ship" id="bhShip">🛸</div>
+          </div>
+          <div id="bhMult" style="font-size:26px; font-weight:900; color:var(--purple);">x1.00</div>
+          <div id="bhSub" style="font-size:11px; color:var(--hint); margin-bottom:10px;">Удержитесь на орбите!</div>
+          <div class="mines-row">
+            <span style="font-size:13px;">Ставка (⭐):</span>
+            <input type="number" class="bet-input" id="bhBet" value="3" min="1">
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="action-btn" id="bhMainBtn" onclick="handleBhAction()">Запуск</button>
+            <button class="small-btn gold" id="bhPulseBtn" onclick="useBhImpulse()" style="display:none; padding:0 14px;">⚡ Импульс</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Игра 10: Ночной Склад -->
+      <div class="game-pane" id="game-radar">
+        <div class="card-box">
+          <div class="mines-row">
+            <span style="font-size:13px;">Ставка (⭐):</span>
+            <input type="number" class="bet-input" id="radarBet" value="5" min="1">
+          </div>
+          <div id="radarStatus" style="font-size:12px; color:var(--accent); font-weight:700; text-align:center; margin-bottom:8px;">4 заряда фонарика • Цифра = призов рядом</div>
+          <div class="radar-grid" id="radarGrid"></div>
+          <button class="action-btn" id="radarBtn" onclick="startRadarGame()">Войти на склад</button>
+        </div>
+      </div>
     </div>
   </div>
 
-  <!-- Вкладка 6: Профиль, Биржа и Админка -->
-  <div class="tab-section" id="tab-profile">
-    <div id="adminSection" style="display:none;">
-      <h2 style="color:#fda4af;">👑 Панель Администратора <button class="small-btn" onclick="loadAdminUsers()">🔄 Игроки</button></h2>
-      <div class="card-box" style="border-color:rgba(244,63,94,0.45);">
-        <div style="font-size:11px; color:var(--hint); margin-bottom:5px;">Объявление в Live-ленту и чат:</div>
-        <div style="display:flex; gap:6px; margin-bottom:9px;">
-          <input type="text" class="txt-input" id="admAnnounce" style="flex:1;" placeholder="Текст для всех...">
-          <button class="small-btn red" onclick="adminBroadcast()">В эфир</button>
-        </div>
-        <div style="font-size:11px; color:var(--hint); margin-bottom:5px;">Запустить раздачу (Аирдроп):</div>
-        <div style="display:flex; gap:6px; margin-bottom:9px;">
-          <input type="number" class="bet-input" id="admDropVal" value="25" min="1">
-          <button class="small-btn gold" style="flex:1;" onclick="adminStartAirdrop()">Раздать всем ⭐</button>
-        </div>
-        <div style="font-size:11px; color:var(--hint); margin-bottom:5px;">Выдать звёзды по ID вручную:</div>
-        <div style="display:flex; gap:6px; margin-bottom:9px;">
-          <input type="text" class="txt-input" id="admCustomId" style="flex:1;" placeholder="ID игрока">
-          <input type="number" class="bet-input" id="admCustomAmt" value="100" min="1">
-          <button class="small-btn gold" onclick="adminGiveCustom()">Выдать</button>
-        </div>
-        <div style="font-size:11px; color:var(--hint); margin-bottom:5px;">Все игроки в базе:</div>
-        <div id="adminUsersList" style="max-height:220px; overflow-y:auto;"></div>
-      </div>
-    </div>
-
-    <h2>🤝 Пригласи друга (+25 ⭐)</h2>
-    <div class="card-box">
-      <div style="font-size:11px; color:var(--hint); margin-bottom:8px;">Приглашено друзей: <b id="refCount" style="color:var(--gold);">0</b>. Ваш ID: <b id="myIdText">0</b></div>
-      <button class="action-btn" onclick="shareRefLink()">Поделиться ссылкой с другом</button>
-    </div>
-
-    <h2>📈 Биржа подарков</h2>
-    <div class="card-box" id="marketList" style="max-height:230px; overflow-y:auto;"></div>
-
-    <h2>🎟️ Промокод</h2>
-    <div class="card-box" style="display:flex; gap:6px;">
-      <input type="text" class="txt-input" id="promoInput" style="flex:1; text-transform:uppercase;" placeholder="START / BONUS / NEW2026">
-      <button class="small-btn gold" onclick="applyPromo()">Ввести</button>
-    </div>
-
-    <h2>🏆 Коллекция (<span id="colCount">0</span>)</h2>
-    <div class="select-grid" id="collectionGrid"></div>
-  </div>
-
+  <!-- Нижнее меню в стиле RubUp -->
   <div class="nav-bar">
-    <button class="nav-btn active" onclick="switchTab('cases', this)">🎁<span>Кейсы</span></button>
-    <button class="nav-btn" onclick="switchTab('craft', this)">⚒️<span>Крафт</span></button>
-    <button class="nav-btn" onclick="switchTab('games', this)">🎮<span>Игры</span></button>
-    <button class="nav-btn" onclick="switchTab('clans', this)">🛡️<span>Кланы</span></button>
-    <button class="nav-btn" onclick="switchTab('social', this)">💬<span>Чат</span></button>
-    <button class="nav-btn" onclick="switchTab('profile', this)">👤<span>Профиль</span></button>
+    <button class="nav-btn" onclick="switchMainTab('bonuses', this)"><span class="ico">🎁</span><span>Бонусы</span></button>
+    <button class="nav-btn" onclick="switchMainTab('chat', this)"><span class="ico">💬</span><span>Чат</span></button>
+    <button class="nav-btn center-home active" id="navHomeBtn" onclick="switchMainTab('home', this)"><span class="ico">🏠</span><span>Главная</span></button>
+    <button class="nav-btn" onclick="switchMainTab('clan', this)"><span class="ico">🛡️</span><span>Клан</span></button>
+    <button class="nav-btn" onclick="switchMainTab('games', this)"><span class="ico">🎮</span><span>Игры</span></button>
   </div>
 
   <div class="modal" id="winModal">
@@ -513,6 +678,7 @@
       <div class="modal-actions" id="modalActions"></div>
     </div>
   </div>
+
   <script>
     var DB_URL = 'https:/' + '/miniapps-4de4f-default-rtdb' + '.firebaseio' + '.com';
     var ADMIN_ID = '1883448951';
@@ -549,81 +715,154 @@
       { id: 's2', name: '2 Звезды', emoji: '⭐', value: 2, type: 'stars' },
       { id: 's3', name: '3 Звезды', emoji: '✨', value: 3, type: 'stars' },
       { id: 's5', name: '5 Звёзд', emoji: '🌟', value: 5, type: 'stars' },
+      { id: 'clip', name: 'Скрепка', emoji: '📎', value: 5, type: 'gift' },
+      { id: 'sock', name: 'Носок', emoji: '🧦', value: 6, type: 'gift' },
+      { id: 'button', name: 'Пуговица', emoji: '🔘', value: 7, type: 'gift' },
+      { id: 'leaf', name: 'Листик', emoji: '🍃', value: 8, type: 'gift' },
       { id: 'heart', name: 'Сердечко', emoji: '💝', value: 10, type: 'gift' },
-      { id: 'candy', name: 'Леденец', emoji: '🍭', value: 12, type: 'gift' },
+      { id: 'candy', name: 'Леденец', emoji: '🍭', value: 11, type: 'gift' },
+      { id: 'donut', name: 'Пончик', emoji: '🍩', value: 12, type: 'gift' },
+      { id: 'cookie', name: 'Печенье', emoji: '🍪', value: 13, type: 'gift' },
+      { id: 'coffee', name: 'Кофе', emoji: '☕', value: 14, type: 'gift' },
       { id: 'bear', name: 'Мишка', emoji: '🧸', value: 15, type: 'gift' },
-      { id: 'ginger', name: 'Пряник', emoji: '🍪', value: 20, type: 'gift' },
+      { id: 'balloon', name: 'Шарик', emoji: '🎈', value: 16, type: 'gift' },
+      { id: 'ribbon', name: 'Бантик', emoji: '🎀', value: 18, type: 'gift' },
+      { id: 'ginger', name: 'Пряник', emoji: '🥨', value: 20, type: 'gift' },
+      { id: 'tulip', name: 'Тюльпан', emoji: '🌷', value: 22, type: 'gift' },
       { id: 'rose', name: 'Роза', emoji: '🌹', value: 25, type: 'gift' },
+      { id: 'cactus', name: 'Кактус', emoji: '🌵', value: 28, type: 'gift' },
       { id: 'tree', name: 'Ёлочка', emoji: '🎄', value: 32, type: 'gift' },
+      { id: 'snowman', name: 'Снеговик', emoji: '⛄', value: 35, type: 'gift' },
+      { id: 'cupcake', name: 'Капкейк', emoji: '🧁', value: 38, type: 'gift' },
       { id: 'cake', name: 'Торт', emoji: '🎂', value: 40, type: 'gift' },
+      { id: 'pizza', name: 'Пицца', emoji: '🍕', value: 44, type: 'gift' },
+      { id: 'burger', name: 'Бургер', emoji: '🍔', value: 48, type: 'gift' },
       { id: 'hat', name: 'Шляпа', emoji: '🎩', value: 50, type: 'gift' },
+      { id: 'scarf', name: 'Шарф', emoji: '🧣', value: 55, type: 'gift' },
       { id: 'bouquet', name: 'Букет', emoji: '💐', value: 60, type: 'gift' },
+      { id: 'perfume', name: 'Парфюм', emoji: '🧴', value: 65, type: 'gift' },
+      { id: 'lipstick', name: 'Помада', emoji: '💄', value: 70, type: 'gift' },
       { id: 'champagne', name: 'Шампанское', emoji: '🍾', value: 75, type: 'gift' },
+      { id: 'wine', name: 'Бокал', emoji: '🍷', value: 80, type: 'gift' },
       { id: 'orb', name: 'Шар магии', emoji: '🔮', value: 85, type: 'gift' },
+      { id: 'medal', name: 'Медаль', emoji: '🏅', value: 90, type: 'gift' },
       { id: 'rocket', name: 'Ракета', emoji: '🚀', value: 95, type: 'gift' },
+      { id: 'gamepad', name: 'Геймпад', emoji: '🎮', value: 100, type: 'gift' },
+      { id: 'headphones', name: 'Наушники', emoji: '🎧', value: 108, type: 'gift' },
       { id: 'frog', name: 'Лягушка', emoji: '🐸', value: 115, type: 'gift' },
+      { id: 'cat', name: 'Котёнок', emoji: '🐱', value: 122, type: 'gift' },
+      { id: 'dog', name: 'Щенок', emoji: '🐶', value: 130, type: 'gift' },
       { id: 'ring', name: 'Кольцо', emoji: '💍', value: 140, type: 'gift' },
+      { id: 'key', name: 'Золотой ключ', emoji: '🗝️', value: 150, type: 'gift' },
       { id: 'skull', name: 'Череп', emoji: '💀', value: 165, type: 'gift' },
+      { id: 'ghost', name: 'Призрак', emoji: '👻', value: 175, type: 'gift' },
       { id: 'trophy', name: 'Кубок', emoji: '🏆', value: 190, type: 'gift' },
+      { id: 'compass', name: 'Компас', emoji: '🧭', value: 205, type: 'gift' },
       { id: 'lovebox', name: 'Сердце-бокс', emoji: '💌', value: 220, type: 'gift' },
+      { id: 'camera', name: 'Камера', emoji: '📸', value: 240, type: 'gift' },
       { id: 'cap', name: 'Кепка Durov', emoji: '🧢', value: 260, type: 'gift' },
+      { id: 'guitar', name: 'Гитара', emoji: '🎸', value: 280, type: 'gift' },
       { id: 'potion', name: 'Эликсир', emoji: '🧪', value: 300, type: 'gift' },
+      { id: 'sword', name: 'Меч героя', emoji: '🗡️', value: 325, type: 'gift' },
       { id: 'bag', name: 'Рюкзак', emoji: '🎒', value: 350, type: 'gift' },
+      { id: 'shield', name: 'Щит Титана', emoji: '🛡️', value: 380, type: 'gift' },
+      { id: 'helmet', name: 'Шлем рыцаря', emoji: '🪖', value: 410, type: 'gift' },
       { id: 'watch', name: 'Часы Rolex', emoji: '⌚', value: 450, type: 'gift' },
+      { id: 'telescope', name: 'Телескоп', emoji: '🔭', value: 490, type: 'gift' },
+      { id: 'violin', name: 'Скрипка', emoji: '🎻', value: 540, type: 'gift' },
       { id: 'glasses', name: 'Очки Паши', emoji: '🕶️', value: 600, type: 'gift' },
-      { id: 'pepe', name: 'Золотой Пепе', emoji: '👑🐸', value: 850, type: 'gift' },
+      { id: 'gramophone', name: 'Граммофон', emoji: '📻', value: 660, type: 'gift' },
+      { id: 'mask', name: 'Маска Венеции', emoji: '🎭', value: 720, type: 'gift' },
+      { id: 'pepe', name: 'Золотой Пепе', emoji: '👑🐸', value: 800, type: 'gift' },
+      { id: 'owl', name: 'Мудрая Сова', emoji: '🦉', value: 880, type: 'gift' },
+      { id: 'fox', name: 'Огненный Лис', emoji: '🦊', value: 960, type: 'gift' },
+      { id: 'unicorn', name: 'Единорог', emoji: '🦄', value: 1050, type: 'gift' },
       { id: 'sphinx', name: 'Сфинкс', emoji: '🐈‍⬛', value: 1150, type: 'gift' },
+      { id: 'tiger', name: 'Белый Тигр', emoji: '🐅', value: 1250, type: 'gift' },
+      { id: 'dragon', name: 'Дракон', emoji: '🐉', value: 1380, type: 'gift' },
       { id: 'car', name: 'Спорткар', emoji: '🏎️', value: 1500, type: 'gift' },
+      { id: 'moto', name: 'Супербайк', emoji: '🏍️', value: 1650, type: 'gift' },
+      { id: 'heli', name: 'Вертолёт', emoji: '🚁', value: 1820, type: 'gift' },
       { id: 'yacht', name: 'Яхта', emoji: '🛥️', value: 2000, type: 'gift' },
+      { id: 'plane', name: 'Бизнес-джет', emoji: '🛩️', value: 2250, type: 'gift' },
+      { id: 'castle', name: 'Замок', emoji: '🏰', value: 2500, type: 'gift' },
       { id: 'diamond', name: 'Бриллиант', emoji: '💎', value: 2800, type: 'gift' },
+      { id: 'ruby', name: 'Сердце Океана', emoji: '💠', value: 3200, type: 'gift' },
+      { id: 'trident', name: 'Трезубец', emoji: '🔱', value: 3600, type: 'gift' },
+      { id: 'scepter', name: 'Скипетр', emoji: '🪄', value: 4000, type: 'gift' },
       { id: 'crown', name: 'Корона', emoji: '👑', value: 4500, type: 'gift' },
+      { id: 'meteor', name: 'Метеорит', emoji: '☄️', value: 5200, type: 'gift' },
+      { id: 'saturn', name: 'Сатурн', emoji: '🪐', value: 6000, type: 'gift' },
       { id: 'ufo', name: 'НЛО', emoji: '🛸', value: 7000, type: 'gift' },
-      { id: 'plushpepe', name: 'Plush Pepe', emoji: '💎🐸', value: 10000, type: 'gift' }
+      { id: 'astro', name: 'Космонавт', emoji: '👨‍🚀', value: 8200, type: 'gift' },
+      { id: 'phoenix', name: 'Феникс', emoji: '🦅', value: 9500, type: 'gift' },
+      { id: 'statue', name: 'Золотой Атлант', emoji: '🗿', value: 11000, type: 'gift' },
+      { id: 'island', name: 'Частный Остров', emoji: '🏝️', value: 12500, type: 'gift' },
+      { id: 'starcore', name: 'Ядро Звезды', emoji: '🌟', value: 14000, type: 'gift' },
+      { id: 'plushpepe', name: 'Plush Pepe', emoji: '💎🐸', value: 15000, type: 'gift' }
+    ];
+
+    var CRAFT_BACKGROUNDS = [
+      { name: 'Неон', css: 'linear-gradient(135deg, #1e1b4b, #4c1d95)', border: '#a855f7' },
+      { name: 'Изумруд', css: 'linear-gradient(135deg, #064e3b, #047857)', border: '#10b981' },
+      { name: 'Кровавая луна', css: 'linear-gradient(135deg, #4c0519, #881337)', border: '#f43f5e' },
+      { name: 'Золотой слиток', css: 'linear-gradient(135deg, #451a03, #92400e)', border: '#fbbf24' },
+      { name: 'Глубокий космос', css: 'linear-gradient(135deg, #020617, #1e3a8a)', border: '#38bdf8' }
+    ];
+    var CRAFT_PATTERNS = ['⚡', '✨', '👑', '❄️', '💎', '🔥'];
+
+    var CRAFT_RECIPES = [
+      { minLvl: 1, minSum: 15, name: 'Неоновый Мишка', emoji: '🧸', mult: 1.35 },
+      { minLvl: 5, minSum: 60, name: 'Хрустальный Торт', emoji: '🎂', mult: 1.45 },
+      { minLvl: 10, minSum: 150, name: 'Кибер-Кепка', emoji: '🧢', mult: 1.55 },
+      { minLvl: 18, minSum: 400, name: 'Астральный Пепе', emoji: '🐸', mult: 1.65 },
+      { minLvl: 25, minSum: 1000, name: 'Императорский Сфинкс', emoji: '🐈‍⬛', mult: 1.75 },
+      { minLvl: 32, minSum: 2500, name: 'Галактический Джет', emoji: '🛸', mult: 1.90 }
     ];
 
     var CASES = [
       {
-        id: 'starter', name: 'Стартовый', icon: '📦', price: 15, desc: 'Пусто, 1–5 ⭐ или подарки до 40 ⭐',
+        id: 'starter', name: 'Стартовый', icon: '📦', price: 15, desc: 'Пусто, 1–3 ⭐ или мелкие подарки',
         pool: [
-          { item: ITEMS[0], weight: 32 }, { item: ITEMS[1], weight: 25 }, { item: ITEMS[2], weight: 17 },
-          { item: ITEMS[3], weight: 12 }, { item: ITEMS[5], weight: 7 }, { item: ITEMS[7], weight: 5 },
-          { item: ITEMS[11], weight: 2 }
+          { item: ITEMS[0], weight: 420 }, { item: ITEMS[1], weight: 260 }, { item: ITEMS[2], weight: 150 },
+          { item: ITEMS[5], weight: 90 }, { item: ITEMS[6], weight: 50 }, { item: ITEMS[9], weight: 22 },
+          { item: ITEMS[14], weight: 7 }, { item: ITEMS[24], weight: 1 }
         ]
       },
       {
-        id: 'lucky', name: 'Удачный', icon: '🎁', price: 30, desc: 'Подарки до 95 ⭐ (Ракета)',
+        id: 'lucky', name: 'Удачный', icon: '🎁', price: 30, desc: 'Шанс на подарки до 95 ⭐ (Ракета)',
         pool: [
-          { item: ITEMS[0], weight: 22 }, { item: ITEMS[3], weight: 24 }, { item: ITEMS[4], weight: 22 },
-          { item: ITEMS[6], weight: 14 }, { item: ITEMS[9], weight: 10 }, { item: ITEMS[13], weight: 6 },
-          { item: ITEMS[16], weight: 2 }
+          { item: ITEMS[0], weight: 320 }, { item: ITEMS[3], weight: 250 }, { item: ITEMS[4], weight: 190 },
+          { item: ITEMS[9], weight: 130 }, { item: ITEMS[14], weight: 70 }, { item: ITEMS[19], weight: 30 },
+          { item: ITEMS[27], weight: 9 }, { item: ITEMS[36], weight: 1 }
         ]
       },
       {
         id: 'vip', name: 'VIP-кейс', icon: '💠', price: 50, desc: 'Шанс на Кепку Durov (260 ⭐)',
         pool: [
-          { item: ITEMS[4], weight: 28 }, { item: ITEMS[7], weight: 25 }, { item: ITEMS[10], weight: 21 },
-          { item: ITEMS[12], weight: 13 }, { item: ITEMS[15], weight: 8 }, { item: ITEMS[19], weight: 4 },
-          { item: ITEMS[22], weight: 1 }
+          { item: ITEMS[4], weight: 340 }, { item: ITEMS[9], weight: 260 }, { item: ITEMS[14], weight: 190 },
+          { item: ITEMS[19], weight: 120 }, { item: ITEMS[24], weight: 60 }, { item: ITEMS[32], weight: 24 },
+          { item: ITEMS[42], weight: 5 }, { item: ITEMS[50], weight: 1 }
         ]
       },
       {
-        id: 'legend', name: 'Легендарный', icon: '👑', price: 150, desc: 'Шанс выбить Золотого Пепе (850 ⭐)',
+        id: 'legend', name: 'Легендарный', icon: '👑', price: 150, desc: 'Редкий шанс на Золотого Пепе (800 ⭐)',
         pool: [
-          { item: ITEMS[11], weight: 32 }, { item: ITEMS[14], weight: 26 }, { item: ITEMS[18], weight: 19 },
-          { item: ITEMS[21], weight: 12 }, { item: ITEMS[25], weight: 6 }, { item: ITEMS[26], weight: 4 },
-          { item: ITEMS[27], weight: 1 }
+          { item: ITEMS[19], weight: 380 }, { item: ITEMS[24], weight: 270 }, { item: ITEMS[29], weight: 180 },
+          { item: ITEMS[36], weight: 100 }, { item: ITEMS[46], weight: 50 }, { item: ITEMS[50], weight: 16 },
+          { item: ITEMS[57], weight: 3 }, { item: ITEMS[63], weight: 1 }
         ]
       },
       {
-        id: 'mythic', name: 'Мифический', icon: '🔥', price: 400, desc: 'Супер-дроп: Plush Pepe за 10 000 ⭐',
+        id: 'mythic', name: 'Мифический', icon: '🔥', price: 400, desc: 'Ультра-редкий дроп: Plush Pepe (15 000 ⭐)',
         pool: [
-          { item: ITEMS[20], weight: 35 }, { item: ITEMS[24], weight: 27 }, { item: ITEMS[28], weight: 18 },
-          { item: ITEMS[30], weight: 11 }, { item: ITEMS[32], weight: 6 }, { item: ITEMS[33], weight: 2 },
-          { item: ITEMS[34], weight: 1 }
+          { item: ITEMS[36], weight: 400 }, { item: ITEMS[42], weight: 280 }, { item: ITEMS[50], weight: 170 },
+          { item: ITEMS[57], weight: 90 }, { item: ITEMS[63], weight: 42 }, { item: ITEMS[70], weight: 14 },
+          { item: ITEMS[76], weight: 3 }, { item: ITEMS[89], weight: 1 }
         ]
       }
     ];
-    var RANKS = ['Новичок', 'Везунчик', 'Игрок', 'Охотник', 'Магнат', 'Олигарх', 'Легенда'];
+    var RANKS = ['Новичок', 'Везунчик', 'Игрок', 'Охотник', 'Магнат', 'Олигарх', 'Легенда', 'Бессмертный'];
     var SIX_HOURS = 6 * 60 * 60 * 1000;
 
     var stars = localStorage.getItem('se_stars') !== null ? Number(localStorage.getItem('se_stars')) : 15;
@@ -638,6 +877,7 @@
     var refCount = Number(localStorage.getItem('se_refs') || 0);
     var refClaimed = localStorage.getItem('se_ref_done') === '1';
     var myClanId = localStorage.getItem('se_clan_id') || '';
+    var vipLevel = Number(localStorage.getItem('se_vip') || 0);
 
     var marketMods = {};
     var isBusy = false;
@@ -649,15 +889,80 @@
       return fetch(DB_URL + path + '.json', opts).then(function(r) { return r.json(); }).catch(function() { return null; });
     }
 
+    function getLevelData(totalXp) {
+      var lvl = 1;
+      var rem = totalXp;
+      while (true) {
+        var req = lvl < 30 ? (150 + (lvl - 1) * 30) : (1000 + (lvl - 30) * 200);
+        if (rem >= req) {
+          rem -= req;
+          lvl++;
+        } else {
+          return { level: lvl, curXp: rem, reqXp: req };
+        }
+      }
+    }
+
+    function getCashbackPct(lvl) {
+      var rankCb = Math.min(15, Math.floor(lvl / 2) * 0.5);
+      var vipCb = vipLevel === 3 ? 7 : (vipLevel === 2 ? 3 : 0);
+      return rankCb + vipCb;
+    }
+
+    function applyLossCashback(bet) {
+      var lvl = getLevelData(xp).level;
+      var pct = getCashbackPct(lvl);
+      if (pct <= 0) return;
+      var back = Math.floor(bet * (pct / 100));
+      if (back > 0) stars += back;
+    }
+
+    function getBonusCooldown() {
+      if (vipLevel === 3) return 2 * 60 * 60 * 1000;
+      if (vipLevel === 2) return 3 * 60 * 60 * 1000;
+      if (vipLevel === 1) return 4 * 60 * 60 * 1000;
+      return SIX_HOURS;
+    }
+
+    function getRankName(lvl) {
+      var idx = Math.min(RANKS.length - 1, Math.floor((lvl - 1) / 5));
+      return RANKS[idx];
+    }
+
+    function addXp(rawAmount) {
+      var capped = Math.min(45, Math.max(1, Math.floor(rawAmount)));
+      var vipMult = vipLevel === 3 ? 1.3 : (vipLevel === 2 ? 1.15 : (vipLevel === 1 ? 1.05 : 1));
+      var finalXp = Math.min(50, Math.round(capped * vipMult));
+      var oldLvl = getLevelData(xp).level;
+      xp += finalXp;
+      var newLvl = getLevelData(xp).level;
+      if (newLvl > oldLvl) {
+        var reward = newLvl * 15;
+        stars += reward;
+        showInfoModal('🎉 Новый уровень ' + newLvl + '!', '⭐', 'Звание: ' + getRankName(newLvl), 'Награда: +' + reward + ' ⭐ и усилены бонусы ранга!');
+      }
+    }
+
+    function buyVip(lvl, cost) {
+      if (vipLevel >= lvl || stars < cost) return;
+      stars -= cost;
+      vipLevel = lvl;
+      localStorage.setItem('se_vip', vipLevel);
+      haptic('medium');
+      pushCloudLive('💎 ' + userName + ' активировал VIP статус Уровня ' + lvl + '!');
+      saveAll();
+    }
+
     function syncUserToCloud() {
-      var lvl = Math.floor(xp / 100) + 1;
+      var ld = getLevelData(xp);
       var payload = {
         id: userId,
         name: userName,
         stars: stars,
         xp: xp,
-        level: lvl,
-        rank: getRankName(lvl),
+        level: ld.level,
+        rank: getRankName(ld.level),
+        vip: vipLevel,
         clanId: myClanId,
         refs: refCount,
         updatedAt: Date.now()
@@ -670,16 +975,20 @@
         if (data && typeof data.stars === 'number') {
           if (data.adminGiftStars && data.adminGiftStars > 0) {
             stars += Number(data.adminGiftStars);
-            showInfoModal('🎁 Подарок!', '👑', '+' + data.adminGiftStars + ' ⭐', 'Вам поступили звёзды на баланс');
+            showInfoModal('🎁 Поступление!', '⭐', '+' + data.adminGiftStars + ' ⭐', 'Вам зачислены звёзды');
             fbReq('/users/' + userId + '/adminGiftStars', 'PUT', 0);
           }
           if (data.adminGiftItem) {
-            var it = ITEMS.find(function(x) { return x.id === data.adminGiftItem; });
-            if (it) {
-              var uid = Date.now() + Math.random();
-              inventory.unshift({ id: it.id, name: it.name, emoji: it.emoji, value: it.value, uid: uid });
-              if (unlocked.indexOf(it.id) === -1) unlocked.push(it.id);
-              showInfoModal('🎁 Подарок!', it.emoji, it.name, 'Подарок добавлен в инвентарь');
+            if (typeof data.adminGiftItem === 'object') {
+              inventory.unshift(data.adminGiftItem);
+              showInfoModal('🤝 Трейд получен!', data.adminGiftItem.emoji, data.adminGiftItem.name, 'Уникальный подарок добавлен в инвентарь');
+            } else {
+              var it = ITEMS.find(function(x) { return x.id === data.adminGiftItem; });
+              if (it) {
+                inventory.unshift({ id: it.id, name: it.name, emoji: it.emoji, value: it.value, uid: Date.now() + Math.random() });
+                if (unlocked.indexOf(it.id) === -1) unlocked.push(it.id);
+                showInfoModal('🎁 Подарок!', it.emoji, it.name, 'Подарок добавлен в инвентарь');
+              }
             }
             fbReq('/users/' + userId + '/adminGiftItem', 'PUT', null);
           }
@@ -687,7 +996,7 @@
             var diffRefs = data.refs - refCount;
             refCount = data.refs;
             stars += diffRefs * 25;
-            addXp(diffRefs * 50);
+            addXp(40);
           }
           if (data.clanId !== undefined) {
             myClanId = data.clanId || '';
@@ -715,23 +1024,8 @@
       try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred(type); } catch (e) {}
     }
 
-    function getRankName(lvl) {
-      var idx = Math.min(RANKS.length - 1, Math.floor((lvl - 1) / 2));
-      return RANKS[idx];
-    }
-
-    function addXp(amount) {
-      var oldLvl = Math.floor(xp / 100) + 1;
-      xp += amount;
-      var newLvl = Math.floor(xp / 100) + 1;
-      if (newLvl > oldLvl) {
-        var reward = newLvl * 10;
-        stars += reward;
-        showInfoModal('🎉 Новый уровень ' + newLvl + '!', '⭐', 'Звание: ' + getRankName(newLvl), 'Награда: +' + reward + ' ⭐');
-      }
-    }
-
     function getItemPrice(item) {
+      if (item.isCrafted) return item.value;
       var mod = marketMods[item.id] || 1;
       return Math.max(1, Math.round(item.value * mod));
     }
@@ -757,15 +1051,30 @@
       localStorage.setItem('se_advent', JSON.stringify(adventOpened));
       localStorage.setItem('se_refs', refCount);
       localStorage.setItem('se_clan_id', myClanId);
+      localStorage.setItem('se_vip', vipLevel);
 
       document.getElementById('balance').textContent = stars;
       document.getElementById('refCount').textContent = refCount;
-      var lvl = Math.floor(xp / 100) + 1;
-      var curXp = xp % 100;
-      document.getElementById('levelLabel').textContent = 'Уровень ' + lvl;
-      document.getElementById('xpText').textContent = curXp + ' / 100 XP';
-      document.getElementById('xpFill').style.width = curXp + '%';
-      document.getElementById('rankBadge').textContent = getRankName(lvl);
+
+      var ld = getLevelData(xp);
+      var cb = getCashbackPct(ld.level);
+      var bonusExtra = Math.floor(ld.level / 2);
+
+      document.getElementById('levelLabel').textContent = 'Уровень ' + ld.level + ' • Кэшбэк ' + cb + '%';
+      document.getElementById('xpText').textContent = ld.curXp + ' / ' + ld.reqXp + ' XP';
+      document.getElementById('xpFill').style.width = Math.min(100, Math.floor((ld.curXp / ld.reqXp) * 100)) + '%';
+      document.getElementById('rankBadge').textContent = getRankName(ld.level);
+      document.getElementById('rankPerksText').textContent = '+' + bonusExtra + ' ⭐ к бонусу • ' + cb + '% кэшбэк';
+
+      var vipB = document.getElementById('vipBadge');
+      if (vipLevel > 0) {
+        vipB.style.display = 'inline-block';
+        vipB.textContent = vipLevel === 3 ? '💎 DIAMOND' : (vipLevel === 2 ? '🥇 GOLD' : '🥉 BRONZE');
+      }
+      for (var v = 1; v <= 3; v++) {
+        var vb = document.getElementById('vipBtn' + v);
+        if (vb && vipLevel >= v) { vb.disabled = true; vb.textContent = 'Активен'; }
+      }
 
       renderCases();
       renderInventory();
@@ -778,10 +1087,13 @@
 
     function updateBonusTimer() {
       var btn = document.getElementById('bonusBtn');
-      var diff = (lastBonus + SIX_HOURS) - Date.now();
+      var cd = getBonusCooldown();
+      var diff = (lastBonus + cd) - Date.now();
+      var ld = getLevelData(xp);
+      var reward = 15 + Math.floor(ld.level / 2);
       if (diff <= 0) {
         btn.disabled = false;
-        btn.textContent = '+15 ⭐';
+        btn.textContent = '+' + reward + ' ⭐';
       } else {
         btn.disabled = true;
         var h = Math.floor(diff / 3600000);
@@ -793,8 +1105,10 @@
     setInterval(updateBonusTimer, 1000);
 
     function claimBonus() {
-      if (Date.now() - lastBonus < SIX_HOURS) return;
-      stars += 15;
+      if (Date.now() - lastBonus < getBonusCooldown()) return;
+      var ld = getLevelData(xp);
+      var reward = 15 + Math.floor(ld.level / 2);
+      stars += reward;
       lastBonus = Date.now();
       localStorage.setItem('se_bonus', lastBonus);
       haptic('medium');
@@ -811,7 +1125,7 @@
       var add = Math.max(1, Math.floor(betAmount * 0.05));
       fbReq('/jackpot', 'GET').then(function(cur) {
         var next = (typeof cur === 'number' ? cur : 50) + add;
-        if (Math.random() < 0.012 && next >= 100) {
+        if (Math.random() < 0.008 && next >= 100) {
           stars += next;
           pushCloudLive('🔥 ' + userName + ' СОРВАЛ ДЖЕКПОТ +' + next + ' ⭐!');
           showInfoModal('🏆 ДЖЕКПОТ ВАШ!', '🔥', '+' + next + ' ⭐', 'Вы сорвали общий накопительный банк!');
@@ -833,7 +1147,7 @@
       document.getElementById('airdropBanner').classList.remove('active');
       haptic('medium');
       saveAll();
-      showInfoModal('⚡ Раздача получена!', '🎁', '+' + val + ' ⭐', 'Вы успели забрать бонус от Админа');
+      showInfoModal('⚡ Раздача получена!', '🎁', '+' + val + ' ⭐', 'Вы забрали бонус от Админа');
     }
 
     function pollCloudState() {
@@ -851,9 +1165,7 @@
         }
       });
       fbReq('/jackpot', 'GET').then(function(val) {
-        if (typeof val === 'number') {
-          document.getElementById('jackpotVal').textContent = val;
-        }
+        if (typeof val === 'number') document.getElementById('jackpotVal').textContent = val;
       });
       fbReq('/airdrop', 'GET').then(function(drop) {
         if (drop && drop.active && drop.id && drop.id !== claimedDropId) {
@@ -868,22 +1180,14 @@
     setInterval(pollCloudState, 5000);
 
     var ADVENT_DAYS = [
-      { key: '12-13', label: '13 дек', stars: 5 },
-      { key: '12-14', label: '14 дек', stars: 5 },
-      { key: '12-15', label: '15 дек', stars: 6 },
-      { key: '12-16', label: '16 дек', stars: 6 },
-      { key: '12-17', label: '17 дек', stars: 7 },
-      { key: '12-18', label: '18 дек', stars: 7 },
-      { key: '12-19', label: '19 дек', stars: 8 },
-      { key: '12-20', label: '20 дек', stars: 8 },
-      { key: '12-21', label: '21 дек', stars: 9 },
-      { key: '12-22', label: '22 дек', stars: 9 },
-      { key: '12-23', label: '23 дек', stars: 10 },
-      { key: '12-24', label: '24 дек', stars: 10 },
-      { key: '12-25', label: '25 дек', stars: 11 },
-      { key: '12-26', label: '26 дек', stars: 11 },
-      { key: '12-27', label: '27 дек', stars: 12 },
-      { key: '12-28', label: '28 дек', stars: 12 },
+      { key: '12-13', label: '13 дек', stars: 5 }, { key: '12-14', label: '14 дек', stars: 5 },
+      { key: '12-15', label: '15 дек', stars: 6 }, { key: '12-16', label: '16 дек', stars: 6 },
+      { key: '12-17', label: '17 дек', stars: 7 }, { key: '12-18', label: '18 дек', stars: 7 },
+      { key: '12-19', label: '19 дек', stars: 8 }, { key: '12-20', label: '20 дек', stars: 8 },
+      { key: '12-21', label: '21 дек', stars: 9 }, { key: '12-22', label: '22 дек', stars: 9 },
+      { key: '12-23', label: '23 дек', stars: 10 }, { key: '12-24', label: '24 дек', stars: 10 },
+      { key: '12-25', label: '25 дек', stars: 11 }, { key: '12-26', label: '26 дек', stars: 11 },
+      { key: '12-27', label: '27 дек', stars: 12 }, { key: '12-28', label: '28 дек', stars: 12 },
       { key: '12-29', label: '29 дек', stars: 15 },
       { key: '12-30', label: '30 дек', stars: 50, superDay: true },
       { key: '12-31', label: '31 дек', stars: 150, superDay: true },
@@ -892,14 +1196,8 @@
       { key: '01-03', label: '3 янв', stars: 40, superDay: true }
     ];
 
-    function openAdventModal() {
-      renderAdvent();
-      document.getElementById('adventModal').classList.add('active');
-    }
-
-    function closeAdventModal() {
-      document.getElementById('adventModal').classList.remove('active');
-    }
+    function openAdventModal() { renderAdvent(); document.getElementById('adventModal').classList.add('active'); }
+    function closeAdventModal() { document.getElementById('adventModal').classList.remove('active'); }
 
     function getTodayKey() {
       var d = new Date();
@@ -921,8 +1219,7 @@
         html += '<div class="' + cls + '" onclick="openAdventDay(\'' + item.key + '\')">';
         html += '<div style="font-size:10px; font-weight:700;">' + item.label + '</div>';
         html += '<div style="font-size:17px; margin:2px 0;">' + (isOpened ? '✅' : (isToday ? '🎁' : '🔒')) + '</div>';
-        html += '<div style="font-size:10px; color:var(--gold); font-weight:800;">' + item.stars + ' ⭐</div>';
-        html += '</div>';
+        html += '<div style="font-size:10px; color:var(--gold); font-weight:800;">' + item.stars + ' ⭐</div></div>';
       }
       grid.innerHTML = html;
     }
@@ -931,41 +1228,80 @@
       var today = getTodayKey();
       if (adventOpened.indexOf(key) !== -1) return;
       if (key !== today && !isAdmin) {
-        showInfoModal('Закрыто', '⏳', 'Ещё не наступил этот день', 'Окошко откроется строго ' + key);
+        showInfoModal('Закрыто', '⏳', 'Ещё не наступил этот день', 'Окошко откроется строго в свой день!');
         return;
       }
       var item = ADVENT_DAYS.find(function(x) { return x.key === key; });
       if (!item) return;
       adventOpened.push(key);
       stars += item.stars;
-      addXp(25);
+      addXp(20);
       haptic('medium');
       pushCloudLive('🎄 ' + userName + ' открыл Адвент (' + item.label + ') и забрал +' + item.stars + ' ⭐!');
       saveAll();
       showInfoModal('🎄 С Наступающим!', '🎁', item.label, 'Вы получили +' + item.stars + ' ⭐');
     }
 
-    function switchTab(tab, el) {
+    function switchMainTab(tab, el) {
       if (isBusy) return;
       var tabs = document.querySelectorAll('.tab-section');
       for (var i = 0; i < tabs.length; i++) tabs[i].classList.remove('active');
       document.getElementById('tab-' + tab).classList.add('active');
       var btns = document.querySelectorAll('.nav-btn');
       for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
-      el.classList.add('active');
-      if (tab === 'clans') loadClans();
-      if (tab === 'social') { loadChat(); loadLeaderboard(); }
-      if (tab === 'profile' && isAdmin) loadAdminUsers();
+      if (el) el.classList.add('active');
+      if (tab === 'clan') loadClans();
+      if (tab === 'chat') { loadChat(); loadFriends(); loadLeaderboard(); }
+      if (tab === 'home') { loadP2PMarket(); if (isAdmin) loadAdminUsers(); }
     }
 
-    function switchGame(game, el) {
+    function switchHomePane(pane, el) {
       if (isBusy) return;
+      var panes = document.querySelectorAll('.home-pane');
+      for (var i = 0; i < panes.length; i++) panes[i].classList.remove('active');
+      document.getElementById('home-' + pane).classList.add('active');
+      var pills = document.querySelectorAll('#tab-home .sub-pill');
+      for (var j = 0; j < pills.length; j++) pills[j].classList.remove('active');
+      el.classList.add('active');
+      if (pane === 'market') loadP2PMarket();
+    }
+
+    function switchSocialPane(pane, el) {
+      var panes = document.querySelectorAll('.social-pane');
+      for (var i = 0; i < panes.length; i++) panes[i].classList.remove('active');
+      document.getElementById('social-' + pane).classList.add('active');
+      var pills = document.querySelectorAll('#tab-chat .sub-pill');
+      for (var j = 0; j < pills.length; j++) pills[j].classList.remove('active');
+      el.classList.add('active');
+      if (pane === 'global') loadChat();
+      if (pane === 'friends') loadFriends();
+      if (pane === 'top') loadLeaderboard();
+    }
+
+    function switchClanPane(pane, el) {
+      var panes = document.querySelectorAll('.clan-pane');
+      for (var i = 0; i < panes.length; i++) panes[i].style.display = 'none';
+      document.getElementById('clan-' + pane).style.display = 'block';
+      var pills = document.querySelectorAll('#myClanTabs .sub-pill');
+      for (var j = 0; j < pills.length; j++) pills[j].classList.remove('active');
+      el.classList.add('active');
+      if (pane === 'chat') loadClanChat();
+    }
+
+    function openGameScreen(gameId) {
+      if (isBusy) return;
+      document.getElementById('gamesHub').style.display = 'none';
+      document.getElementById('activeGameWrapper').style.display = 'block';
       var panes = document.querySelectorAll('.game-pane');
       for (var i = 0; i < panes.length; i++) panes[i].classList.remove('active');
-      document.getElementById('game-' + game).classList.add('active');
-      var btns = document.querySelectorAll('.sub-btn');
-      for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
-      el.classList.add('active');
+      document.getElementById('game-' + gameId).classList.add('active');
+      if (gameId === 'container') pollAuctionState();
+    }
+
+    function backToGamesHub() {
+      if (isBusy) return;
+      document.getElementById('activeGameWrapper').style.display = 'none';
+      document.getElementById('gamesHub').style.display = 'block';
     }
 
     function pickWeighted(pool) {
@@ -984,7 +1320,7 @@
       track.style.transition = 'none';
       track.style.transform = 'translateX(-140px)';
       var html = '';
-      for (var i = 0; i < ITEMS.length; i++) {
+      for (var i = 0; i < 20; i++) {
         var g = ITEMS[i];
         html += '<div class="roulette-item"><div class="emoji">' + g.emoji + '</div><div class="price">' + (g.value > 0 ? g.value + ' ⭐' : 'Пусто') + '</div></div>';
       }
@@ -998,11 +1334,10 @@
       var listHtml = '<div style="text-align:left; font-size:12px; margin-top:8px; max-height:200px; overflow-y:auto;">';
       for (var i = 0; i < box.pool.length; i++) {
         var p = box.pool[i];
-        var pct = Math.round((p.weight / totalW) * 100);
+        var pct = ((p.weight / totalW) * 100).toFixed(1);
         listHtml += '<div style="display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.06);">' +
           '<span>' + p.item.emoji + ' ' + p.item.name + '</span>' +
-          '<span style="color:var(--gold);">' + (p.item.value > 0 ? p.item.value + ' ⭐' : '0 ⭐') + ' (' + pct + '%)</span>' +
-        '</div>';
+          '<span style="color:var(--gold);">' + (p.item.value > 0 ? p.item.value + ' ⭐' : '0 ⭐') + ' (' + pct + '%)</span></div>';
       }
       listHtml += '</div>';
       document.getElementById('winTitle').textContent = 'Содержимое: ' + box.name;
@@ -1012,23 +1347,16 @@
       document.getElementById('modalActions').innerHTML = '<button class="btn-keep" onclick="closeModal()">Закрыть</button>';
       document.getElementById('winModal').classList.add('active');
     }
-
     function renderCases() {
       var container = document.getElementById('casesList');
       var html = '';
       for (var i = 0; i < CASES.length; i++) {
         var c = CASES[i];
         var dis = (isBusy || stars < c.price) ? 'disabled' : '';
-        html += '<div class="case-card">' +
-          '<div class="case-left" onclick="showCasePreview(\'' + c.id + '\')">' +
-            '<div class="case-icon">' + c.icon + '</div>' +
-            '<div><div class="case-title">' + c.name + '</div><div class="case-desc">' + c.desc + '</div></div>' +
-          '</div>' +
-          '<div class="case-btns">' +
-            '<button class="open-btn" onclick="openCase(\'' + c.id + '\', false)" ' + dis + '>' + c.price + ' ⭐</button>' +
-            '<button class="fast-btn" onclick="openCase(\'' + c.id + '\', true)" ' + dis + '>⚡ Быстро</button>' +
-          '</div>' +
-        '</div>';
+        html += '<div class="case-card"><div class="case-left" onclick="showCasePreview(\'' + c.id + '\')">' +
+          '<div class="case-icon">' + c.icon + '</div><div><div class="case-title">' + c.name + '</div><div class="case-desc">' + c.desc + '</div></div></div>' +
+          '<div class="case-btns"><button class="open-btn" onclick="openCase(\'' + c.id + '\', false)" ' + dis + '>' + c.price + ' ⭐</button>' +
+          '<button class="fast-btn" onclick="openCase(\'' + c.id + '\', true)" ' + dis + '>⚡ Быстро</button></div></div>';
       }
       container.innerHTML = html;
     }
@@ -1040,8 +1368,8 @@
 
       stars -= box.price;
       isBusy = true;
-      addXp(Math.max(10, Math.floor(box.price / 2)));
-      addClanPoints(Math.max(5, Math.floor(box.price / 2)));
+      addXp(Math.min(35, Math.max(5, Math.floor(box.price / 8))));
+      addClanPoints(Math.max(5, Math.floor(box.price / 4)));
       haptic('medium');
       saveAll();
 
@@ -1100,8 +1428,8 @@
         actions.innerHTML = '<button class="btn-keep" onclick="closeModal()">Отлично</button>';
       } else {
         var curPrice = getItemPrice(item);
-        document.getElementById('winTitle').textContent = 'Поздравляем!';
-        priceWrap.innerHTML = 'Курс биржи: <span>' + curPrice + '</span> ⭐';
+        document.getElementById('winTitle').textContent = item.isCrafted ? '✨ Уникальный Крафт!' : 'Поздравляем!';
+        priceWrap.innerHTML = (item.isCrafted ? ('Фон: ' + item.bgName + ' • Узор: ' + item.pattern + '<br>') : '') + 'Ценность: <span>' + curPrice + '</span> ⭐';
         actions.innerHTML = '<button class="btn-keep" onclick="closeModal()">В инвентарь</button>' +
           '<button class="btn-sell-now" onclick="sellGift(' + uid + '); closeModal();">Продать (+' + curPrice + ' ⭐)</button>';
       }
@@ -1134,9 +1462,13 @@
     function sellAllGifts() {
       if (isBusy || inventory.length === 0) return;
       var sum = 0;
-      for (var i = 0; i < inventory.length; i++) sum += getItemPrice(inventory[i]);
+      var kept = [];
+      for (var i = 0; i < inventory.length; i++) {
+        if (inventory[i].isCrafted) kept.push(inventory[i]);
+        else sum += getItemPrice(inventory[i]);
+      }
       stars += sum;
-      inventory = [];
+      inventory = kept;
       craftUids = [];
       upgFromUid = null;
       haptic('medium');
@@ -1154,11 +1486,23 @@
       for (var i = 0; i < inventory.length; i++) {
         var item = inventory[i];
         var pr = getItemPrice(item);
-        html += '<div class="inv-card">';
-        html += '<div class="inv-emoji">' + item.emoji + '</div>';
-        html += '<div class="inv-name">' + item.name + '</div>';
-        html += '<button class="sell-btn" onclick="sellGift(' + item.uid + ')">Продать за ' + pr + ' ⭐</button>';
-        html += '</div>';
+        if (item.isCrafted) {
+          html += '<div class="inv-card crafted" style="background:' + item.bgCss + '; border-color:' + item.bgBorder + ';">';
+          html += '<div class="craft-serial">#' + item.serial + '</div>';
+          html += '<div class="craft-pattern-bg">' + item.pattern + ' ' + item.pattern + '</div>';
+          html += '<div class="inv-emoji">' + item.emoji + '</div>';
+          html += '<div class="inv-name">' + item.name + '</div>';
+          html += '<div style="display:flex; gap:4px; position:relative; z-index:2;">';
+          html += '<button class="sell-btn" style="flex:1;" onclick="listItemOnP2P(' + item.uid + ')">На рынок</button>';
+          html += '<button class="sell-btn" style="flex:1;" onclick="sellGift(' + item.uid + ')">' + pr + ' ⭐</button>';
+          html += '</div></div>';
+        } else {
+          html += '<div class="inv-card">';
+          html += '<div class="inv-emoji">' + item.emoji + '</div>';
+          html += '<div class="inv-name">' + item.name + '</div>';
+          html += '<button class="sell-btn" onclick="sellGift(' + item.uid + ')">Продать за ' + pr + ' ⭐</button>';
+          html += '</div>';
+        }
       }
       invEl.innerHTML = html;
     }
@@ -1191,8 +1535,34 @@
         }
       }
       slotsEl.innerHTML = sHtml;
-      document.getElementById('craftInfo').textContent = 'Сумма: ' + sum + ' ⭐ (награда до ' + Math.round(sum * 2.1) + ' ⭐)';
+
+      var curLvl = getLevelData(xp).level;
+      var matchedRec = null;
+      for (var r = CRAFT_RECIPES.length - 1; r >= 0; r--) {
+        if (curLvl >= CRAFT_RECIPES[r].minLvl && sum >= CRAFT_RECIPES[r].minSum) {
+          matchedRec = CRAFT_RECIPES[r];
+          break;
+        }
+      }
+
+      var infoEl = document.getElementById('craftInfo');
+      if (matchedRec) {
+        infoEl.textContent = 'Сумма: ' + sum + ' ⭐ ➔ Рецепт: ' + matchedRec.emoji + ' ' + matchedRec.name;
+      } else {
+        infoEl.textContent = 'Сумма: ' + sum + ' ⭐ (от 15 ⭐ — базовый крафт)';
+      }
       document.getElementById('craftBtn').disabled = (craftUids.length < 3 || isBusy);
+
+      var recBox = document.getElementById('craftRecipesInfo');
+      if (recBox) {
+        var rHtml = '';
+        for (var k = 0; k < CRAFT_RECIPES.length; k++) {
+          var cr = CRAFT_RECIPES[k];
+          var lock = curLvl >= cr.minLvl ? '✅' : '🔒';
+          rHtml += '<div style="padding:3px 0;">' + lock + ' Ур.' + cr.minLvl + '+ • от ' + cr.minSum + ' ⭐ ➔ <b>' + cr.emoji + ' ' + cr.name + '</b></div>';
+        }
+        recBox.innerHTML = rHtml;
+      }
 
       var gridEl = document.getElementById('craftMyGrid');
       if (inventory.length === 0) {
@@ -1223,26 +1593,46 @@
       }
       craftUids = [];
       upgFromUid = null;
-      addXp(25);
-      addClanPoints(15);
+      addXp(30);
+      addClanPoints(20);
       haptic('medium');
 
-      var mult = 0.72 + Math.random() * 1.35;
-      var targetVal = sum * mult;
-      var gifts = ITEMS.filter(function(x) { return x.type === 'gift'; });
-      var best = gifts[0];
-      var minDiff = Math.abs(gifts[0].value - targetVal);
-      for (var j = 1; j < gifts.length; j++) {
-        var diff = Math.abs(gifts[j].value - targetVal);
-        if (diff < minDiff) { minDiff = diff; best = gifts[j]; }
+      var curLvl = getLevelData(xp).level;
+      var rec = null;
+      for (var r = CRAFT_RECIPES.length - 1; r >= 0; r--) {
+        if (curLvl >= CRAFT_RECIPES[r].minLvl && sum >= CRAFT_RECIPES[r].minSum) {
+          rec = CRAFT_RECIPES[r];
+          break;
+        }
       }
 
+      var bg = CRAFT_BACKGROUNDS[Math.floor(Math.random() * CRAFT_BACKGROUNDS.length)];
+      var pat = CRAFT_PATTERNS[Math.floor(Math.random() * CRAFT_PATTERNS.length)];
+      var serial = String(Math.floor(1 + Math.random() * 999)).padStart(3, '0');
+      var baseName = rec ? rec.name : 'Уникальный Артефакт';
+      var baseEmoji = rec ? rec.emoji : '🔮';
+      var mult = rec ? rec.mult : (0.9 + Math.random() * 0.5);
+      var finalVal = Math.max(10, Math.round(sum * mult));
+
       var newUid = Date.now() + Math.random();
-      inventory.unshift({ id: best.id, name: best.name, emoji: best.emoji, value: best.value, uid: newUid });
-      if (unlocked.indexOf(best.id) === -1) unlocked.push(best.id);
-      pushCloudLive(userName + ' скрафтил ' + best.emoji + ' ' + best.name + ' (' + getItemPrice(best) + ' ⭐)!');
+      var craftedObj = {
+        id: 'craft_' + serial,
+        name: baseName,
+        emoji: baseEmoji,
+        value: finalVal,
+        uid: newUid,
+        isCrafted: true,
+        serial: serial,
+        bgName: bg.name,
+        bgCss: bg.css,
+        bgBorder: bg.border,
+        pattern: pat
+      };
+
+      inventory.unshift(craftedObj);
+      pushCloudLive('✨ ' + userName + ' скрафтил ' + baseEmoji + ' ' + baseName + ' #' + serial + ' (' + finalVal + ' ⭐)!');
       saveAll();
-      showResultModal(best, newUid);
+      showResultModal(craftedObj, newUid);
     }
 
     var crashRunning = false;
@@ -1270,9 +1660,9 @@
         addToJackpot(bet);
 
         var r = Math.random();
-        if (r < 0.42) crashTarget = 1.02 + Math.random() * 0.35;
-        else if (r < 0.82) crashTarget = 1.38 + Math.random() * 1.85;
-        else crashTarget = 3.25 + Math.random() * 7.5;
+        if (r < 0.45) crashTarget = 1.01 + Math.random() * 0.34;
+        else if (r < 0.84) crashTarget = 1.35 + Math.random() * 1.75;
+        else crashTarget = 3.10 + Math.random() * 7.0;
 
         multEl.className = 'crash-mult';
         multEl.textContent = 'x1.00';
@@ -1289,6 +1679,7 @@
             clearInterval(crashTimer);
             crashRunning = false;
             isBusy = false;
+            applyLossCashback(crashBetVal);
             multEl.className = 'crash-mult boom';
             multEl.textContent = 'x' + crashTarget.toFixed(2);
             subEl.textContent = 'Ракета улетела! Ставка сгорела 💥';
@@ -1319,6 +1710,7 @@
         saveAll();
       }
     }
+
     var upgFromUid = null;
     var upgTargetId = null;
 
@@ -1380,7 +1772,9 @@
       }
 
       chanceText.style.fontSize = '20px';
-      var chance = Math.min(75, Math.max(3, Math.floor((getItemPrice(fromItem) / getItemPrice(toItem)) * 84)));
+      var clanBonus = (window.myClanLuckBonus || 0);
+      var baseChance = Math.floor((getItemPrice(fromItem) / getItemPrice(toItem)) * 80) + clanBonus;
+      var chance = Math.min(75, Math.max(2, baseChance));
       var arcLen = Number(((chance / 100) * 263.89).toFixed(2));
       chanceText.textContent = chance + '%';
       greenArc.setAttribute('stroke-dasharray', arcLen + ' 264');
@@ -1449,7 +1843,7 @@
 
       stars -= bet;
       isBusy = true;
-      addXp(10);
+      addXp(8);
       addClanPoints(bet);
       addToJackpot(bet);
       saveAll();
@@ -1461,7 +1855,7 @@
       statusEl.textContent = 'Подбрасываем монетку...';
       haptic('medium');
 
-      var isWin = Math.random() < 0.46;
+      var isWin = Math.random() < 0.45;
       var resultSide = isWin ? coinChoice : (coinChoice === 'heads' ? 'tails' : 'heads');
       coinDeg += 1800;
       coinEl.style.transform = 'rotateY(' + coinDeg + 'deg)';
@@ -1477,12 +1871,14 @@
           pushCloudLive(userName + ' удвоил ставку в Монетке (+' + winStars + ' ⭐)!');
           haptic('medium');
         } else {
+          applyLossCashback(bet);
           statusEl.textContent = 'Выпал ' + (resultSide === 'heads' ? 'Орёл' : 'Решка') + '. Не повезло 💥';
           haptic('heavy');
         }
         saveAll();
       }, 1300);
     }
+
 
     var minesCount = 3;
     var mineActive = false;
@@ -1502,9 +1898,9 @@
       if (opened === 0) return 1.0;
       var mult = 1.0;
       for (var i = 0; i < opened; i++) {
-        mult *= (25 - i) / (25 - minesCount - i) * 0.95;
+        mult *= (25 - i) / (25 - minesCount - i) * 0.94;
       }
-      return Math.max(1.05, Number(mult.toFixed(2)));
+      return Math.max(1.04, Number(mult.toFixed(2)));
     }
 
     function renderMinesBoard(revealAll) {
@@ -1533,7 +1929,7 @@
         mineActive = true;
         isBusy = true;
         mineRevealed = 0;
-        addXp(10);
+        addXp(8);
         addClanPoints(bet);
         addToJackpot(bet);
         mineBoard = [];
@@ -1573,12 +1969,14 @@
       if (mineBoard[idx].isMine) {
         mineActive = false;
         isBusy = false;
+        applyLossCashback(mineBetVal);
         haptic('heavy');
         var btn = document.getElementById('minesMainBtn');
         btn.textContent = 'Начать игру';
         btn.className = 'action-btn';
         btn.disabled = false;
         document.getElementById('minesStatus').textContent = 'Бах! Ставка сгорела 💥';
+        saveAll();
         renderMinesBoard(true);
       } else {
         mineRevealed++;
@@ -1596,7 +1994,7 @@
 
     function updateDiceUI() {
       var ch = Number(document.getElementById('diceSlider').value);
-      var mult = Number((94 / ch).toFixed(2));
+      var mult = Number((93 / ch).toFixed(2));
       document.getElementById('diceChanceVal').textContent = ch + '%';
       document.getElementById('diceMultVal').textContent = 'x' + mult;
       document.getElementById('diceUnderNum').textContent = ch;
@@ -1608,10 +2006,10 @@
       var bet = Math.floor(Number(document.getElementById('diceBet').value));
       if (!bet || bet < 1 || bet > stars) return;
       var ch = Number(document.getElementById('diceSlider').value);
-      var mult = Number((94 / ch).toFixed(2));
+      var mult = Number((93 / ch).toFixed(2));
 
       stars -= bet;
-      addXp(8);
+      addXp(7);
       addClanPoints(bet);
       addToJackpot(bet);
 
@@ -1627,6 +2025,7 @@
         if (mult >= 2.5) pushCloudLive(userName + ' выбил x' + mult + ' в Костях (+' + winStars + ' ⭐)!');
         haptic('medium');
       } else {
+        applyLossCashback(bet);
         resEl.style.color = 'var(--red)';
         haptic('heavy');
       }
@@ -1637,7 +2036,7 @@
     var towerBetVal = 2;
     var towerLevel = 0;
     var towerBombs = [];
-    var TOWER_MULTS = [1.42, 2.05, 3.00, 4.45, 6.80];
+    var TOWER_MULTS = [1.40, 2.02, 2.95, 4.35, 6.60];
 
     function renderTowerBoard(revealAll) {
       var board = document.getElementById('towerBoard');
@@ -1673,7 +2072,7 @@
         towerLevel = 0;
         towerBombs = [];
         for (var i = 0; i < 5; i++) towerBombs.push(Math.floor(Math.random() * 3));
-        addXp(10);
+        addXp(8);
         addClanPoints(bet);
         addToJackpot(bet);
         btn.className = 'action-btn cashout';
@@ -1706,11 +2105,13 @@
       if (towerBombs[lvl] === col) {
         towerActive = false;
         isBusy = false;
+        applyLossCashback(towerBetVal);
         btn.className = 'action-btn';
         btn.disabled = false;
         btn.textContent = 'Начать восхождение';
         document.getElementById('towerStatus').textContent = 'Ловушка! Вы сорвались 💥';
         haptic('heavy');
+        saveAll();
         renderTowerBoard(true);
       } else {
         towerLevel++;
@@ -1727,85 +2128,110 @@
         }
       }
     }
-    var contActive = false;
-    var contBid = 15;
-    var contLoot = [];
-    var contTimer = null;
 
-    function handleContainerAction() {
-      var btn = document.getElementById('contBtn');
-      var sub = document.getElementById('contSub');
-      var info = document.getElementById('contBidInfo');
-      var sil = document.getElementById('contSilhouettes');
+    var currentAuctionData = null;
 
-      if (!contActive) {
-        if (stars < 15 || isBusy) return;
-        stars -= 15;
-        contBid = 15;
-        contActive = true;
-        isBusy = true;
-        addXp(15);
-        addClanPoints(15);
-        addToJackpot(15);
-        saveAll();
-
-        var gifts = ITEMS.filter(function(x) { return x.type === 'gift'; });
-        contLoot = [];
-        var sHtml = '';
-        for (var i = 0; i < 3; i++) {
-          var isEmpty = Math.random() < 0.45;
-          var pick = isEmpty ? ITEMS[0] : gifts[Math.floor(Math.random() * 14)];
-          contLoot.push(pick);
-          sHtml += '<span class="blur-item">' + (isEmpty ? '📦' : pick.emoji) + '</span>';
-        }
-        sil.innerHTML = sHtml;
-        sub.textContent = 'Аукцион идёт! Соперники могут перебить ставку!';
-        info.textContent = 'Ваша ставка: 15 ⭐ (лидируете)';
-        btn.className = 'action-btn cashout';
-        btn.textContent = 'Перебить (+5 ⭐)';
-        haptic('medium');
-
-        var sec = 6;
-        contTimer = setInterval(function() {
-          sec--;
-          if (sec > 0 && Math.random() < 0.45) {
-            contBid += 5;
-            info.textContent = 'Соперник поднял ставку до ' + contBid + ' ⭐!';
-          }
-          if (sec <= 0) {
-            clearInterval(contTimer);
-            contActive = false;
-            isBusy = false;
-            var nodes = sil.querySelectorAll('.blur-item');
-            for (var k = 0; k < nodes.length; k++) nodes[k].classList.add('revealed');
-
-            var wonItems = contLoot.filter(function(x) { return x.type === 'gift'; });
-            if (wonItems.length > 0) {
-              for (var m = 0; m < wonItems.length; m++) {
-                var w = wonItems[m];
-                inventory.unshift({ id: w.id, name: w.name, emoji: w.emoji, value: w.value, uid: Date.now() + Math.random() });
-                if (unlocked.indexOf(w.id) === -1) unlocked.push(w.id);
-              }
-              sub.textContent = 'Контейнер ваш! Найдено подарков: ' + wonItems.length;
-              pushCloudLive(userName + ' выкупил Слепой Контейнер с ' + wonItems.length + ' подарками 📦!');
-            } else {
-              sub.textContent = 'Внутри оказалось пусто 💨';
-            }
-            btn.className = 'action-btn';
-            btn.textContent = 'Начать аукцион (15 ⭐)';
-            saveAll();
-          }
-        }, 1000);
-      } else {
-        if (stars < 5) return;
-        stars -= 5;
-        contBid += 5;
-        info.textContent = 'Вы перебили ставку: ' + contBid + ' ⭐!';
-        haptic('light');
-        saveAll();
+    function createNewAuctionLot() {
+      var gifts = ITEMS.filter(function(x) { return x.type === 'gift'; });
+      var loot = [];
+      for (var i = 0; i < 3; i++) {
+        var isEmpty = Math.random() < 0.45;
+        var g = isEmpty ? ITEMS[0] : gifts[Math.floor(Math.random() * 25)];
+        loot.push(g);
       }
+      var lot = {
+        id: 'auc_' + Date.now(),
+        bid: 15,
+        leaderId: '',
+        leaderName: 'Нет ставок',
+        endsAt: Date.now() + 25000,
+        loot: loot,
+        claimed: false
+      };
+      fbReq('/auction', 'PUT', lot);
+      return lot;
     }
 
+    function pollAuctionState() {
+      fbReq('/auction', 'GET').then(function(lot) {
+        if (!lot || !lot.id) {
+          createNewAuctionLot();
+          return;
+        }
+        currentAuctionData = lot;
+        var sil = document.getElementById('contSilhouettes');
+        var timerEl = document.getElementById('aucTimerText');
+        var leaderEl = document.getElementById('aucLeaderText');
+        var infoEl = document.getElementById('contBidInfo');
+        var btn = document.getElementById('contBtn');
+
+        var leftSec = Math.max(0, Math.ceil((lot.endsAt - Date.now()) / 1000));
+        var sHtml = '';
+        for (var i = 0; i < 3; i++) {
+          var it = (lot.loot && lot.loot[i]) ? lot.loot[i] : ITEMS[0];
+          var rev = (leftSec === 0) ? ' revealed' : '';
+          sHtml += '<span class="blur-item' + rev + '">' + (it.type === 'empty' ? '📦' : it.emoji) + '</span>';
+        }
+        sil.innerHTML = sHtml;
+
+        if (leftSec > 0) {
+          timerEl.textContent = 'До конца торгов: ' + leftSec + ' сек.';
+          leaderEl.textContent = 'Лидер: ' + (lot.leaderName || 'Нет ставок');
+          var nextBid = Number(lot.bid) + 5;
+          infoEl.textContent = 'Текущая ставка: ' + lot.bid + ' ⭐';
+          btn.disabled = (stars < nextBid || lot.leaderId === userId);
+          btn.textContent = (lot.leaderId === userId) ? 'Ваша ставка лидирует!' : ('Перебить (' + nextBid + ' ⭐)');
+        } else {
+          timerEl.textContent = 'Торги завершены!';
+          leaderEl.textContent = 'Победитель: ' + (lot.leaderName || 'Никто');
+          infoEl.textContent = 'Итоговая ставка: ' + lot.bid + ' ⭐';
+          btn.disabled = false;
+          btn.textContent = 'Запустить новый лот';
+
+          if (!lot.claimed && lot.leaderId === userId) {
+            fbReq('/auction/claimed', 'PUT', true);
+            var won = (lot.loot || []).filter(function(x) { return x && x.type === 'gift'; });
+            if (won.length > 0) {
+              for (var k = 0; k < won.length; k++) {
+                inventory.unshift({ id: won[k].id, name: won[k].name, emoji: won[k].emoji, value: won[k].value, uid: Date.now() + Math.random() });
+                if (unlocked.indexOf(won[k].id) === -1) unlocked.push(won[k].id);
+              }
+              pushCloudLive('📦 ' + userName + ' выиграл живой аукцион контейнера (' + won.length + ' предм.)!');
+              showInfoModal('📦 Контейнер ваш!', '🎁', 'Вы выиграли торги!', 'Найдено подарков: ' + won.length);
+            } else {
+              showInfoModal('📦 Пусто!', '💨', 'В контейнере ничего не было', 'Повезёт в следующем лоте!');
+            }
+            saveAll();
+          }
+        }
+      });
+    }
+    setInterval(pollAuctionState, 2000);
+
+    function placeAuctionBid() {
+      if (!currentAuctionData) return;
+      var leftSec = Math.max(0, Math.ceil((currentAuctionData.endsAt - Date.now()) / 1000));
+      if (leftSec === 0) {
+        createNewAuctionLot();
+        pollAuctionState();
+        return;
+      }
+      var nextBid = Number(currentAuctionData.bid) + 5;
+      if (stars < nextBid || currentAuctionData.leaderId === userId) return;
+
+      stars -= nextBid;
+      addXp(10);
+      addClanPoints(10);
+      haptic('medium');
+      saveAll();
+
+      fbReq('/auction', 'PATCH', {
+        bid: nextBid,
+        leaderId: userId,
+        leaderName: userName,
+        endsAt: Math.max(currentAuctionData.endsAt, Date.now() + 8000)
+      }).then(pollAuctionState);
+    }
     var bhActive = false;
     var bhBetVal = 3;
     var bhMultVal = 1.0;
@@ -1829,7 +2255,7 @@
         isBusy = true;
         bhMultVal = 1.0;
         bhRadius = 64;
-        addXp(10);
+        addXp(8);
         addClanPoints(bet);
         addToJackpot(bet);
         saveAll();
@@ -1842,15 +2268,16 @@
 
         bhTimer = setInterval(function() {
           bhAngle += 18;
-          bhRadius -= (0.8 + Math.random() * 1.4);
+          bhRadius -= (0.9 + Math.random() * 1.5);
           bhMultVal = Number((bhMultVal + 0.04).toFixed(2));
           var rad = (bhAngle * Math.PI) / 180;
           ship.style.transform = 'translate(' + Math.cos(rad) * bhRadius + 'px,' + Math.sin(rad) * bhRadius + 'px)';
 
-          if (bhRadius <= 16 || Math.random() < 0.045) {
+          if (bhRadius <= 16 || Math.random() < 0.05) {
             clearInterval(bhTimer);
             bhActive = false;
             isBusy = false;
+            applyLossCashback(bhBetVal);
             pulseBtn.style.display = 'none';
             ship.style.transform = 'translate(0px,0px)';
             multEl.textContent = 'x0.00';
@@ -1884,14 +2311,9 @@
 
     function useBhImpulse() {
       if (!bhActive) return;
-      if (Math.random() < 0.25) {
-        bhRadius = 10;
-      } else {
-        bhRadius = Math.min(68, bhRadius + 18);
-        haptic('light');
-      }
+      if (Math.random() < 0.28) bhRadius = 10;
+      else { bhRadius = Math.min(68, bhRadius + 17); haptic('light'); }
     }
-
     var radarActive = false;
     var radarBetVal = 5;
     var radarCharges = 4;
@@ -1926,7 +2348,7 @@
       isBusy = true;
       radarCharges = 4;
       radarFound = 0;
-      addXp(12);
+      addXp(10);
       addClanPoints(bet);
       addToJackpot(bet);
       saveAll();
@@ -1973,29 +2395,28 @@
       if (cell.type === 'trap') {
         radarActive = false;
         isBusy = false;
+        applyLossCashback(radarBetVal);
         document.getElementById('radarBtn').disabled = false;
         document.getElementById('radarStatus').textContent = 'Ловушка! Вылазка провалена ☠️';
         haptic('heavy');
+        saveAll();
         renderRadarGrid(true);
         return;
       }
-      if (cell.type === 'prize') {
-        radarFound++;
-        haptic('medium');
-      } else {
-        haptic('light');
-      }
+      if (cell.type === 'prize') { radarFound++; haptic('medium'); }
+      else { haptic('light'); }
 
       if (radarCharges <= 0 || radarFound >= 3) {
         radarActive = false;
         isBusy = false;
         document.getElementById('radarBtn').disabled = false;
         if (radarFound > 0) {
-          var winStars = Math.floor(radarBetVal * (radarFound * 1.15));
+          var winStars = Math.floor(radarBetVal * (radarFound * 1.1));
           stars += winStars;
           document.getElementById('radarStatus').textContent = 'Найдено ' + radarFound + ' приза! Выигрыш +' + winStars + ' ⭐';
           pushCloudLive(userName + ' нашёл ' + radarFound + ' подарка на Ночном Складе (+' + winStars + ' ⭐)!');
         } else {
+          applyLossCashback(radarBetVal);
           document.getElementById('radarStatus').textContent = 'Заряды кончились, призы не найдены';
         }
         saveAll();
@@ -2005,6 +2426,8 @@
         renderRadarGrid(false);
       }
     }
+
+    window.myClanLuckBonus = 0;
 
     function addClanPoints(pts) {
       if (!myClanId || !pts) return;
@@ -2046,19 +2469,12 @@
       var cId = 'clan_' + Date.now();
       myClanId = cId;
       var clanObj = {
-        id: cId,
-        tag: tag,
-        name: name,
-        ownerId: userId,
-        ownerName: userName,
-        treasury: 200,
-        score: 0,
-        members: {},
-        requests: {}
+        id: cId, tag: tag, name: name, ownerId: userId, ownerName: userName,
+        treasury: 200, score: 0, mineLvl: 1, luckLvl: 0, members: {}, requests: {}
       };
       clanObj.members[userId] = { name: userName, role: 'Глава' };
       fbReq('/clans/' + cId, 'PUT', clanObj).then(function() {
-        pushCloudLive('🛡️ ' + userName + ' основал новый клан [' + tag + '] ' + name + '!');
+        pushCloudLive('🛡️ ' + userName + ' основал клан [' + tag + '] ' + name + '!');
         saveAll();
         loadClans();
       });
@@ -2066,7 +2482,7 @@
 
     function applyToClan(cId) {
       if (myClanId) return;
-      fbReq('/clans/' + cId + '/requests/' + userId, 'PUT', { id: userId, name: userName, level: Math.floor(xp / 100) + 1, stars: stars }).then(function() {
+      fbReq('/clans/' + cId + '/requests/' + userId, 'PUT', { id: userId, name: userName, level: getLevelData(xp).level }).then(function() {
         showInfoModal('Заявка отправлена', '📩', 'Ожидайте решения', 'Глава клана рассмотрит вашу заявку');
       });
     }
@@ -2081,6 +2497,34 @@
       fbReq('/clans/' + cId + '/requests/' + reqUid, 'DELETE').then(loadClans);
     }
 
+    function loadClanChat() {
+      if (!myClanId) return;
+      fbReq('/clanChats/' + myClanId, 'GET').then(function(data) {
+        var box = document.getElementById('clanChatBox');
+        if (!data || typeof data !== 'object') {
+          box.innerHTML = '<div style="font-size:11px; color:var(--hint);">В чате клана пока тихо</div>';
+          return;
+        }
+        var keys = Object.keys(data).slice(-25);
+        var html = '';
+        for (var i = 0; i < keys.length; i++) {
+          var m = data[keys[i]];
+          if (m && m.text) html += '<div class="chat-msg"><b>' + m.name + ':</b> ' + m.text + '</div>';
+        }
+        box.innerHTML = html;
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    function sendClanChat() {
+      if (!myClanId) return;
+      var inp = document.getElementById('clanChatInput');
+      var txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      fbReq('/clanChats/' + myClanId, 'POST', { name: userName, text: txt.slice(0, 120), ts: Date.now() }).then(loadClanChat);
+    }
+
     function depositToClan(cId) {
       if (stars < 50) return;
       stars -= 50;
@@ -2089,6 +2533,28 @@
       });
       addClanPoints(25);
       saveAll();
+    }
+
+    function upgradeClanPerk(cId, perkKey, cost) {
+      fbReq('/clans/' + cId, 'GET').then(function(c) {
+        if (!c || (Number(c.treasury) || 0) < cost) return;
+        var curLvl = Number(c[perkKey]) || 0;
+        if (curLvl >= 5) return;
+        var patch = { treasury: Number(c.treasury) - cost };
+        patch[perkKey] = curLvl + 1;
+        fbReq('/clans/' + cId, 'PATCH', patch).then(loadClans);
+      });
+    }
+
+    function claimClanMine(mineLvl) {
+      var lastMine = Number(localStorage.getItem('se_clan_mine') || 0);
+      if (Date.now() - lastMine < SIX_HOURS) return;
+      var reward = (Number(mineLvl) || 1) * 10;
+      stars += reward;
+      localStorage.setItem('se_clan_mine', Date.now());
+      haptic('medium');
+      saveAll();
+      showInfoModal('⛏️ Шахта клана', '⭐', '+' + reward + ' ⭐', 'Пассивный доход клана зачислен!');
     }
 
     function startClanBattle(myCId, enemyCId, myTag, enemyTag) {
@@ -2125,6 +2591,7 @@
       if (!myClanId) return;
       var oldId = myClanId;
       myClanId = '';
+      window.myClanLuckBonus = 0;
       fbReq('/clans/' + oldId + '/members/' + userId, 'DELETE');
       saveAll();
       loadClans();
@@ -2132,15 +2599,14 @@
 
     function loadClans() {
       fbReq('/clans', 'GET').then(function(data) {
-        var myBox = document.getElementById('myClanBox');
+        var hdr = document.getElementById('myClanHeader');
+        var tabs = document.getElementById('myClanTabs');
         var createBox = document.getElementById('createClanBox');
         var listEl = document.getElementById('clansList');
         var tagPill = document.getElementById('myClanTag');
 
-        if (!data) {
-          myBox.innerHTML = '';
-          createBox.style.display = 'block';
-          tagPill.style.display = 'none';
+        if (!data || typeof data !== 'object') {
+          hdr.innerHTML = ''; tabs.style.display = 'none'; createBox.style.display = 'block'; tagPill.style.display = 'none';
           listEl.innerHTML = '<div style="font-size:12px; color:var(--hint);">Пока нет кланов. Станьте первым!</div>';
           return;
         }
@@ -2152,62 +2618,69 @@
         if (!myClan) {
           for (var i = 0; i < clansArr.length; i++) {
             if (clansArr[i].members && clansArr[i].members[userId]) {
-              myClan = clansArr[i];
-              myClanId = myClan.id;
-              localStorage.setItem('se_clan_id', myClanId);
-              break;
+              myClan = clansArr[i]; myClanId = myClan.id; localStorage.setItem('se_clan_id', myClanId); break;
             }
           }
         }
 
         if (myClan) {
           createBox.style.display = 'none';
+          tabs.style.display = 'flex';
+          document.getElementById('clan-chat').style.display = 'block';
           tagPill.style.display = 'inline-block';
           tagPill.textContent = '[' + myClan.tag + ']';
 
-          var mKeys = myClan.members ? Object.keys(myClan.members) : [];
+          var mineLvl = Number(myClan.mineLvl) || 1;
+          var luckLvl = Number(myClan.luckLvl) || 0;
+          window.myClanLuckBonus = luckLvl * 2;
           var isOwner = (myClan.ownerId === userId);
-          var html = '<div class="card-box" style="border-color:rgba(56,189,248,0.45);">';
-          html += '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">';
-          html += '<b>🛡️ [' + myClan.tag + '] ' + myClan.name + '</b>';
-          html += '<span style="color:var(--gold); font-weight:800;">Казна: ' + (myClan.treasury || 0) + ' ⭐</span></div>';
-          html += '<div style="font-size:11px; color:var(--hint); margin-bottom:8px;">Очки силы: ' + (myClan.score || 0) + ' • Участников: ' + mKeys.length + '</div>';
-          html += '<div style="display:flex; gap:6px; margin-bottom:8px;">';
-          html += '<button class="small-btn gold" onclick="depositToClan(\'' + myClan.id + '\')">Внести 50 ⭐ в казну</button>';
-          if (!isOwner) html += '<button class="small-btn red" onclick="leaveClan()">Покинуть клан</button>';
-          html += '</div>';
+          var canMine = (Date.now() - Number(localStorage.getItem('se_clan_mine') || 0)) >= SIX_HOURS;
 
+          hdr.innerHTML = '<div class="card-box" style="border-color:rgba(56,189,248,0.45);">' +
+            '<div style="display:flex; justify-content:space-between; margin-bottom:6px;"><b>🛡️ [' + myClan.tag + '] ' + myClan.name + '</b><span style="color:var(--gold); font-weight:800;">Казна: ' + (myClan.treasury || 0) + ' ⭐</span></div>' +
+            '<div style="font-size:11px; color:var(--hint); margin-bottom:8px;">Очки силы: ' + (myClan.score || 0) + ' • Удача клана: +' + (luckLvl * 2) + '%</div>' +
+            '<div style="display:flex; gap:6px; flex-wrap:wrap;">' +
+            '<button class="small-btn gold" onclick="claimClanMine(' + mineLvl + ')" ' + (canMine ? '' : 'disabled') + '>⛏️ Сбор +' + (mineLvl * 10) + ' ⭐</button>' +
+            '<button class="small-btn" onclick="depositToClan(\'' + myClan.id + '\')">+50 ⭐ в казну</button>' +
+            (!isOwner ? '<button class="small-btn red" onclick="leaveClan()">Выйти</button>' : '') +
+            '</div></div>';
+
+          var mCost = mineLvl * 250;
+          var lCost = (luckLvl + 1) * 300;
+          document.getElementById('clanUpgradesList').innerHTML =
+            '<div class="row-item"><div><b>⛏️ Шахта звёзд (Ур.' + mineLvl + '/5)</b><br><span style="font-size:10px; color:var(--hint);">Даёт всем +' + (mineLvl * 10) + ' ⭐ раз в 6 ч</span></div>' +
+            (isOwner && mineLvl < 5 ? '<button class="small-btn gold" onclick="upgradeClanPerk(\'' + myClan.id + '\',\'mineLvl\',' + mCost + ')">' + mCost + ' ⭐</button>' : '<span>Макс/Глава</span>') + '</div>' +
+            '<div class="row-item"><div><b>🍀 Алтарь удачи (Ур.' + luckLvl + '/5)</b><br><span style="font-size:10px; color:var(--hint);">Даёт всем +' + (luckLvl * 2) + '% к шансу в Апгрейде</span></div>' +
+            (isOwner && luckLvl < 5 ? '<button class="small-btn gold" onclick="upgradeClanPerk(\'' + myClan.id + '\',\'luckLvl\',' + lCost + ')">' + lCost + ' ⭐</button>' : '<span>Макс/Глава</span>') + '</div>';
+
+          var mrHtml = '';
           if (isOwner && myClan.requests) {
             var rKeys = Object.keys(myClan.requests);
-            if (rKeys.length > 0) {
-              html += '<div style="font-size:11px; font-weight:700; color:var(--gold); margin:6px 0;">Заявки на вступление (' + rKeys.length + '):</div>';
-              for (var r = 0; r < rKeys.length; r++) {
-                var rq = myClan.requests[rKeys[r]];
-                html += '<div class="row-item"><span>' + rq.name + ' (Ур.' + rq.level + ')</span><div style="display:flex; gap:4px;">';
-                html += '<button class="small-btn" onclick="acceptClanReq(\'' + myClan.id + '\',\'' + rq.id + '\',\'' + rq.name + '\')">✅</button>';
-                html += '<button class="small-btn red" onclick="rejectClanReq(\'' + myClan.id + '\',\'' + rq.id + '\')">❌</button>';
-                html += '</div></div>';
-              }
+            for (var r = 0; r < rKeys.length; r++) {
+              var rq = myClan.requests[rKeys[r]];
+              mrHtml += '<div class="row-item"><span>📩 ' + rq.name + ' (Ур.' + rq.level + ')</span><div style="display:flex; gap:4px;">' +
+                '<button class="small-btn" onclick="acceptClanReq(\'' + myClan.id + '\',\'' + rq.id + '\',\'' + rq.name + '\')">✅</button>' +
+                '<button class="small-btn red" onclick="rejectClanReq(\'' + myClan.id + '\',\'' + rq.id + '\')">❌</button></div></div>';
             }
           }
-          html += '</div>';
-          myBox.innerHTML = html;
+          var mKeys = myClan.members ? Object.keys(myClan.members) : [];
+          for (var m = 0; m < mKeys.length; m++) {
+            var mem = myClan.members[mKeys[m]];
+            mrHtml += '<div class="row-item"><span>👤 ' + mem.name + '</span><span style="color:var(--hint);">' + mem.role + '</span></div>';
+          }
+          document.getElementById('clanMembersAndReqs').innerHTML = mrHtml;
+          loadClanChat();
         } else {
-          createBox.style.display = 'block';
-          tagPill.style.display = 'none';
-          myBox.innerHTML = '';
+          hdr.innerHTML = ''; tabs.style.display = 'none'; createBox.style.display = 'block'; tagPill.style.display = 'none';
+          window.myClanLuckBonus = 0;
         }
 
         var lHtml = '';
         for (var j = 0; j < clansArr.length; j++) {
           var c = clansArr[j];
           var cnt = c.members ? Object.keys(c.members).length : 1;
-          var actBtn = '';
-          if (!myClan) {
-            actBtn = '<button class="small-btn" onclick="applyToClan(\'' + c.id + '\')">Подать заявку</button>';
-          } else if (myClan.ownerId === userId && c.id !== myClan.id) {
-            actBtn = '<button class="small-btn red" onclick="startClanBattle(\'' + myClan.id + '\',\'' + c.id + '\',\'' + myClan.tag + '\',\'' + c.tag + '\')">⚔️ Батл</button>';
-          }
+          var actBtn = !myClan ? '<button class="small-btn" onclick="applyToClan(\'' + c.id + '\')">Подать заявку</button>' :
+            (myClan.ownerId === userId && c.id !== myClan.id ? '<button class="small-btn red" onclick="startClanBattle(\'' + myClan.id + '\',\'' + c.id + '\',\'' + myClan.tag + '\',\'' + c.tag + '\')">⚔️ Батл</button>' : '');
           lHtml += '<div class="row-item"><div><b>' + (j + 1) + '. [' + c.tag + '] ' + c.name + '</b><br><span style="font-size:10px; color:var(--hint);">Очки: ' + (c.score || 0) + ' • Бойцов: ' + cnt + '</span></div>' + actBtn + '</div>';
         }
         listEl.innerHTML = lHtml;
@@ -2215,15 +2688,16 @@
 
       fbReq('/battles', 'GET').then(function(bData) {
         var bEl = document.getElementById('clanBattlesList');
-        if (!bData) { bEl.innerHTML = '<div style="font-size:11px; color:var(--hint);">Активных батлов сейчас нет</div>'; return; }
+        if (!bData) { bEl.innerHTML = '<div style="font-size:11px; color:var(--hint);">Активных батлов нет</div>'; return; }
         var keys = Object.keys(bData);
         var html = '';
         for (var i = 0; i < keys.length; i++) {
           var b = bData[keys[i]];
-          if (!b || b.status !== 'active') continue;
-          html += '<div class="row-item"><span>⚔️ <b>[' + b.tagA + ']</b> ' + b.scoreA + ' : ' + b.scoreB + ' <b>[' + b.tagB + ']</b></span><span style="color:var(--gold);">Банк: ' + b.bank + ' ⭐</span></div>';
+          if (b && b.status === 'active') {
+            html += '<div class="row-item"><span>⚔️ <b>[' + b.tagA + ']</b> ' + b.scoreA + ' : ' + b.scoreB + ' <b>[' + b.tagB + ']</b></span><span style="color:var(--gold);">Банк: ' + b.bank + ' ⭐</span></div>';
+          }
         }
-        bEl.innerHTML = html || '<div style="font-size:11px; color:var(--hint);">Активных батлов сейчас нет</div>';
+        bEl.innerHTML = html || '<div style="font-size:11px; color:var(--hint);">Активных батлов нет</div>';
       });
     }
     function loadChat() {
@@ -2233,14 +2707,13 @@
           box.innerHTML = '<div style="font-size:11px; color:var(--hint);">Сообщений пока нет. Напишите первым!</div>';
           return;
         }
-        var keys = Object.keys(data);
-        var lastKeys = keys.slice(-25);
+        var keys = Object.keys(data).slice(-25);
         var html = '';
-        for (var i = 0; i < lastKeys.length; i++) {
-          var m = data[lastKeys[i]];
+        for (var i = 0; i < keys.length; i++) {
+          var m = data[keys[i]];
           if (!m || !m.text) continue;
           var cls = m.isAdmin ? 'chat-msg adm' : 'chat-msg';
-          var prefix = m.isAdmin ? '👑 ' : '';
+          var prefix = m.isAdmin ? '👑 ' : (m.vip > 0 ? '💎 ' : '');
           html += '<div class="' + cls + '"><b>' + prefix + (m.name || 'Игрок') + ':</b> ' + m.text + '</div>';
         }
         box.innerHTML = html || '<div style="font-size:11px; color:var(--hint);">Сообщений пока нет</div>';
@@ -2253,10 +2726,10 @@
       var txt = inp.value.trim();
       if (!txt) return;
       inp.value = '';
-      var msgObj = { name: userName, text: txt.slice(0, 120), isAdmin: isAdmin, ts: Date.now() };
+      var msgObj = { name: userName, text: txt.slice(0, 120), isAdmin: isAdmin, vip: vipLevel, ts: Date.now() };
       var box = document.getElementById('chatBox');
       var cls = isAdmin ? 'chat-msg adm' : 'chat-msg';
-      var prefix = isAdmin ? '👑 ' : '';
+      var prefix = isAdmin ? '👑 ' : (vipLevel > 0 ? '💎 ' : '');
       box.innerHTML += '<div class="' + cls + '"><b>' + prefix + userName + ':</b> ' + msgObj.text + '</div>';
       box.scrollTop = box.scrollHeight;
       fbReq('/chat', 'POST', msgObj).then(loadChat);
@@ -2268,31 +2741,229 @@
         if (!data || typeof data !== 'object') { el.innerHTML = 'Пока пусто'; return; }
         var arr = Object.keys(data).map(function(k) { return data[k]; }).filter(function(u) { return u && typeof u.stars === 'number'; });
         arr.sort(function(a, b) { return b.stars - a.stars; });
-        var top = arr.slice(0, 15);
+        var top = arr.slice(0, 20);
         var html = '';
         for (var i = 0; i < top.length; i++) {
           var u = top[i];
           var medal = i === 0 ? '🥇' : (i === 1 ? '🥈' : (i === 2 ? '🥉' : (i + 1) + '.'));
-          html += '<div class="row-item"><span>' + medal + ' <b>' + (u.name || 'Игрок') + '</b> (Ур.' + (u.level || 1) + ')</span><span style="color:var(--gold); font-weight:800;">' + u.stars + ' ⭐</span></div>';
+          var vipMark = (u.vip && u.vip > 0) ? ' 💎' : '';
+          html += '<div class="row-item"><span>' + medal + ' <b>' + (u.name || 'Игрок') + vipMark + '</b> (Ур.' + (u.level || 1) + ')</span><span style="color:var(--gold); font-weight:800;">' + u.stars + ' ⭐</span></div>';
         }
         el.innerHTML = html || 'Пока пусто';
       });
     }
+    var currentDmFriend = null;
 
-    function transferStars() {
-      var toId = document.getElementById('sendToId').value.trim();
-      var amt = Math.floor(Number(document.getElementById('sendAmount').value));
-      if (!toId || !amt || amt < 1 || amt > stars || toId === userId) return;
-      fbReq('/users/' + toId, 'GET').then(function(target) {
-        if (!target) {
-          showInfoModal('Ошибка', '❌', 'Игрок не найден', 'Проверьте правильность ID получателя');
+    function sendFriendRequest() {
+      var inp = document.getElementById('addFriendId');
+      var fid = inp.value.trim();
+      if (!fid || fid === userId) return;
+      inp.value = '';
+      fbReq('/users/' + fid, 'GET').then(function(u) {
+        if (!u) { showInfoModal('Ошибка', '❌', 'Игрок не найден', 'Проверьте ID пользователя'); return; }
+        fbReq('/friends/' + fid + '/requests/' + userId, 'PUT', { id: userId, name: userName }).then(function() {
+          showInfoModal('Заявка отправлена', '📩', u.name || fid, 'Ждите подтверждения дружбы');
+        });
+      });
+    }
+
+    function acceptFriend(fid, fname) {
+      fbReq('/friends/' + userId + '/requests/' + fid, 'DELETE');
+      fbReq('/friends/' + userId + '/list/' + fid, 'PUT', { id: fid, name: fname });
+      fbReq('/friends/' + fid + '/list/' + userId, 'PUT', { id: userId, name: userName }).then(loadFriends);
+    }
+
+    function rejectFriend(fid) {
+      fbReq('/friends/' + userId + '/requests/' + fid, 'DELETE').then(loadFriends);
+    }
+
+    function loadFriends() {
+      fbReq('/friends/' + userId, 'GET').then(function(data) {
+        var reqBox = document.getElementById('friendRequestsBox');
+        var listBox = document.getElementById('friendsList');
+        if (!data) {
+          reqBox.innerHTML = '';
+          listBox.innerHTML = '<div style="font-size:11px; color:var(--hint);">Список друзей пуст</div>';
           return;
         }
-        stars -= amt;
-        var nextGift = (Number(target.adminGiftStars) || 0) + amt;
-        fbReq('/users/' + toId + '/adminGiftStars', 'PUT', nextGift);
-        saveAll();
-        showInfoModal('Отправлено!', '🎁', '+' + amt + ' ⭐', 'Звёзды отправлены игроку ' + (target.name || toId));
+        var rHtml = '';
+        if (data.requests) {
+          var rk = Object.keys(data.requests);
+          if (rk.length > 0) {
+            rHtml += '<h2>📩 Заявки в друзья</h2><div class="card-box">';
+            for (var i = 0; i < rk.length; i++) {
+              var rq = data.requests[rk[i]];
+              rHtml += '<div class="row-item"><span><b>' + rq.name + '</b> (' + rq.id + ')</span><div style="display:flex; gap:4px;">' +
+                '<button class="small-btn" onclick="acceptFriend(\'' + rq.id + '\',\'' + rq.name + '\')">✅</button>' +
+                '<button class="small-btn red" onclick="rejectFriend(\'' + rq.id + '\')">❌</button></div></div>';
+            }
+            rHtml += '</div>';
+          }
+        }
+        reqBox.innerHTML = rHtml;
+
+        var fHtml = '';
+        if (data.list) {
+          var fk = Object.keys(data.list);
+          for (var j = 0; j < fk.length; j++) {
+            var fr = data.list[fk[j]];
+            fHtml += '<div class="row-item"><span>👤 <b>' + fr.name + '</b></span>' +
+              '<button class="small-btn" onclick="openDm(\'' + fr.id + '\',\'' + fr.name + '\')">💬 ЛС / Трейд</button></div>';
+          }
+        }
+        listBox.innerHTML = fHtml || '<div style="font-size:11px; color:var(--hint);">Список друзей пуст</div>';
+      });
+    }
+
+    function getDmRoom(fid) {
+      return [String(userId), String(fid)].sort().join('_');
+    }
+
+    function openDm(fid, fname) {
+      currentDmFriend = { id: fid, name: fname };
+      document.getElementById('dmBox').style.display = 'block';
+      document.getElementById('dmPartnerName').textContent = 'Чат с ' + fname;
+      loadDmMessages();
+    }
+
+    function loadDmMessages() {
+      if (!currentDmFriend) return;
+      fbReq('/dms/' + getDmRoom(currentDmFriend.id), 'GET').then(function(data) {
+        var box = document.getElementById('dmMessages');
+        if (!data) { box.innerHTML = '<div style="font-size:11px; color:var(--hint);">Начните личный диалог!</div>'; return; }
+        var keys = Object.keys(data).slice(-25);
+        var html = '';
+        for (var i = 0; i < keys.length; i++) {
+          var m = data[keys[i]];
+          if (m && m.text) html += '<div class="chat-msg"><b>' + m.name + ':</b> ' + m.text + '</div>';
+        }
+        box.innerHTML = html;
+        box.scrollTop = box.scrollHeight;
+      });
+    }
+
+    function sendDm() {
+      if (!currentDmFriend) return;
+      var inp = document.getElementById('dmInput');
+      var txt = inp.value.trim();
+      if (!txt) return;
+      inp.value = '';
+      fbReq('/dms/' + getDmRoom(currentDmFriend.id), 'POST', { name: userName, text: txt.slice(0, 120), ts: Date.now() }).then(loadDmMessages);
+    }
+
+    function openTradeWithFriend() {
+      if (!currentDmFriend || inventory.length === 0) {
+        showInfoModal('Нет подарков', '🎒', 'Инвентарь пуст', 'Сначала выбейте или скрафтите подарок');
+        return;
+      }
+      var listHtml = '<div style="max-height:190px; overflow-y:auto; text-align:left; margin-top:8px;">';
+      for (var i = 0; i < inventory.length; i++) {
+        var it = inventory[i];
+        var label = it.isCrafted ? (it.emoji + ' ' + it.name + ' #' + it.serial) : (it.emoji + ' ' + it.name);
+        listHtml += '<div class="row-item"><span>' + label + '</span>' +
+          '<button class="small-btn gold" onclick="sendGiftToFriend(' + i + ')">Передать</button></div>';
+      }
+      listHtml += '</div>';
+      document.getElementById('winTitle').textContent = 'Трейд для ' + currentDmFriend.name;
+      document.getElementById('winEmoji').textContent = '🤝';
+      document.getElementById('winName').innerHTML = listHtml;
+      document.getElementById('winPriceWrap').textContent = '';
+      document.getElementById('modalActions').innerHTML = '<button class="btn-keep" onclick="closeModal()">Отмена</button>';
+      document.getElementById('winModal').classList.add('active');
+    }
+
+    function sendGiftToFriend(invIdx) {
+      if (!currentDmFriend || !inventory[invIdx]) return;
+      var item = inventory.splice(invIdx, 1)[0];
+      var payload = item.isCrafted ? item : item.id;
+      fbReq('/users/' + currentDmFriend.id + '/adminGiftItem', 'PUT', payload);
+      fbReq('/dms/' + getDmRoom(currentDmFriend.id), 'POST', { name: 'СИСТЕМА', text: userName + ' передал подарок: ' + item.emoji + ' ' + item.name, ts: Date.now() }).then(loadDmMessages);
+      closeModal();
+      saveAll();
+      showInfoModal('Трейд отправлен!', item.emoji, item.name, 'Подарок передан другу ' + currentDmFriend.name);
+    }
+    function listItemOnP2P(uid) {
+      var item = inventory.find(function(x) { return x.uid === uid; });
+      if (!item) return;
+      var defPrice = Math.round(item.value * 1.25);
+      document.getElementById('winTitle').textContent = 'Выставить на P2P-рынок';
+      document.getElementById('winEmoji').textContent = item.emoji;
+      document.getElementById('winName').innerHTML = item.name + ' #' + item.serial +
+        '<div style="margin-top:8px;"><input type="number" class="bet-input" id="p2pPriceInp" value="' + defPrice + '" min="10" style="width:120px;"> ⭐</div>';
+      document.getElementById('winPriceWrap').textContent = 'Укажите вашу цену в звёздах';
+      document.getElementById('modalActions').innerHTML = '<button class="btn-sell-now" onclick="closeModal()">Отмена</button>' +
+        '<button class="btn-keep" onclick="confirmListP2P(' + uid + ')">Выставить</button>';
+      document.getElementById('winModal').classList.add('active');
+    }
+
+    function confirmListP2P(uid) {
+      var idx = inventory.findIndex(function(x) { return x.uid === uid; });
+      var inp = document.getElementById('p2pPriceInp');
+      var price = inp ? Math.floor(Number(inp.value)) : 0;
+      if (idx === -1 || !price || price < 10) return;
+
+      var item = inventory.splice(idx, 1)[0];
+      var lotId = 'p2p_' + Date.now() + '_' + Math.floor(Math.random() * 999);
+      closeModal();
+      saveAll();
+
+      fbReq('/p2p/' + lotId, 'PUT', {
+        lotId: lotId,
+        sellerId: userId,
+        sellerName: userName,
+        price: price,
+        item: item
+      }).then(function() {
+        pushCloudLive('🏪 ' + userName + ' выставил ' + item.emoji + ' ' + item.name + ' #' + item.serial + ' за ' + price + ' ⭐!');
+        loadP2PMarket();
+      });
+    }
+
+    function loadP2PMarket() {
+      fbReq('/p2p', 'GET').then(function(data) {
+        var el = document.getElementById('p2pMarketList');
+        if (!el) return;
+        if (!data || typeof data !== 'object') {
+          el.innerHTML = '<div style="font-size:11px; color:var(--hint);">На рынке игроков пока нет лотов</div>';
+          return;
+        }
+        var keys = Object.keys(data);
+        var html = '';
+        for (var i = 0; i < keys.length; i++) {
+          var lot = data[keys[i]];
+          if (!lot || !lot.item) continue;
+          var it = lot.item;
+          var isMine = (String(lot.sellerId) === userId);
+          var btnTxt = isMine ? 'Снять' : ('Купить ' + lot.price + ' ⭐');
+          var dis = (!isMine && stars < lot.price) ? 'disabled' : '';
+          html += '<div class="row-item"><div><b>' + it.emoji + ' ' + it.name + ' #' + it.serial + '</b> <span style="font-size:10px; color:var(--purple);">(' + it.bgName + ')</span><br>' +
+            '<span style="font-size:10px; color:var(--hint);">Продавец: ' + (lot.sellerName || 'Игрок') + '</span></div>' +
+            '<button class="small-btn gold" onclick="buyP2PItem(\'' + lot.lotId + '\')" ' + dis + '>' + btnTxt + '</button></div>';
+        }
+        el.innerHTML = html || '<div style="font-size:11px; color:var(--hint);">На рынке игроков пока нет лотов</div>';
+      });
+    }
+
+    function buyP2PItem(lotId) {
+      if (isBusy) return;
+      fbReq('/p2p/' + lotId, 'GET').then(function(lot) {
+        if (!lot || !lot.item) { loadP2PMarket(); return; }
+        var isMine = (String(lot.sellerId) === userId);
+        if (!isMine && stars < lot.price) return;
+
+        fbReq('/p2p/' + lotId, 'DELETE').then(function() {
+          if (!isMine) {
+            stars -= lot.price;
+            fbReq('/users/' + lot.sellerId + '/adminGiftStars', 'GET').then(function(cur) {
+              fbReq('/users/' + lot.sellerId + '/adminGiftStars', 'PUT', (Number(cur) || 0) + Number(lot.price));
+            });
+          }
+          inventory.unshift(lot.item);
+          haptic('medium');
+          saveAll();
+          loadP2PMarket();
+          showInfoModal(isMine ? 'Лот снят' : 'Покупка совершена!', lot.item.emoji, lot.item.name + ' #' + lot.item.serial, 'Предмет добавлен в ваш инвентарь');
+        });
       });
     }
 
@@ -2303,8 +2974,7 @@
       var price = getItemPrice(it);
       if (stars < price) return;
       stars -= price;
-      var uid = Date.now() + Math.random();
-      inventory.unshift({ id: it.id, name: it.name, emoji: it.emoji, value: it.value, uid: uid });
+      inventory.unshift({ id: it.id, name: it.name, emoji: it.emoji, value: it.value, uid: Date.now() + Math.random() });
       if (unlocked.indexOf(it.id) === -1) unlocked.push(it.id);
       haptic('light');
       saveAll();
@@ -2312,6 +2982,7 @@
 
     function renderMarket() {
       var el = document.getElementById('marketList');
+      if (!el) return;
       var html = '';
       for (var i = 0; i < ITEMS.length; i++) {
         var it = ITEMS[i];
@@ -2320,17 +2991,20 @@
         var cur = getItemPrice(it);
         var pct = Math.round((mod - 1) * 100);
         var badge = pct >= 0 ? '<span style="color:var(--green); font-size:10px;">+' + pct + '%</span>' : '<span style="color:var(--red); font-size:10px;">' + pct + '%</span>';
-        html += '<div class="row-item">';
-        html += '<div><b>' + it.emoji + ' ' + it.name + '</b> ' + badge + '</div>';
-        html += '<button class="small-btn gold" onclick="buyMarketGift(\'' + it.id + '\')" ' + (stars < cur ? 'disabled' : '') + '>' + cur + ' ⭐</button>';
-        html += '</div>';
+        html += '<div class="row-item"><div><b>' + it.emoji + ' ' + it.name + '</b> ' + badge + '</div>' +
+          '<button class="small-btn gold" onclick="buyMarketGift(\'' + it.id + '\')" ' + (stars < cur ? 'disabled' : '') + '>' + cur + ' ⭐</button></div>';
       }
       el.innerHTML = html;
     }
 
+    function copyMyId() {
+      if (navigator.clipboard) navigator.clipboard.writeText(userId);
+      showInfoModal('ID скопирован', '📋', userId, 'Отправьте его другу для добавления в друзья или трейда');
+    }
+
     function shareRefLink() {
       var link = 'https:/' + '/t.me/Gameeedemo_bot/Cases?startapp=' + userId;
-      var text = 'Заходи в Star Empire! Открывай кейсы, создавай кланы и забирай новогодние подарки 🎁';
+      var text = 'Заходи в Star Empire! Крафти уникальные подарки, вступай в кланы и забирай новогодние бонусы 🎁';
       if (tg && tg.openTelegramLink) {
         tg.openTelegramLink('https:/' + '/t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text));
       } else {
@@ -2362,13 +3036,14 @@
       var gifts = ITEMS.filter(function(x) { return x.type === 'gift'; });
       document.getElementById('colCount').textContent = unlocked.length + ' / ' + gifts.length;
       var el = document.getElementById('collectionGrid');
+      if (!el) return;
       var html = '';
       for (var i = 0; i < gifts.length; i++) {
         var g = gifts[i];
         var isOpen = unlocked.indexOf(g.id) !== -1;
         html += '<div class="sel-item" style="opacity:' + (isOpen ? '1' : '0.35') + ';">';
-        html += '<div style="font-size:22px;">' + (isOpen ? g.emoji : '❓') + '</div>';
-        html += '<div style="font-size:10px; font-weight:700;">' + (isOpen ? g.name : 'Скрыто') + '</div>';
+        html += '<div style="font-size:20px;">' + (isOpen ? g.emoji : '❓') + '</div>';
+        html += '<div style="font-size:9px; font-weight:700;">' + (isOpen ? g.name : 'Скрыто') + '</div>';
         html += '</div>';
       }
       el.innerHTML = html;
@@ -2381,7 +3056,7 @@
       if (!txt) return;
       inp.value = '';
       pushCloudLive('👑 АДМИН: ' + txt);
-      fbReq('/chat', 'POST', { name: 'АДМИН', text: txt, isAdmin: true, ts: Date.now() });
+      fbReq('/chat', 'POST', { name: 'АДМИН', text: txt, isAdmin: true, vip: 3, ts: Date.now() });
       showInfoModal('Отправлено!', '📢', 'Сообщение в эфире', 'Все игроки видят его в Live-ленте и чате');
     }
 
@@ -2453,7 +3128,7 @@
         return;
       }
       fbReq('/users/' + targetId + '/adminGiftItem', 'PUT', itemId);
-      showInfoModal('Подарок отправлен!', '🎁', 'Plush Pepe (10 000 ⭐)', 'Подарок отправлен игроку');
+      showInfoModal('Подарок отправлен!', '🎁', 'Plush Pepe (15 000 ⭐)', 'Подарок отправлен игроку');
     }
 
     updateMarket();
@@ -2467,6 +3142,7 @@
     loadUserFromCloud();
     pollCloudState();
     loadClans();
+    loadP2PMarket();
     if (isAdmin) loadAdminUsers();
   </script>
 </body>
